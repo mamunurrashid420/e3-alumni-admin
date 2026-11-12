@@ -17,6 +17,7 @@ import type {
   PaymentStatus,
   PaymentDetailResponse,
   PaymentsSummaryResponse,
+  ApplicationsSummaryResponse,
   ApprovePaymentResponse,
   RejectPaymentResponse,
   SelfDeclaration,
@@ -305,6 +306,13 @@ class ApiClient {
     const response = await this.client.get<PaginatedResponse<Payment>>(
       endpoints.payments,
       { params }
+    );
+    return response.data;
+  }
+
+  async getApplicationsSummary(): Promise<ApplicationsSummaryResponse> {
+    const response = await this.client.get<ApplicationsSummaryResponse>(
+      endpoints.applicationsSummary
     );
     return response.data;
   }

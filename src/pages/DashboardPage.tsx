@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { useApplications } from '@/hooks/useApplications';
+import { useApplicationsSummary } from '@/hooks/useApplicationsSummary';
 import { usePaymentsSummary } from '@/hooks/usePaymentsSummary';
 import { formatCurrency } from '@/lib/format';
 import { Link } from 'react-router-dom';
@@ -7,38 +7,39 @@ import { Button } from '@/components/ui/button';
 import { FileText } from 'lucide-react';
 
 export function DashboardPage() {
-  const { applications, loading, pagination } = useApplications();
+  const { summary, loading } = useApplicationsSummary();
   const { totalApprovedAmount, loading: incomeLoading } = usePaymentsSummary();
-
-  const pendingCount = applications.filter((app) => app.status === 'PENDING').length;
-  const approvedCount = applications.filter((app) => app.status === 'APPROVED').length;
-  const rejectedCount = applications.filter((app) => app.status === 'REJECTED').length;
 
   const stats = [
     {
       title: 'Total Applications',
-      value: pagination?.total || applications.length,
+      value: summary?.total ?? '—',
       description: 'All membership applications',
+      loading,
     },
     {
       title: 'Pending',
-      value: pendingCount,
+      value: summary?.pending ?? '—',
       description: 'Awaiting review',
+      loading,
     },
     {
       title: 'Approved',
-      value: approvedCount,
+      value: summary?.approved ?? '—',
       description: 'Successfully approved',
+      loading,
     },
     {
       title: 'Rejected',
-      value: rejectedCount,
+      value: summary?.rejected ?? '—',
       description: 'Rejected applications',
+      loading,
     },
     {
       title: 'Collection',
       value: totalApprovedAmount != null ? formatCurrency(Number(totalApprovedAmount)) : '—',
       description: 'Total approved payments',
+      loading: incomeLoading,
     },
   ];
 
@@ -57,9 +58,7 @@ export function DashboardPage() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">
-                {(stat.title === 'Income' && incomeLoading) || (stat.title !== 'Income' && loading)
-                  ? '...'
-                  : stat.value}
+                {stat.loading ? '...' : stat.value}
               </div>
               <p className="text-xs text-gray-500 mt-1">{stat.description}</p>
             </CardContent>

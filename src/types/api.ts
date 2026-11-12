@@ -226,6 +226,13 @@ export interface PaymentsSummaryResponse {
   total_approved_amount: string;
 }
 
+export interface ApplicationsSummaryResponse {
+  total: number;
+  pending: number;
+  approved: number;
+  rejected: number;
+}
+
 export interface MemberType {
   id: number;
   name: string;
