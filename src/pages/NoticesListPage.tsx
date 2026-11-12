@@ -3,6 +3,8 @@ import { useNotices } from '@/hooks/useNotices';
 import { apiClient } from '@/api/client';
 import type { NoticeItem } from '@/types/api';
 import { Button } from '@/components/ui/button';
+import { ExportExcelButton } from '@/components/ExportExcelButton';
+import { endpoints } from '@/api/endpoints';
 import {
   Table,
   TableBody,
@@ -149,7 +151,13 @@ export function NoticesListPage() {
             Manage scrolling notice bar on the homepage
           </p>
         </div>
-        <Button onClick={openAdd}>Add Notice</Button>
+        <div className="flex flex-wrap gap-2">
+          <ExportExcelButton
+            endpoint={endpoints.exports.notices}
+            filePrefix="notices"
+          />
+          <Button onClick={openAdd}>Add Notice</Button>
+        </div>
       </div>
 
       <Card>

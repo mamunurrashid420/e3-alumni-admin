@@ -3,6 +3,8 @@ import { useScholarships } from '@/hooks/useScholarships';
 import { apiClient } from '@/api/client';
 import type { Scholarship } from '@/types/api';
 import { Button } from '@/components/ui/button';
+import { ExportExcelButton } from '@/components/ExportExcelButton';
+import { endpoints } from '@/api/endpoints';
 import {
   Table,
   TableBody,
@@ -150,7 +152,13 @@ export function ScholarshipsListPage() {
           <h1 className="text-2xl xl:text-3xl font-bold">Scholarships</h1>
           <p className="text-sm lg:text-base text-gray-600 mt-1">Manage scholarship types</p>
         </div>
-        <Button onClick={openAdd}>Add Scholarship</Button>
+        <div className="flex flex-wrap gap-2">
+          <ExportExcelButton
+            endpoint={endpoints.exports.scholarships}
+            filePrefix="scholarships"
+          />
+          <Button onClick={openAdd}>Add Scholarship</Button>
+        </div>
       </div>
 
       <Card>

@@ -86,4 +86,25 @@ export const endpoints = {
   newsItem: (id: number) => `${API_BASE}/news/${id}`,
   jobs: `${API_BASE}/jobs`,
   job: (id: number) => `${API_BASE}/jobs/${id}`,
+
+  // Excel exports (super admin)
+  exports: {
+    applications: `${API_BASE}/membership-applications/export`,
+    members: `${API_BASE}/members/export`,
+    payments: `${API_BASE}/payments/export`,
+    selfDeclarations: `${API_BASE}/self-declarations/export`,
+    scholarships: `${API_BASE}/scholarships/export`,
+    scholarshipApplications: `${API_BASE}/scholarship-applications/export`,
+    downloads: `${API_BASE}/downloads/export`,
+    gallery: `${API_BASE}/gallery-photos/export`,
+    notices: `${API_BASE}/notices/export`,
+    news: `${API_BASE}/news/export`,
+    jobs: `${API_BASE}/jobs/export`,
+    events: `${API_BASE}/events/export`,
+    eventRegistrations: (eventId: number) => `${API_BASE}/events/${eventId}/registrations/export`,
+    conveningCommittee: `${API_BASE}/about/convening-committee/export`,
+    advisoryBody: `${API_BASE}/about/advisory-body/export`,
+    honorBoard: `${API_BASE}/about/honor-board/export`,
+    batchRepresentatives: `${API_BASE}/about/batch-representatives/export`,
+  },
 } as const;

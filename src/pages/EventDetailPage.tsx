@@ -3,6 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useEvent } from '@/hooks/useEvent';
 import { useEventRegistrations } from '@/hooks/useEventRegistrations';
 import { Button } from '@/components/ui/button';
+import { ExportExcelButton } from '@/components/ExportExcelButton';
+import { endpoints } from '@/api/endpoints';
 import {
   Card,
   CardContent,
@@ -26,7 +28,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { formatDateTime } from '@/lib/format';
-import { Calendar, MapPin, Pencil, ArrowLeft, Download } from 'lucide-react';
+import { Calendar, MapPin, Pencil, ArrowLeft } from 'lucide-react';
 import { PhotoViewer } from '@/components/PhotoViewer';
 import type { EventRegistration } from '@/types/api';
 
@@ -40,7 +42,6 @@ export function EventDetailPage() {
     registrations,
     loading: registrationsLoading,
     pagination,
-    exportAll,
   } = useEventRegistrations(eventId, registrationsPage);
   const [photoViewerOpen, setPhotoViewerOpen] = useState(false);
   const [photoViewerSrc, setPhotoViewerSrc] = useState<string | null>(null);
@@ -218,15 +219,11 @@ export function EventDetailPage() {
             </div>
             {event.registration_count != null && event.registration_count > 0 && (
               <div className="flex justify-end shrink-0">
-                <Button
-                  variant="outline"
+                <ExportExcelButton
                   size="sm"
-                  onClick={() => exportAll(event.title)}
-                  className="gap-2"
-                >
-                  <Download className="w-4 h-4" />
-                  Export CSV
-                </Button>
+                  endpoint={endpoints.exports.eventRegistrations(event.id)}
+                  filePrefix={`event-${event.id}-registrations`}
+                />
               </div>
             )}
           </div>

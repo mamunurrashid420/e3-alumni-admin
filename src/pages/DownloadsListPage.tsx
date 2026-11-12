@@ -3,6 +3,8 @@ import { useDownloads } from '@/hooks/useDownloads';
 import { apiClient } from '@/api/client';
 import type { Download } from '@/types/api';
 import { Button } from '@/components/ui/button';
+import { ExportExcelButton } from '@/components/ExportExcelButton';
+import { endpoints } from '@/api/endpoints';
 import {
   Table,
   TableBody,
@@ -158,7 +160,13 @@ export function DownloadsListPage() {
           <h1 className="text-2xl xl:text-3xl font-bold">Downloads</h1>
           <p className="text-sm lg:text-base text-gray-600 mt-1">Manage downloadable files for the frontend</p>
         </div>
-        <Button onClick={openAdd}>Add Download</Button>
+        <div className="flex flex-wrap gap-2">
+          <ExportExcelButton
+            endpoint={endpoints.exports.downloads}
+            filePrefix="downloads"
+          />
+          <Button onClick={openAdd}>Add Download</Button>
+        </div>
       </div>
 
       <Card>

@@ -3,6 +3,8 @@ import { useHonorBoard } from '@/hooks/useHonorBoard';
 import { apiClient } from '@/api/client';
 import type { HonorBoardEntry, HonorBoardRole } from '@/types/api';
 import { Button } from '@/components/ui/button';
+import { ExportExcelButton } from '@/components/ExportExcelButton';
+import { endpoints } from '@/api/endpoints';
 import {
   Table,
   TableBody,
@@ -163,7 +165,13 @@ export function HonorBoardListPage() {
           <h1 className="text-2xl xl:text-3xl font-bold">Honor Board</h1>
           <p className="text-sm lg:text-base text-gray-600 mt-1">President and Secretary General</p>
         </div>
-        <Button onClick={openAdd}>Add Entry</Button>
+        <div className="flex flex-wrap gap-2">
+          <ExportExcelButton
+            endpoint={endpoints.exports.honorBoard}
+            filePrefix="honor-board"
+          />
+          <Button onClick={openAdd}>Add Entry</Button>
+        </div>
       </div>
 
       <Card>

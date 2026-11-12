@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useBloodDonors } from '@/hooks/useBloodDonors';
 import type { Member } from '@/types/api';
 import { Button } from '@/components/ui/button';
+import { ExportExcelButton } from '@/components/ExportExcelButton';
+import { endpoints } from '@/api/endpoints';
 import {
   Table,
   TableBody,
@@ -94,14 +96,21 @@ export function BloodDonorsListPage() {
 
   return (
     <div className="space-y-4 lg:space-y-6">
-      <div>
-        <h1 className="text-2xl xl:text-3xl font-bold flex items-center gap-2">
-          <Droplets className="w-8 h-8 text-red-500" />
-          Blood Donors
-        </h1>
-        <p className="text-gray-600 mt-1">
-          Members who have shared their blood group (from member profiles)
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 className="text-2xl xl:text-3xl font-bold flex items-center gap-2">
+            <Droplets className="w-8 h-8 text-red-500" />
+            Blood Donors
+          </h1>
+          <p className="text-gray-600 mt-1">
+            Members who have shared their blood group (from member profiles)
+          </p>
+        </div>
+        <ExportExcelButton
+          endpoint={endpoints.exports.members}
+          filePrefix="blood-donors"
+          params={{ blood_donors: true, search: debouncedSearch || undefined, blood_group: bloodGroup }}
+        />
       </div>
 
       <Card>

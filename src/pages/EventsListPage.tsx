@@ -4,6 +4,8 @@ import { useEvents } from '@/hooks/useEvents';
 import { apiClient } from '@/api/client';
 import type { Event, EventStatus } from '@/types/api';
 import { Button } from '@/components/ui/button';
+import { ExportExcelButton } from '@/components/ExportExcelButton';
+import { endpoints } from '@/api/endpoints';
 import {
   Table,
   TableBody,
@@ -104,7 +106,14 @@ export function EventsListPage() {
           <h1 className="text-2xl xl:text-3xl font-bold">Events</h1>
           <p className="text-sm lg:text-base text-gray-600 mt-1">Manage events and registrations</p>
         </div>
-        <Button onClick={() => navigate('/events/new')}>Add Event</Button>
+        <div className="flex flex-wrap gap-2">
+          <ExportExcelButton
+            endpoint={endpoints.exports.events}
+            filePrefix="events"
+            params={{ status: statusFilter === 'all' ? undefined : statusFilter }}
+          />
+          <Button onClick={() => navigate('/events/new')}>Add Event</Button>
+        </div>
       </div>
 
       <Card>

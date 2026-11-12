@@ -3,6 +3,8 @@ import { useGalleryPhotos } from '@/hooks/useGalleryPhotos';
 import { apiClient } from '@/api/client';
 import type { GalleryPhoto } from '@/types/api';
 import { Button } from '@/components/ui/button';
+import { ExportExcelButton } from '@/components/ExportExcelButton';
+import { endpoints } from '@/api/endpoints';
 import {
   Table,
   TableBody,
@@ -149,7 +151,13 @@ export function GalleryListPage() {
             Manage homepage gallery photos
           </p>
         </div>
-        <Button onClick={openAdd}>Add Photo</Button>
+        <div className="flex flex-wrap gap-2">
+          <ExportExcelButton
+            endpoint={endpoints.exports.gallery}
+            filePrefix="gallery"
+          />
+          <Button onClick={openAdd}>Add Photo</Button>
+        </div>
       </div>
 
       <Card>

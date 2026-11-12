@@ -3,6 +3,8 @@ import { useJobs } from '@/hooks/useJobs';
 import { apiClient } from '@/api/client';
 import type { JobListing } from '@/types/api';
 import { Button } from '@/components/ui/button';
+import { ExportExcelButton } from '@/components/ExportExcelButton';
+import { endpoints } from '@/api/endpoints';
 import {
   Table,
   TableBody,
@@ -169,7 +171,13 @@ export function JobsListPage() {
             Manage homepage job opportunities
           </p>
         </div>
-        <Button onClick={openAdd}>Add Job</Button>
+        <div className="flex flex-wrap gap-2">
+          <ExportExcelButton
+            endpoint={endpoints.exports.jobs}
+            filePrefix="jobs"
+          />
+          <Button onClick={openAdd}>Add Job</Button>
+        </div>
       </div>
 
       <Card>

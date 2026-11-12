@@ -3,6 +3,8 @@ import { useNews } from '@/hooks/useNews';
 import { apiClient } from '@/api/client';
 import type { NewsItem } from '@/types/api';
 import { Button } from '@/components/ui/button';
+import { ExportExcelButton } from '@/components/ExportExcelButton';
+import { endpoints } from '@/api/endpoints';
 import {
   Table,
   TableBody,
@@ -164,7 +166,13 @@ export function NewsListPage() {
             Manage homepage news & events
           </p>
         </div>
-        <Button onClick={openAdd}>Add News</Button>
+        <div className="flex flex-wrap gap-2">
+          <ExportExcelButton
+            endpoint={endpoints.exports.news}
+            filePrefix="news"
+          />
+          <Button onClick={openAdd}>Add News</Button>
+        </div>
       </div>
 
       <Card>

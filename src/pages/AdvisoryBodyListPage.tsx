@@ -3,6 +3,8 @@ import { useAdvisoryBody } from '@/hooks/useAdvisoryBody';
 import { apiClient } from '@/api/client';
 import type { AdvisoryBodyMember } from '@/types/api';
 import { Button } from '@/components/ui/button';
+import { ExportExcelButton } from '@/components/ExportExcelButton';
+import { endpoints } from '@/api/endpoints';
 import {
   Table,
   TableBody,
@@ -154,7 +156,13 @@ export function AdvisoryBodyListPage() {
           <h1 className="text-2xl xl:text-3xl font-bold">Advisory Body</h1>
           <p className="text-sm lg:text-base text-gray-600 mt-1">Manage advisory body members</p>
         </div>
-        <Button onClick={openAdd}>Add Member</Button>
+        <div className="flex flex-wrap gap-2">
+          <ExportExcelButton
+            endpoint={endpoints.exports.advisoryBody}
+            filePrefix="advisory-body"
+          />
+          <Button onClick={openAdd}>Add Member</Button>
+        </div>
       </div>
 
       <Card>
