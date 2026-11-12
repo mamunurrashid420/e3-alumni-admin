@@ -240,6 +240,10 @@ export function ApplicationDetailPage() {
               <p className="text-sm font-medium text-gray-500">T-Shirt Size</p>
               <p className="text-base">{application.t_shirt_size || 'N/A'}</p>
             </div>
+            <div>
+              <p className="text-sm font-medium text-gray-500">Comments / Extra Information</p>
+              <p className="text-base whitespace-pre-line">{application.comments || 'N/A'}</p>
+            </div>
             {application.photo && (
               <div>
                 <p className="text-sm font-medium text-gray-500">Photo</p>

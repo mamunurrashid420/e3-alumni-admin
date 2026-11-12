@@ -285,6 +285,7 @@ class ApiClient {
       institute_name?: string | null;
       t_shirt_size?: string | null;
       blood_group?: string | null;
+      comments?: string | null;
     }
   ): Promise<{ data: Member }> {
     const response = await this.client.put<{ data: Member }>(

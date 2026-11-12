@@ -78,6 +78,7 @@ const MEMBER_CSV_COLUMNS = [
   },
   { key: (row: Member) => row.profile?.t_shirt_size ?? '', header: 'T-Shirt Size' },
   { key: (row: Member) => row.profile?.blood_group ?? '', header: 'Blood Group' },
+  { key: (row: Member) => row.profile?.comments ?? '', header: 'Comments' },
 ];
 
 export function MembersListPage() {

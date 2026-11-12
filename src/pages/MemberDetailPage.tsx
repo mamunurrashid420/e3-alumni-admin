@@ -56,6 +56,7 @@ const emptyProfileForm = {
   profession: '',
   designation: '',
   institute_name: '',
+  comments: '',
   t_shirt_size: '',
   blood_group: '',
 };
@@ -75,6 +76,7 @@ function profileToForm(p: MemberProfile | null): typeof emptyProfileForm {
     profession: p.profession ?? '',
     designation: p.designation ?? '',
     institute_name: p.institute_name ?? '',
+    comments: p.comments ?? '',
     t_shirt_size: p.t_shirt_size ?? '',
     blood_group: p.blood_group ?? '',
   };
@@ -273,6 +275,7 @@ export function MemberDetailPage() {
         profession: profileForm.profession.trim() || null,
         designation: profileForm.designation.trim() || null,
         institute_name: profileForm.institute_name.trim() || null,
+        comments: profileForm.comments.trim() || null,
         t_shirt_size: profileForm.t_shirt_size.trim() || null,
         blood_group: profileForm.blood_group.trim() || null,
       };
@@ -816,6 +819,19 @@ export function MemberDetailPage() {
                       className="mt-1"
                     />
                   </div>
+                  <div className="sm:col-span-2">
+                    <Label htmlFor="profile-comments">Comments / Extra Information</Label>
+                    <textarea
+                      id="profile-comments"
+                      rows={3}
+                      maxLength={2000}
+                      value={profileForm.comments}
+                      onChange={(e) =>
+                        setProfileForm((p) => ({ ...p, comments: e.target.value }))
+                      }
+                      className="mt-1 flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    />
+                  </div>
                   <div className="sm:col-span-2 flex gap-2 pt-2">
                     <Button onClick={handleSaveProfile} disabled={savingProfile}>
                       {savingProfile ? 'Saving...' : 'Save Profile'}
@@ -878,6 +894,10 @@ export function MemberDetailPage() {
                   <div>
                     <p className="text-sm font-medium text-gray-500">Blood Group</p>
                     <p className="text-base">{member.profile.blood_group || 'N/A'}</p>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <p className="text-sm font-medium text-gray-500">Comments / Extra Information</p>
+                    <p className="text-base whitespace-pre-line">{member.profile.comments || 'N/A'}</p>
                   </div>
                   {(member.profile.photo || member.profile.signature) && (
                     <div className="sm:col-span-2 flex flex-wrap gap-4">

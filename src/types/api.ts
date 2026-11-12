@@ -80,6 +80,7 @@ export interface MembershipApplication {
   institute_name: string | null;
   t_shirt_size: TShirtSize | null;
   blood_group: BloodGroup | null;
+  comments: string | null;
   entry_fee: number;
   yearly_fee: number;
   payment_years: number;
@@ -168,6 +169,7 @@ export interface MemberProfile {
   institute_name: string | null;
   t_shirt_size: string | null;
   blood_group: string | null;
+  comments: string | null;
   photo: string | null;
   signature: string | null;
   created_at: string;
