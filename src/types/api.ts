@@ -19,7 +19,7 @@ export type MembershipType = 'GENERAL' | 'LIFETIME' | 'ASSOCIATE';
 
 export type Gender = 'MALE' | 'FEMALE' | 'OTHER';
 
-export type TShirtSize = 'XXXL' | 'XXL' | 'XL' | 'L' | 'M' | 'S';
+export type TShirtSize = '5XL' | '4XL' | 'XXXL' | 'XXL' | 'XL' | 'L' | 'M' | 'S';
 
 export type BloodGroup =
   | 'A+'

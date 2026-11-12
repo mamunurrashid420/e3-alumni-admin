@@ -24,7 +24,7 @@ export const MEMBERSHIP_TYPES: MembershipType[] = [
 
 export const GENDERS: Gender[] = ['MALE', 'FEMALE', 'OTHER'];
 
-export const T_SHIRT_SIZES: TShirtSize[] = ['XXXL', 'XXL', 'XL', 'L', 'M', 'S'];
+export const T_SHIRT_SIZES: TShirtSize[] = ['5XL', '4XL', 'XXXL', 'XXL', 'XL', 'L', 'M', 'S'];
 
 export const BLOOD_GROUPS: BloodGroup[] = [
   'A+',

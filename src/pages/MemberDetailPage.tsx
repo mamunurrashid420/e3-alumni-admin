@@ -38,7 +38,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { MEMBERSHIP_TYPE_LABELS } from '@/lib/constants';
+import { MEMBERSHIP_TYPE_LABELS, T_SHIRT_SIZES } from '@/lib/constants';
 import { formatDate } from '@/lib/format';
 import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
@@ -787,14 +787,23 @@ export function MemberDetailPage() {
                   </div>
                   <div>
                     <Label htmlFor="profile-t_shirt_size">T-shirt Size</Label>
-                    <Input
-                      id="profile-t_shirt_size"
-                      value={profileForm.t_shirt_size}
-                      onChange={(e) =>
-                        setProfileForm((p) => ({ ...p, t_shirt_size: e.target.value }))
+                    <Select
+                      value={profileForm.t_shirt_size || undefined}
+                      onValueChange={(v) =>
+                        setProfileForm((p) => ({ ...p, t_shirt_size: v }))
                       }
-                      className="mt-1"
-                    />
+                    >
+                      <SelectTrigger id="profile-t_shirt_size" className="mt-1">
+                        <SelectValue placeholder="Select" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {T_SHIRT_SIZES.map((size) => (
+                          <SelectItem key={size} value={size}>
+                            {size}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
                   <div>
                     <Label htmlFor="profile-blood_group">Blood Group</Label>
