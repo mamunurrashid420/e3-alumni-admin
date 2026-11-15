@@ -7,12 +7,14 @@ import { toast } from 'sonner';
 interface UseMembersParams {
   search?: string;
   primaryMemberType?: MembershipType;
+  batchYear?: number;
   page?: number;
 }
 
 export function useMembers({
   search,
   primaryMemberType,
+  batchYear,
   page = 1,
 }: UseMembersParams = {}) {
   const [members, setMembers] = useState<Member[]>([]);
@@ -28,7 +30,11 @@ export function useMembers({
       const response = await apiClient.getMembers(
         search,
         primaryMemberType,
-        page
+        page,
+        undefined,
+        undefined,
+        undefined,
+        batchYear
       );
       setMembers(response.data);
       setPagination(response.meta);
@@ -43,7 +49,7 @@ export function useMembers({
 
   useEffect(() => {
     loadMembers();
-  }, [search, primaryMemberType, page]);
+  }, [search, primaryMemberType, batchYear, page]);
 
   return {
     members,

@@ -18,6 +18,7 @@ export const endpoints = {
 
   // Members
   members: `${API_BASE}/members`,
+  memberBatchYears: `${API_BASE}/about/members/batch-years`,
   member: (id: number) => `${API_BASE}/members/${id}`,
   updateMember: (id: number) => `${API_BASE}/members/${id}`,
   memberProfile: (id: number) => `${API_BASE}/members/${id}/profile`,

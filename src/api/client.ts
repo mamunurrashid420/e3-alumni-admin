@@ -197,7 +197,8 @@ class ApiClient {
     page: number = 1,
     perPage?: number,
     bloodDonors?: boolean,
-    bloodGroup?: string
+    bloodGroup?: string,
+    batchYear?: number
   ): Promise<PaginatedResponse<Member>> {
     const params: Record<string, string> = {};
     if (search) params.search = search;
@@ -206,11 +207,18 @@ class ApiClient {
     if (perPage != null) params.per_page = perPage.toString();
     if (bloodDonors) params.blood_donors = '1';
     if (bloodGroup) params.blood_group = bloodGroup;
+    if (batchYear != null) params.batch_year = batchYear.toString();
     const response = await this.client.get<PaginatedResponse<Member>>(
       endpoints.members,
       { params }
     );
     return response.data;
+  }
+
+  /** Batch years (SSC, or JSC when there is no SSC) that members belong to, newest first. */
+  async getMemberBatchYears(): Promise<number[]> {
+    const response = await this.client.get<{ data: number[] }>(endpoints.memberBatchYears);
+    return response.data.data;
   }
 
   async getMember(id: number): Promise<{ data: Member }> {

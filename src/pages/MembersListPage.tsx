@@ -43,8 +43,17 @@ export function MembersListPage() {
   const [primaryMemberType, setPrimaryMemberType] = useState<
     MembershipType | undefined
   >(undefined);
+  const [batchYear, setBatchYear] = useState<number | undefined>(undefined);
+  const [batchYears, setBatchYears] = useState<number[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [debouncedSearch, setDebouncedSearch] = useState('');
+
+  useEffect(() => {
+    apiClient
+      .getMemberBatchYears()
+      .then(setBatchYears)
+      .catch(() => setBatchYears([]));
+  }, []);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Debounce search input
@@ -68,12 +77,19 @@ export function MembersListPage() {
   const { members, loading, error, pagination, refetch } = useMembers({
     search: debouncedSearch || undefined,
     primaryMemberType,
+    batchYear,
     page: currentPage,
   });
 
   const handleClearSearch = useCallback(() => {
     setSearchQuery('');
     setPrimaryMemberType(undefined);
+    setBatchYear(undefined);
+    setCurrentPage(1);
+  }, []);
+
+  const handleBatchYearChange = useCallback((value: string) => {
+    setBatchYear(value === 'all' ? undefined : Number(value));
     setCurrentPage(1);
   }, []);
 
@@ -155,7 +171,11 @@ export function MembersListPage() {
         <ExportExcelButton
           endpoint={endpoints.exports.members}
           filePrefix="members"
-          params={{ search: debouncedSearch || undefined, primary_member_type: primaryMemberType }}
+          params={{
+            search: debouncedSearch || undefined,
+            primary_member_type: primaryMemberType,
+            batch_year: batchYear,
+          }}
         />
       </div>
 
@@ -189,7 +209,25 @@ export function MembersListPage() {
                   </SelectContent>
                 </Select>
               </div>
-              {(searchQuery || primaryMemberType) && (
+              <div className="w-40">
+                <Select
+                  value={batchYear === undefined ? 'all' : String(batchYear)}
+                  onValueChange={handleBatchYearChange}
+                >
+                  <SelectTrigger aria-label="Filter by batch">
+                    <SelectValue placeholder="Filter by batch" />
+                  </SelectTrigger>
+                  <SelectContent className="max-h-72">
+                    <SelectItem value="all">All Batches</SelectItem>
+                    {batchYears.map((year) => (
+                      <SelectItem key={year} value={String(year)}>
+                        Batch {year}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              {(searchQuery || primaryMemberType || batchYear !== undefined) && (
                 <Button
                   variant="outline"
                   size="sm"
