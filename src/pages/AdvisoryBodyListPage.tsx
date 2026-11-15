@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useAdvisoryBody } from '@/hooks/useAdvisoryBody';
+import { useCommitteeTerms } from '@/hooks/useCommitteeTerms';
+import { TermSelect } from '@/components/TermSelect';
 import { apiClient } from '@/api/client';
 import type { AdvisoryBodyMember } from '@/types/api';
 import { Button } from '@/components/ui/button';
@@ -52,7 +54,10 @@ const emptyForm = {
 type FormState = typeof emptyForm;
 
 export function AdvisoryBodyListPage() {
-  const { items, loading, error, refetch } = useAdvisoryBody();
+  const { terms, currentTerm, loading: termsLoading } = useCommitteeTerms();
+  const [pickedTermId, setPickedTermId] = useState<number | null>(null);
+  const termId = pickedTermId ?? currentTerm?.id ?? null;
+  const { items, loading, error, refetch } = useAdvisoryBody(termId);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<AdvisoryBodyMember | null>(null);
   const [form, setForm] = useState<FormState>(emptyForm);
@@ -97,7 +102,11 @@ export function AdvisoryBodyListPage() {
         await apiClient.updateAdvisoryBodyMember(editing.id, payload);
         toast.success('Member updated');
       } else {
-        await apiClient.createAdvisoryBodyMember(payload);
+        if (termId == null) {
+          toast.error('Create a committee term first');
+          return;
+        }
+        await apiClient.createAdvisoryBodyMember({ ...payload, committee_term_id: termId });
         toast.success('Member added');
       }
       setDialogOpen(false);
@@ -124,7 +133,7 @@ export function AdvisoryBodyListPage() {
     }
   };
 
-  if (loading && items.length === 0) {
+  if ((termsLoading || loading) && items.length === 0) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
@@ -157,11 +166,13 @@ export function AdvisoryBodyListPage() {
           <p className="text-sm lg:text-base text-gray-600 mt-1">Manage advisory body members</p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <TermSelect terms={terms} value={termId} onChange={setPickedTermId} />
           <ExportExcelButton
             endpoint={endpoints.exports.advisoryBody}
             filePrefix="advisory-body"
+            params={{ term: termId ?? undefined }}
           />
-          <Button onClick={openAdd}>Add Member</Button>
+          <Button onClick={openAdd} disabled={termId == null}>Add Member</Button>
         </div>
       </div>
 

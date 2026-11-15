@@ -20,6 +20,7 @@ import {
   Briefcase,
   Settings,
   LayoutGrid,
+  CalendarRange,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
@@ -157,12 +158,28 @@ function SidebarNav({ onLinkClick }: { onLinkClick?: () => void }) {
       </NavLink>
       <div className="pt-4 border-t">
         <NavLink
+          to="/about/committee-terms"
+          className={linkClass}
+          onClick={onLinkClick}
+        >
+          <CalendarRange className="w-5 h-5" />
+          <span>Committee Terms</span>
+        </NavLink>
+        <NavLink
+          to="/about/executive-committee"
+          className={linkClass}
+          onClick={onLinkClick}
+        >
+          <Users className="w-5 h-5" />
+          <span>Executive Committee</span>
+        </NavLink>
+        <NavLink
           to="/about/convening-committee"
           className={linkClass}
           onClick={onLinkClick}
         >
           <UsersRound className="w-5 h-5" />
-          <span>Convening Committee</span>
+          <span>Founding Convening Committee</span>
         </NavLink>
         <NavLink
           to="/about/advisory-body"

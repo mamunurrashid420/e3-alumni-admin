@@ -184,6 +184,8 @@ export interface Member {
   role: 'member';
   primary_member_type: MembershipType | null;
   secondary_member_type: SecondaryMemberType | null;
+  /** Post(s) the member holds in the current committee term, serving today. */
+  current_posts?: string[];
   member_id: string | null;
   membership_expires_at: string | null;
   email_verified_at: string | null;
@@ -250,6 +252,7 @@ export interface SelfDeclaration {
     phone: string | null;
     member_id: string | null;
   };
+  committee_term?: { id: number; label: string } | null;
   name: string;
   signature_file: string | null;
   secondary_member_type?: MemberType;
@@ -272,6 +275,7 @@ export interface SelfDeclarationDetailResponse {
 export interface ApproveSelfDeclarationResponse {
   message: string;
   self_declaration: SelfDeclaration;
+  added_to_committee?: boolean;
 }
 
 export interface RejectSelfDeclarationResponse {
@@ -356,6 +360,7 @@ export interface ConveningCommitteeMember {
 
 export interface AdvisoryBodyMember {
   id: number;
+  committee_term_id: number;
   name: string;
   mobile_number: string | null;
   designation: string | null;
@@ -391,6 +396,51 @@ export interface BatchRepresentative {
 
 export interface AboutListResponse<T> {
   data: T[];
+}
+
+export interface CommitteeTerm {
+  id: number;
+  label: string;
+  starts_on: string;
+  ends_on: string;
+  is_current: boolean;
+}
+
+/** A committee list for one term; `term` is null when no terms exist. */
+export interface TermRoster<T> {
+  term: CommitteeTerm | null;
+  data: T[];
+}
+
+export interface ExecutiveCommitteeEntry {
+  id: number;
+  committee_term_id: number;
+  user_id: number | null;
+  /** Display name: the typed name if filled, else the linked account's name. */
+  name: string | null;
+  photo: string | null;
+  post: { id: number; name: string } | null;
+  member_id: string | null;
+  profession: string | null;
+  institute: string | null;
+  served_from: string;
+  served_to: string;
+  show_in_archive: boolean;
+  sort_order: number;
+  typed_name: string | null;
+  typed_profession: string | null;
+  typed_institute: string | null;
+  typed_photo: string | null;
+  signature: string | null;
+}
+
+export interface CommitteeTermInput {
+  label: string;
+  starts_on: string;
+  ends_on: string;
+  copy_from_term_id?: number;
+  copy_executive?: boolean;
+  copy_advisory?: boolean;
 }
 
 export type EventStatus = 'draft' | 'open' | 'closed';

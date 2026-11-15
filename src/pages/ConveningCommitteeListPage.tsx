@@ -153,7 +153,7 @@ export function ConveningCommitteeListPage() {
     <div className="space-y-4 lg:space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl xl:text-3xl font-bold">Convening Committee</h1>
+          <h1 className="text-2xl xl:text-3xl font-bold">Founding Convening Committee</h1>
           <p className="text-sm lg:text-base text-gray-600 mt-1">Manage convening committee members</p>
         </div>
         <div className="flex flex-wrap gap-2">

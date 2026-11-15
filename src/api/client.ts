@@ -27,6 +27,11 @@ import type {
   RejectSelfDeclarationResponse,
   ConveningCommitteeMember,
   AdvisoryBodyMember,
+  CommitteeTerm,
+  CommitteeTermInput,
+  ExecutiveCommitteeEntry,
+  MemberType,
+  TermRoster,
   HonorBoardEntry,
   BatchRepresentative,
   AboutListResponse,
@@ -569,10 +574,72 @@ class ApiClient {
   }
 
   // About Us - Advisory Body
-  async getAdvisoryBody(): Promise<AboutListResponse<AdvisoryBodyMember>> {
-    const response = await this.client.get<AboutListResponse<AdvisoryBodyMember>>(
-      endpoints.advisoryBody
+  async getAdvisoryBody(termId?: number): Promise<TermRoster<AdvisoryBodyMember>> {
+    const response = await this.client.get<TermRoster<AdvisoryBodyMember>>(
+      endpoints.advisoryBody,
+      { params: termId ? { term: termId } : {} }
     );
+    return response.data;
+  }
+
+  // Committee terms
+  async getCommitteeTerms(): Promise<{ data: CommitteeTerm[] }> {
+    const response = await this.client.get<{ data: CommitteeTerm[] }>(endpoints.committeeTerms);
+    return response.data;
+  }
+
+  async createCommitteeTerm(data: CommitteeTermInput): Promise<{ data: CommitteeTerm }> {
+    const response = await this.client.post<{ data: CommitteeTerm }>(endpoints.committeeTerms, data);
+    return response.data;
+  }
+
+  async updateCommitteeTerm(
+    id: number,
+    data: Pick<CommitteeTermInput, 'label' | 'starts_on' | 'ends_on'>
+  ): Promise<{ data: CommitteeTerm }> {
+    const response = await this.client.put<{ data: CommitteeTerm }>(endpoints.committeeTerm(id), data);
+    return response.data;
+  }
+
+  async deleteCommitteeTerm(id: number): Promise<void> {
+    await this.client.delete(endpoints.committeeTerm(id));
+  }
+
+  // Executive committee (per term)
+  async getExecutiveCommittee(termId: number): Promise<{ data: ExecutiveCommitteeEntry[] }> {
+    const response = await this.client.get<{ data: ExecutiveCommitteeEntry[] }>(
+      endpoints.executiveCommittee,
+      { params: { term: termId } }
+    );
+    return response.data;
+  }
+
+  async createExecutiveCommitteeMember(data: FormData): Promise<{ data: ExecutiveCommitteeEntry }> {
+    const response = await this.client.post<{ data: ExecutiveCommitteeEntry }>(
+      endpoints.executiveCommittee,
+      data
+    );
+    return response.data;
+  }
+
+  async updateExecutiveCommitteeMember(
+    id: number,
+    data: FormData
+  ): Promise<{ data: ExecutiveCommitteeEntry }> {
+    data.set('_method', 'PUT');
+    const response = await this.client.post<{ data: ExecutiveCommitteeEntry }>(
+      endpoints.executiveCommitteeMember(id),
+      data
+    );
+    return response.data;
+  }
+
+  async deleteExecutiveCommitteeMember(id: number): Promise<void> {
+    await this.client.delete(endpoints.executiveCommitteeMember(id));
+  }
+
+  async getMemberTypes(): Promise<{ data: MemberType[] }> {
+    const response = await this.client.get<{ data: MemberType[] }>(endpoints.memberTypes);
     return response.data;
   }
 
