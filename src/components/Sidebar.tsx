@@ -19,6 +19,7 @@ import {
   Newspaper,
   Briefcase,
   Settings,
+  LayoutGrid,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
@@ -189,6 +190,14 @@ function SidebarNav({ onLinkClick }: { onLinkClick?: () => void }) {
         </NavLink>
       </div>
       <div className="pt-4 border-t">
+        <NavLink
+          to="/programs"
+          className={linkClass}
+          onClick={onLinkClick}
+        >
+          <LayoutGrid className="w-5 h-5" />
+          <span>Programs</span>
+        </NavLink>
         <NavLink
           to="/settings"
           className={linkClass}

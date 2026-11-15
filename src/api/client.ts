@@ -50,6 +50,7 @@ import type {
   SiteSettings,
   SiteSettingChange,
   UpdateSiteSettingsResponse,
+  Program,
 } from '@/types/api';
 import { endpoints } from './endpoints';
 import { getCookie, setCookie, removeCookie } from '@/lib/cookie';
@@ -1155,6 +1156,32 @@ class ApiClient {
       endpoints.siteSettingChanges,
       { params: { prefix, page } }
     );
+    return response.data;
+  }
+
+  // Homepage programs (super admin gets hidden ones too)
+  async getPrograms(): Promise<{ data: Program[] }> {
+    const response = await this.client.get<{ data: Program[] }>(endpoints.programs);
+    return response.data;
+  }
+
+  async createProgram(form: FormData): Promise<{ data: Program }> {
+    const response = await this.client.post<{ data: Program }>(endpoints.programs, form);
+    return response.data;
+  }
+
+  async updateProgram(id: number, form: FormData): Promise<{ data: Program }> {
+    form.set('_method', 'PUT');
+    const response = await this.client.post<{ data: Program }>(endpoints.program(id), form);
+    return response.data;
+  }
+
+  async deleteProgram(id: number): Promise<void> {
+    await this.client.delete(endpoints.program(id));
+  }
+
+  async reorderPrograms(ids: number[]): Promise<{ data: Program[] }> {
+    const response = await this.client.post<{ data: Program[] }>(endpoints.programsReorder, { ids });
     return response.data;
   }
 }

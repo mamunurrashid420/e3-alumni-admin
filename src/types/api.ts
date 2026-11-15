@@ -557,6 +557,27 @@ export interface SiteSettingChange {
   created_at: string;
 }
 
+// Homepage "Our Programs" cards
+export type ProgramIconKey =
+  | 'graduation-cap'
+  | 'a-plus'
+  | 'heart'
+  | 'book-open'
+  | 'phone'
+  | 'trophy'
+  | 'users'
+  | 'laptop';
+
+export interface Program {
+  id: number;
+  title: string;
+  description: string;
+  icon: ProgramIconKey;
+  photo_url: string | null;
+  is_visible: boolean;
+  sort_order: number;
+}
+
 export interface UpdateSiteSettingsResponse {
   data: SiteSettings;
   changed: string[];
