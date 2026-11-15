@@ -85,6 +85,11 @@ export const endpoints = {
   news: `${API_BASE}/news`,
   newsItem: (id: number) => `${API_BASE}/news/${id}`,
   jobs: `${API_BASE}/jobs`,
+  siteSettings: `${API_BASE}/site-settings`,
+  siteSettingChanges: `${API_BASE}/site-settings/changes`,
+  programs: `${API_BASE}/programs`,
+  program: (id: number) => `${API_BASE}/programs/${id}`,
+  programsReorder: `${API_BASE}/programs/reorder`,
   job: (id: number) => `${API_BASE}/jobs/${id}`,
 
   // Excel exports (super admin)

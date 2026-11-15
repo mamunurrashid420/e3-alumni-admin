@@ -47,6 +47,9 @@ import type {
   NoticeItem,
   NewsItem,
   JobListing,
+  SiteSettings,
+  SiteSettingChange,
+  UpdateSiteSettingsResponse,
 } from '@/types/api';
 import { endpoints } from './endpoints';
 import { getCookie, setCookie, removeCookie } from '@/lib/cookie';
@@ -1133,6 +1136,26 @@ class ApiClient {
       }
       throw error;
     }
+  }
+
+  // Site settings (public read; super admin update)
+  async getSiteSettings(): Promise<{ data: SiteSettings }> {
+    const response = await this.client.get<{ data: SiteSettings }>(endpoints.siteSettings);
+    return response.data;
+  }
+
+  async updateSiteSettings(form: FormData): Promise<UpdateSiteSettingsResponse> {
+    form.set('_method', 'PUT');
+    const response = await this.client.post<UpdateSiteSettingsResponse>(endpoints.siteSettings, form);
+    return response.data;
+  }
+
+  async getSiteSettingChanges(prefix: string, page = 1): Promise<PaginatedResponse<SiteSettingChange>> {
+    const response = await this.client.get<PaginatedResponse<SiteSettingChange>>(
+      endpoints.siteSettingChanges,
+      { params: { prefix, page } }
+    );
+    return response.data;
   }
 }
 

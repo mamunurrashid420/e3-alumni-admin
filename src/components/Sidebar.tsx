@@ -18,6 +18,7 @@ import {
   Megaphone,
   Newspaper,
   Briefcase,
+  Settings,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
@@ -185,6 +186,16 @@ function SidebarNav({ onLinkClick }: { onLinkClick?: () => void }) {
         >
           <UserCircle className="w-5 h-5" />
           <span>Batch Representatives</span>
+        </NavLink>
+      </div>
+      <div className="pt-4 border-t">
+        <NavLink
+          to="/settings"
+          className={linkClass}
+          onClick={onLinkClick}
+        >
+          <Settings className="w-5 h-5" />
+          <span>Site Settings</span>
         </NavLink>
       </div>
     </nav>

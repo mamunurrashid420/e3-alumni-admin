@@ -510,3 +510,54 @@ export interface JobListing {
   created_at: string;
   updated_at: string;
 }
+
+// Site settings (GET /api/site-settings; edited by super admins)
+export interface LeadershipMessage {
+  name: string | null;
+  title: string | null;
+  closing: string | null;
+  message_html: string | null;
+  photo_url: string | null;
+}
+
+export interface SiteSettings {
+  leadership: {
+    president: LeadershipMessage;
+    secretary_general: LeadershipMessage;
+  };
+  notice_ticker: {
+    speed: number;
+  };
+  payment: {
+    bkash_number: string | null;
+    bank_name: string | null;
+    bank_branch: string | null;
+    bank_account_name: string | null;
+    bank_account_number: string | null;
+  };
+  footer: {
+    sponsor_line: string | null;
+  };
+  social: {
+    facebook_url: string | null;
+    linkedin_url: string | null;
+    youtube_url: string | null;
+    twitter_url: string | null;
+  };
+}
+
+export type SettingValue = string | number | null;
+
+export interface SiteSettingChange {
+  id: number;
+  key: string;
+  old_value: SettingValue;
+  new_value: SettingValue;
+  changed_by: { id: number; name: string } | null;
+  created_at: string;
+}
+
+export interface UpdateSiteSettingsResponse {
+  data: SiteSettings;
+  changed: string[];
+}

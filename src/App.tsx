@@ -31,6 +31,7 @@ import { EditEventPage } from '@/pages/EditEventPage';
 import { ScholarshipsListPage } from '@/pages/ScholarshipsListPage';
 import { ScholarshipApplicationsListPage } from '@/pages/ScholarshipApplicationsListPage';
 import { ScholarshipApplicationDetailPage } from '@/pages/ScholarshipApplicationDetailPage';
+import { SiteSettingsPage } from '@/pages/SiteSettingsPage';
 import { useAuthStore } from '@/stores/authStore';
 
 function App() {
@@ -82,6 +83,7 @@ function App() {
             <Route path="about/advisory-body" element={<AdvisoryBodyListPage />} />
             <Route path="about/honor-board" element={<HonorBoardListPage />} />
             <Route path="about/batch-representatives" element={<BatchRepresentativesListPage />} />
+            <Route path="settings" element={<SiteSettingsPage />} />
           </Route>
           <Route path="*" element={<Navigate to={isAuthenticated ? '/dashboard' : '/login'} replace />} />
         </Routes>
