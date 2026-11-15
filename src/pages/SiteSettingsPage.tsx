@@ -1,6 +1,7 @@
 import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { LeadershipSection } from '@/components/settings/LeadershipSection';
 import { NoticeTickerSection } from '@/components/settings/NoticeTickerSection';
 import { PaymentSection } from '@/components/settings/PaymentSection';
 import { FooterSocialSection } from '@/components/settings/FooterSocialSection';
@@ -48,6 +49,7 @@ export function SiteSettingsPage() {
 
       {/* Each section is keyed by its own saved values: it remounts with fresh form state after its
           values change, while saving another section leaves its unsaved edits alone. */}
+      <LeadershipSection settings={settings} onSave={save} />
       <NoticeTickerSection key={sectionKey(settings.notice_ticker)} settings={settings} onSave={save} />
       <PaymentSection key={sectionKey(settings.payment)} settings={settings} onSave={save} />
       <FooterSocialSection key={sectionKey([settings.footer, settings.social])} settings={settings} onSave={save} />
