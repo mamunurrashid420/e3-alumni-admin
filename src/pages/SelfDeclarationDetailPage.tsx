@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { approveConfirmText } from '@/lib/selfDeclarations';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { apiClient } from '@/api/client';
 import type { SelfDeclaration } from '@/types/api';
@@ -67,10 +68,8 @@ export function SelfDeclarationDetailPage() {
     if (!id) return;
     setActionLoading(true);
     try {
-      await apiClient.approveSelfDeclaration(Number(id));
-      toast.success(
-        'Self-declaration approved successfully. Secondary member type assigned.'
-      );
+      const response = await apiClient.approveSelfDeclaration(Number(id));
+      toast.success(response.message);
       loadSelfDeclaration();
     } catch (err) {
       const errorMessage = handleApiError(err);
@@ -320,6 +319,13 @@ export function SelfDeclarationDetailPage() {
 
         {/* Additional Admin Information */}
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Committee term */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Term: {selfDeclaration.committee_term?.label ?? '—'}</CardTitle>
+            </CardHeader>
+          </Card>
+
           {/* Status and Approval Info */}
           <Card>
             <CardHeader>
@@ -407,11 +413,14 @@ export function SelfDeclarationDetailPage() {
                 : 'Reject Self-Declaration'}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to {confirmDialog.action} this self-declaration
-              for <strong>{selfDeclaration.name}</strong>? This action
-              {confirmDialog.action === 'approve'
-                ? ' will assign the secondary member type to the user.'
-                : ' cannot be undone.'}
+              {confirmDialog.action === 'approve' ? (
+                approveConfirmText(selfDeclaration)
+              ) : (
+                <>
+                  Are you sure you want to reject this self-declaration for{' '}
+                  <strong>{selfDeclaration.name}</strong>? This action cannot be undone.
+                </>
+              )}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

@@ -377,9 +377,11 @@ class ApiClient {
   async getSelfDeclarations(
     status?: SelfDeclarationStatus,
     perPage?: number,
-    page?: number
+    page?: number,
+    termId?: number | null
   ): Promise<PaginatedResponse<SelfDeclaration>> {
     const params: Record<string, string | number> = status ? { status } : {};
+    if (termId != null) params.term = termId;
     if (perPage != null) params.per_page = perPage;
     if (page != null && page > 1) params.page = page;
     const response = await this.client.get<PaginatedResponse<SelfDeclaration>>(

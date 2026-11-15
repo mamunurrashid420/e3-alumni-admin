@@ -8,17 +8,23 @@ import type {
 import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
 
-export function useSelfDeclarations(statusFilter?: SelfDeclarationStatus, page: number = 1) {
+export function useSelfDeclarations(
+  statusFilter?: SelfDeclarationStatus,
+  page: number = 1,
+  termId: number | null = null,
+  enabled = true
+) {
   const [selfDeclarations, setSelfDeclarations] = useState<SelfDeclaration[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [pagination, setPagination] = useState<PaginatedResponse<SelfDeclaration>['meta'] | null>(null);
 
   const fetchSelfDeclarations = async () => {
+    if (!enabled) return;
     try {
       setLoading(true);
       setError(null);
-      const response = await apiClient.getSelfDeclarations(statusFilter, undefined, page);
+      const response = await apiClient.getSelfDeclarations(statusFilter, undefined, page, termId);
       setSelfDeclarations(response.data);
       setPagination(response.meta);
     } catch (err) {
@@ -32,7 +38,7 @@ export function useSelfDeclarations(statusFilter?: SelfDeclarationStatus, page: 
 
   useEffect(() => {
     fetchSelfDeclarations();
-  }, [statusFilter, page]);
+  }, [statusFilter, page, termId, enabled]);
 
   return {
     selfDeclarations,

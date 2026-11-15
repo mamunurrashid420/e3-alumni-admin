@@ -604,20 +604,9 @@ export function MemberDetailPage() {
               )}
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-500">
-                Secondary Member Type
-              </p>
-              {member.secondary_member_type ? (
-                <div>
-                  <p className="text-base font-medium">
-                    {member.secondary_member_type.name}
-                  </p>
-                  {member.secondary_member_type.description && (
-                    <p className="text-sm text-gray-600 mt-1">
-                      {member.secondary_member_type.description}
-                    </p>
-                  )}
-                </div>
+              <p className="text-sm font-medium text-gray-500">Current Post</p>
+              {member.current_posts && member.current_posts.length > 0 ? (
+                <p className="text-base font-medium">{member.current_posts.join(', ')}</p>
               ) : (
                 <p className="text-base text-gray-400">N/A</p>
               )}

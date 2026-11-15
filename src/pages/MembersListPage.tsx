@@ -264,7 +264,7 @@ export function MembersListPage() {
                     <TableHead>Status</TableHead>
                     <TableHead>Primary Type</TableHead>
                     <TableHead>Expires</TableHead>
-                    <TableHead>Secondary Type</TableHead>
+                    <TableHead>Current Post</TableHead>
                     <TableHead>Email Verified</TableHead>
                     <TableHead>Created</TableHead>
                     <TableHead className="w-[120px]">Actions</TableHead>
@@ -315,10 +315,10 @@ export function MembersListPage() {
                         )}
                       </TableCell>
                       <TableCell>
-                        {member.secondary_member_type ? (
-                          <span>{member.secondary_member_type.name}</span>
+                        {member.current_posts && member.current_posts.length > 0 ? (
+                          <span>{member.current_posts.join(', ')}</span>
                         ) : (
-                          <span className="text-gray-400">N/A</span>
+                          <span className="text-gray-400">—</span>
                         )}
                       </TableCell>
                       <TableCell>

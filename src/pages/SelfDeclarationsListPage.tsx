@@ -2,7 +2,10 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSelfDeclarations } from '@/hooks/useSelfDeclarations';
 import { apiClient } from '@/api/client';
-import type { SelfDeclarationStatus } from '@/types/api';
+import type { SelfDeclaration, SelfDeclarationStatus } from '@/types/api';
+import { useCommitteeTerms } from '@/hooks/useCommitteeTerms';
+import { TermSelect } from '@/components/TermSelect';
+import { approveConfirmText } from '@/lib/selfDeclarations';
 import { Button } from '@/components/ui/button';
 import { ExportExcelButton } from '@/components/ExportExcelButton';
 import { endpoints } from '@/api/endpoints';
@@ -51,26 +54,32 @@ import { Pagination } from '@/components/ui/pagination';
 export function SelfDeclarationsListPage() {
   const [statusFilter, setStatusFilter] = useState<SelfDeclarationStatus | undefined>();
   const [currentPage, setCurrentPage] = useState(1);
+  const { terms, currentTerm, loading: termsLoading } = useCommitteeTerms();
+  // undefined = not picked yet (defaults to the current term); null = all terms
+  const [pickedTermId, setPickedTermId] = useState<number | null | undefined>(undefined);
+  const termId = pickedTermId === undefined ? currentTerm?.id ?? null : pickedTermId;
   const { selfDeclarations, loading, error, pagination, refetch } =
-    useSelfDeclarations(statusFilter, currentPage);
+    useSelfDeclarations(statusFilter, currentPage, termId, !termsLoading);
   const [actionLoading, setActionLoading] = useState<number | null>(null);
   const [confirmDialog, setConfirmDialog] = useState<{
     open: boolean;
     action: 'approve' | 'reject' | null;
     selfDeclarationId: number | null;
     selfDeclarationName: string;
+    approveText: string;
   }>({
     open: false,
     action: null,
     selfDeclarationId: null,
     selfDeclarationName: '',
+    approveText: '',
   });
 
   const handleApprove = async (id: number) => {
     setActionLoading(id);
     try {
-      await apiClient.approveSelfDeclaration(id);
-      toast.success('Self-declaration approved successfully. Secondary member type assigned.');
+      const response = await apiClient.approveSelfDeclaration(id);
+      toast.success(response.message);
       refetch();
     } catch (err) {
       const errorMessage = handleApiError(err);
@@ -82,6 +91,7 @@ export function SelfDeclarationsListPage() {
         action: null,
         selfDeclarationId: null,
         selfDeclarationName: '',
+        approveText: '',
       });
     }
   };
@@ -102,20 +112,18 @@ export function SelfDeclarationsListPage() {
         action: null,
         selfDeclarationId: null,
         selfDeclarationName: '',
+        approveText: '',
       });
     }
   };
 
-  const openConfirmDialog = (
-    action: 'approve' | 'reject',
-    id: number,
-    name: string
-  ) => {
+  const openConfirmDialog = (action: 'approve' | 'reject', declaration: SelfDeclaration) => {
     setConfirmDialog({
       open: true,
       action,
-      selfDeclarationId: id,
-      selfDeclarationName: name,
+      selfDeclarationId: declaration.id,
+      selfDeclarationName: declaration.name,
+      approveText: approveConfirmText(declaration),
     });
   };
 
@@ -177,7 +185,7 @@ export function SelfDeclarationsListPage() {
         <ExportExcelButton
           endpoint={endpoints.exports.selfDeclarations}
           filePrefix="self-declarations"
-          params={{ status: statusFilter }}
+          params={{ status: statusFilter, term: termId ?? undefined }}
         />
       </div>
 
@@ -195,6 +203,17 @@ export function SelfDeclarationsListPage() {
                 )}
               </CardDescription>
             </div>
+            <div className="flex flex-col sm:flex-row gap-2">
+            <TermSelect
+              terms={terms}
+              value={termId}
+              onChange={(value) => {
+                setPickedTermId(value);
+                setCurrentPage(1);
+              }}
+              allowAll
+              className="w-full sm:w-56"
+            />
             <div className="w-full sm:w-48">
               <Select
                 value={statusFilter || 'all'}
@@ -218,6 +237,7 @@ export function SelfDeclarationsListPage() {
                 </SelectContent>
               </Select>
             </div>
+            </div>
           </div>
         </CardHeader>
         <CardContent>
@@ -234,6 +254,7 @@ export function SelfDeclarationsListPage() {
                     <TableHead>User Name</TableHead>
                     <TableHead>Name</TableHead>
                     <TableHead>Designation</TableHead>
+                    <TableHead>Term</TableHead>
                     <TableHead>Date</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead className="text-right">Actions</TableHead>
@@ -250,6 +271,7 @@ export function SelfDeclarationsListPage() {
                       <TableCell>
                         {declaration.secondary_member_type?.name || 'N/A'}
                       </TableCell>
+                      <TableCell>{declaration.committee_term?.label ?? '—'}</TableCell>
                       <TableCell>{formatDate(declaration.date)}</TableCell>
                       <TableCell>
                         <Badge variant={getStatusBadgeVariant(declaration.status)}>
@@ -263,11 +285,7 @@ export function SelfDeclarationsListPage() {
                               <Button
                                 size="sm"
                                 onClick={() =>
-                                  openConfirmDialog(
-                                    'approve',
-                                    declaration.id,
-                                    declaration.name
-                                  )
+                                  openConfirmDialog('approve', declaration)
                                 }
                                 disabled={actionLoading === declaration.id}
                               >
@@ -279,11 +297,7 @@ export function SelfDeclarationsListPage() {
                                 size="sm"
                                 variant="destructive"
                                 onClick={() =>
-                                  openConfirmDialog(
-                                    'reject',
-                                    declaration.id,
-                                    declaration.name
-                                  )
+                                  openConfirmDialog('reject', declaration)
                                 }
                                 disabled={actionLoading === declaration.id}
                               >
@@ -332,11 +346,14 @@ export function SelfDeclarationsListPage() {
                 : 'Reject Self-Declaration'}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to {confirmDialog.action} the self-declaration
-              for <strong>{confirmDialog.selfDeclarationName}</strong>? This action
-              {confirmDialog.action === 'approve'
-                ? ' will assign the secondary member type to the user.'
-                : ' cannot be undone.'}
+              {confirmDialog.action === 'approve' ? (
+                confirmDialog.approveText
+              ) : (
+                <>
+                  Are you sure you want to reject the self-declaration for{' '}
+                  <strong>{confirmDialog.selfDeclarationName}</strong>? This action cannot be undone.
+                </>
+              )}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
