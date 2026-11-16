@@ -13,17 +13,21 @@ export function Bullet({ children }: { children: ReactNode }) {
 /** A value printed on a form line; an empty value prints as a blank line to fill in by hand. */
 export function Fill({ value, minWidth = 160, style }: { value: ReactNode; minWidth?: number; style?: CSSProperties }) {
   const empty = value === null || value === undefined || value === '';
+  if (!empty) {
+    // Plain inline text so long values wrap and justify like the words around them.
+    return <span style={style}>{value}</span>;
+  }
   return (
     <span
       style={{
         display: 'inline-block',
-        minWidth: empty ? minWidth : undefined,
-        borderBottom: empty ? '1px solid #000' : undefined,
+        minWidth,
+        borderBottom: '1px solid #000',
         lineHeight: 1.3,
         ...style,
       }}
     >
-      {empty ? ' ' : value}
+      {' '}
     </span>
   );
 }

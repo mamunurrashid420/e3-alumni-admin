@@ -27,6 +27,8 @@ import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
 import { formatDmy, formatRollNumber } from '@/lib/admitCardDefaults';
 import { generateAdmitCard } from '@/lib/admitCardGenerator';
+import { generateScholarshipCertificate } from '@/lib/scholarshipCertificateGenerator';
+import { MarkWinnerDialog } from '@/components/scholarship/MarkWinnerDialog';
 
 const GENDER_LABELS = { MALE: 'Male', FEMALE: 'Female', OTHER: 'Other' } as const;
 
@@ -55,6 +57,36 @@ export function ScholarshipApplicationDetailPage() {
       toast.error(handleApiError(err));
     } finally {
       setDownloading(null);
+    }
+  };
+
+  const [winnerDialogOpen, setWinnerDialogOpen] = useState(false);
+  const [removeWinnerOpen, setRemoveWinnerOpen] = useState(false);
+
+  const downloadCertificate = async () => {
+    if (!application?.scholarship) return;
+    setDownloading('certificate');
+    try {
+      await generateScholarshipCertificate(application, application.scholarship);
+    } catch (err) {
+      toast.error(handleApiError(err));
+    } finally {
+      setDownloading(null);
+    }
+  };
+
+  const removeWinner = async () => {
+    if (!application) return;
+    setActionLoading(true);
+    try {
+      const response = await apiClient.unmarkScholarshipWinner(application.id);
+      setApplication(response.data);
+      toast.success('Winner removed');
+    } catch (err) {
+      toast.error(handleApiError(err));
+    } finally {
+      setActionLoading(false);
+      setRemoveWinnerOpen(false);
     }
   };
 
@@ -180,6 +212,11 @@ export function ScholarshipApplicationDetailPage() {
           {canPrintAdmitCard && (
             <Button variant="outline" onClick={downloadAdmitCard} disabled={downloading !== null}>
               {downloading === 'admit' ? 'Preparing…' : 'Download admit card'}
+            </Button>
+          )}
+          {canPrintAdmitCard && application.scholarship_grade && (
+            <Button variant="outline" onClick={downloadCertificate} disabled={downloading !== null}>
+              {downloading === 'certificate' ? 'Preparing…' : 'Download certificate'}
             </Button>
           )}
           {application.status === 'PENDING' && (
@@ -319,6 +356,36 @@ export function ScholarshipApplicationDetailPage() {
                 </p>
               </div>
             )}
+            {canPrintAdmitCard && (
+              <div>
+                <p className="text-sm font-medium text-gray-500">Scholarship result</p>
+                {application.scholarship_grade ? (
+                  <p className="text-base">
+                    Winner — {application.scholarship_grade}
+                    {application.certificate_serial != null && (
+                      <span className="text-gray-600"> (Sl. No. {formatRollNumber(application.certificate_serial)})</span>
+                    )}
+                  </p>
+                ) : (
+                  <p className="text-base text-gray-600">Not marked as a winner</p>
+                )}
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <Button size="sm" variant="outline" onClick={() => setWinnerDialogOpen(true)}>
+                    {application.scholarship_grade ? 'Change grade' : 'Mark as winner'}
+                  </Button>
+                  {application.scholarship_grade && (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setRemoveWinnerOpen(true)}
+                      disabled={actionLoading}
+                    >
+                      Remove winner
+                    </Button>
+                  )}
+                </div>
+              </div>
+            )}
             <div>
               <p className="text-sm font-medium text-gray-500">Applied at</p>
               <p className="text-base">{formatDate(application.created_at)}</p>
@@ -371,6 +438,34 @@ export function ScholarshipApplicationDetailPage() {
           </CardContent>
         </Card>
       </div>
+
+      {canPrintAdmitCard && (
+        <MarkWinnerDialog
+          key={`${application.id}-${application.scholarship_grade ?? ''}`}
+          application={application}
+          open={winnerDialogOpen}
+          onOpenChange={setWinnerDialogOpen}
+          onSaved={setApplication}
+        />
+      )}
+
+      <AlertDialog open={removeWinnerOpen} onOpenChange={setRemoveWinnerOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Remove winner</AlertDialogTitle>
+            <AlertDialogDescription>
+              This removes the grade and takes the student off the public scholarship holders list. The certificate
+              serial number is kept and reused if you mark them again.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={removeWinner} disabled={actionLoading}>
+              {actionLoading ? 'Removing...' : 'Remove'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <AlertDialog
         open={confirmDialog.open && confirmDialog.action === 'approve'}

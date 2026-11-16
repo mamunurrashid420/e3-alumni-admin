@@ -495,6 +495,26 @@ class ApiClient {
     return response.data;
   }
 
+  async markScholarshipWinner(id: number, grade: string): Promise<ScholarshipApplicationDetailResponse> {
+    const response = await this.client.put<ScholarshipApplicationDetailResponse>(
+      endpoints.scholarshipApplicationWinner(id),
+      { scholarship_grade: grade }
+    );
+    return response.data;
+  }
+
+  async unmarkScholarshipWinner(id: number): Promise<ScholarshipApplicationDetailResponse> {
+    const response = await this.client.delete<ScholarshipApplicationDetailResponse>(
+      endpoints.scholarshipApplicationWinner(id)
+    );
+    return response.data;
+  }
+
+  async getScholarshipGrades(): Promise<string[]> {
+    const response = await this.client.get<{ data: string[] }>(endpoints.scholarshipGrades);
+    return response.data.data;
+  }
+
   /** The applicant's photo as a data URL (for drawing into a PDF), or null when there is none. */
   async getScholarshipApplicationPhotoDataUrl(id: number): Promise<string | null> {
     const response = await this.client.get<Blob>(endpoints.scholarshipApplicationPhoto(id), {
