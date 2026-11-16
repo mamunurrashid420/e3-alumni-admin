@@ -243,9 +243,15 @@ export function PaymentDetailPage() {
             <div>
               <p className="text-sm font-medium text-gray-500">Payment Purpose</p>
               <p className="text-base">
-                {PAYMENT_PURPOSE_LABELS[payment.payment_purpose]}
+                {PAYMENT_PURPOSE_LABELS[payment.payment_purpose] ?? payment.payment_purpose}
               </p>
             </div>
+            {payment.payment_purpose_details && (
+              <div>
+                <p className="text-sm font-medium text-gray-500">Purpose Details</p>
+                <p className="text-base break-words">{payment.payment_purpose_details}</p>
+              </div>
+            )}
             <div>
               <p className="text-sm font-medium text-gray-500">Payment Amount</p>
               <p className="text-base font-semibold text-green-600">

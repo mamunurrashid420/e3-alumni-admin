@@ -10,7 +10,18 @@ export type PaymentPurpose =
   | 'ASSOCIATE_MEMBERSHIP_FEES'
   | 'GENERAL_MEMBERSHIP_FEES'
   | 'LIFETIME_MEMBERSHIP_FEES'
+  | 'YEARLY_SUBSCRIPTION_ASSOCIATE_MEMBER'
+  | 'YEARLY_SUBSCRIPTION_GENERAL_MEMBER'
+  | 'YEARLY_SUBSCRIPTION_LIFETIME_MEMBER'
   | 'SPECIAL_YEARLY_CONTRIBUTION_EXECUTIVE'
+  | 'REUNION_REGISTRATION_FEE'
+  | 'PICNIC_REGISTRATION_FEE'
+  | 'GET_TOGETHER_REGISTRATION_FEE'
+  | 'OTHER_EVENT_FEE'
+  | 'DEBATE_COMPETITION_FEE'
+  | 'SPORTS_COMPETITION_FEE'
+  | 'FAIR_COMPETITION_FEE'
+  | 'APPLICATION_PROCESSING_FEE'
   | 'DONATIONS'
   | 'PATRON'
   | 'OTHERS';
@@ -202,6 +213,7 @@ export interface Payment {
   address: string;
   mobile_number: string;
   payment_purpose: PaymentPurpose;
+  payment_purpose_details: string | null;
   payment_amount: number;
   payment_proof_file: string | null;
   receipt_file: string | null;

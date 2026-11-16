@@ -259,7 +259,12 @@ export function PaymentsListPage() {
                       <TableCell>{payment.member_id || 'N/A'}</TableCell>
                       <TableCell>{payment.name}</TableCell>
                       <TableCell>
-                        {PAYMENT_PURPOSE_LABELS[payment.payment_purpose]}
+                        {PAYMENT_PURPOSE_LABELS[payment.payment_purpose] ?? payment.payment_purpose}
+                        {payment.payment_purpose_details && (
+                          <span className="block text-xs text-gray-500">
+                            {payment.payment_purpose_details}
+                          </span>
+                        )}
                       </TableCell>
                       <TableCell>{formatCurrency(payment.payment_amount)}</TableCell>
                       <TableCell>
