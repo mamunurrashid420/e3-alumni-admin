@@ -26,6 +26,7 @@ import { formatDate } from '@/lib/format';
 import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
 import { formatDmy, formatRollNumber } from '@/lib/admitCardDefaults';
+import { generateAdmitCard } from '@/lib/admitCardGenerator';
 
 const GENDER_LABELS = { MALE: 'Male', FEMALE: 'Female', OTHER: 'Other' } as const;
 
@@ -43,6 +44,19 @@ export function ScholarshipApplicationDetailPage() {
     action: 'approve' | 'reject' | null;
   }>({ open: false, action: null });
   const [rejectReason, setRejectReason] = useState('');
+  const [downloading, setDownloading] = useState<'admit' | 'certificate' | null>(null);
+
+  const downloadAdmitCard = async () => {
+    if (!application?.scholarship) return;
+    setDownloading('admit');
+    try {
+      await generateAdmitCard(application, application.scholarship);
+    } catch (err) {
+      toast.error(handleApiError(err));
+    } finally {
+      setDownloading(null);
+    }
+  };
 
   useEffect(() => {
     loadApplication();
@@ -140,9 +154,14 @@ export function ScholarshipApplicationDetailPage() {
     );
   }
 
+  const canPrintAdmitCard =
+    application.status === 'APPROVED' &&
+    application.scholarship?.has_admit_card === true &&
+    application.roll_number != null;
+
   return (
     <div className="space-y-4 lg:space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Scholarship Application #{application.id}</h1>
           <p className="text-gray-600 mt-1">
@@ -158,6 +177,11 @@ export function ScholarshipApplicationDetailPage() {
           <Badge variant={getStatusBadgeVariant(application.status)}>
             {STATUS_LABELS[application.status]}
           </Badge>
+          {canPrintAdmitCard && (
+            <Button variant="outline" onClick={downloadAdmitCard} disabled={downloading !== null}>
+              {downloading === 'admit' ? 'Preparing…' : 'Download admit card'}
+            </Button>
+          )}
           {application.status === 'PENDING' && (
             <div className="flex gap-2">
               <Button

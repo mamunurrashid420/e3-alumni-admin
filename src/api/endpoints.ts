@@ -82,6 +82,8 @@ export const endpoints = {
     `${API_BASE}/scholarship-applications/${id}/approve`,
   rejectScholarshipApplication: (id: number) =>
     `${API_BASE}/scholarship-applications/${id}/reject`,
+  scholarshipApplicationPhoto: (id: number) =>
+    `${API_BASE}/scholarship-applications/${id}/photo`,
 
   // Homepage content
   galleryPhotos: `${API_BASE}/gallery-photos`,

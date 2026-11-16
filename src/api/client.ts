@@ -495,6 +495,23 @@ class ApiClient {
     return response.data;
   }
 
+  /** The applicant's photo as a data URL (for drawing into a PDF), or null when there is none. */
+  async getScholarshipApplicationPhotoDataUrl(id: number): Promise<string | null> {
+    const response = await this.client.get<Blob>(endpoints.scholarshipApplicationPhoto(id), {
+      responseType: 'blob',
+      validateStatus: (status) => status === 200 || status === 404,
+    });
+    if (response.status === 404) {
+      return null;
+    }
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = () => reject(new Error('Could not read the photo.'));
+      reader.readAsDataURL(response.data);
+    });
+  }
+
   async rejectScholarshipApplication(
     id: number,
     rejectedReason?: string
