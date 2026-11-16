@@ -44,6 +44,7 @@ import type {
   ScholarshipApplication,
   ScholarshipApplicationStatus,
   ScholarshipListResponse,
+  ScholarshipInput,
   ScholarshipDetailResponse,
   ScholarshipApplicationDetailResponse,
   ApproveScholarshipApplicationResponse,
@@ -435,13 +436,7 @@ class ApiClient {
     return response.data;
   }
 
-  async createScholarship(data: {
-    title: string;
-    description?: string | null;
-    category?: string | null;
-    is_active?: boolean;
-    sort_order?: number;
-  }): Promise<ScholarshipDetailResponse> {
+  async createScholarship(data: ScholarshipInput): Promise<ScholarshipDetailResponse> {
     const response = await this.client.post<ScholarshipDetailResponse>(
       endpoints.scholarships,
       data
@@ -451,13 +446,7 @@ class ApiClient {
 
   async updateScholarship(
     id: number,
-    data: Partial<{
-      title: string;
-      description: string | null;
-      category: string | null;
-      is_active: boolean;
-      sort_order: number;
-    }>
+    data: Partial<ScholarshipInput>
   ): Promise<ScholarshipDetailResponse> {
     const response = await this.client.put<ScholarshipDetailResponse>(
       endpoints.scholarship(id),

@@ -25,6 +25,9 @@ import { STATUS_LABELS } from '@/lib/constants';
 import { formatDate } from '@/lib/format';
 import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
+import { formatDmy, formatRollNumber } from '@/lib/admitCardDefaults';
+
+const GENDER_LABELS = { MALE: 'Male', FEMALE: 'Female', OTHER: 'Other' } as const;
 
 export function ScholarshipApplicationDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -213,10 +216,52 @@ export function ScholarshipApplicationDetailPage() {
                 <p className="text-base">{application.school_name}</p>
               </div>
             )}
+            {application.eiin && (
+              <div>
+                <p className="text-sm font-medium text-gray-500">EIIN</p>
+                <p className="text-base">{application.eiin}</p>
+              </div>
+            )}
+            {application.father_name && (
+              <div>
+                <p className="text-sm font-medium text-gray-500">Father&apos;s name</p>
+                <p className="text-base">{application.father_name}</p>
+              </div>
+            )}
+            {application.mother_name && (
+              <div>
+                <p className="text-sm font-medium text-gray-500">Mother&apos;s name</p>
+                <p className="text-base">{application.mother_name}</p>
+              </div>
+            )}
             {application.parent_or_guardian_name && (
               <div>
                 <p className="text-sm font-medium text-gray-500">Parent / Guardian</p>
                 <p className="text-base">{application.parent_or_guardian_name}</p>
+              </div>
+            )}
+            {application.date_of_birth && (
+              <div>
+                <p className="text-sm font-medium text-gray-500">Date of birth</p>
+                <p className="text-base">{formatDmy(application.date_of_birth)}</p>
+              </div>
+            )}
+            {application.gender && (
+              <div>
+                <p className="text-sm font-medium text-gray-500">Gender</p>
+                <p className="text-base">{GENDER_LABELS[application.gender]}</p>
+              </div>
+            )}
+            {application.photo && (
+              <div>
+                <p className="text-sm font-medium text-gray-500">Photo</p>
+                <a href={application.photo} target="_blank" rel="noopener noreferrer">
+                  <img
+                    src={application.photo}
+                    alt={`Photo of ${application.applicant_name}`}
+                    className="mt-1 h-28 w-24 rounded border object-cover"
+                  />
+                </a>
               </div>
             )}
             {application.statement && (
@@ -242,6 +287,14 @@ export function ScholarshipApplicationDetailPage() {
                 <p className="text-sm text-gray-600">{application.scholarship.category}</p>
               )}
             </div>
+            {application.scholarship?.has_admit_card && (
+              <div>
+                <p className="text-sm font-medium text-gray-500">Roll No.</p>
+                <p className="text-base">
+                  {application.roll_number != null ? formatRollNumber(application.roll_number) : '— (given on approval)'}
+                </p>
+              </div>
+            )}
             <div>
               <p className="text-sm font-medium text-gray-500">Applied at</p>
               <p className="text-base">{formatDate(application.created_at)}</p>

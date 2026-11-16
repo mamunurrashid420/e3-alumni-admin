@@ -23,6 +23,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { STATUS_LABELS } from '@/lib/constants';
 import { formatDate } from '@/lib/format';
+import { formatRollNumber } from '@/lib/admitCardDefaults';
 import {
   Card,
   CardContent,
@@ -159,6 +160,8 @@ export function ScholarshipApplicationsListPage() {
                     <TableHead>Scholarship</TableHead>
                     <TableHead>Phone</TableHead>
                     <TableHead>Status</TableHead>
+                    <TableHead>Roll No.</TableHead>
+                    <TableHead>Grade</TableHead>
                     <TableHead>Applied</TableHead>
                     <TableHead className="text-right">Actions</TableHead>
                   </TableRow>
@@ -179,6 +182,8 @@ export function ScholarshipApplicationsListPage() {
                           {STATUS_LABELS[app.status]}
                         </Badge>
                       </TableCell>
+                      <TableCell>{app.roll_number != null ? formatRollNumber(app.roll_number) : '—'}</TableCell>
+                      <TableCell>{app.scholarship_grade ?? '—'}</TableCell>
                       <TableCell>{formatDate(app.created_at)}</TableCell>
                       <TableCell className="text-right">
                         <Button size="sm" variant="outline" asChild>

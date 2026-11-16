@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useScholarships } from '@/hooks/useScholarships';
 import { apiClient } from '@/api/client';
-import type { Scholarship } from '@/types/api';
+import type { Scholarship, ScholarshipInput } from '@/types/api';
 import { Button } from '@/components/ui/button';
 import { ExportExcelButton } from '@/components/ExportExcelButton';
 import { endpoints } from '@/api/endpoints';
@@ -41,6 +41,17 @@ import {
 } from '@/components/ui/card';
 import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
+import { ExamSettingsFields, type ExamSettings } from '@/components/scholarship/ExamSettingsFields';
+
+const emptyExam = (): ExamSettings => ({
+  has_admit_card: false,
+  exam_title: '',
+  exam_centre: '',
+  exam_year: new Date().getFullYear(),
+  exam_subjects: [],
+  exam_instructions: '',
+  results_published_on: '',
+});
 
 const emptyForm = {
   title: '',
@@ -56,6 +67,7 @@ export function ScholarshipsListPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<Scholarship | null>(null);
   const [form, setForm] = useState<FormState>(emptyForm);
+  const [exam, setExam] = useState<ExamSettings>(emptyExam);
   const [submitting, setSubmitting] = useState(false);
   const [deleteId, setDeleteId] = useState<number | null>(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
@@ -63,6 +75,7 @@ export function ScholarshipsListPage() {
   const openAdd = () => {
     setEditing(null);
     setForm(emptyForm);
+    setExam(emptyExam());
     setDialogOpen(true);
   };
 
@@ -75,6 +88,15 @@ export function ScholarshipsListPage() {
       is_active: row.is_active,
       sort_order: row.sort_order,
     });
+    setExam({
+      has_admit_card: row.has_admit_card,
+      exam_title: row.exam_title ?? '',
+      exam_centre: row.exam_centre ?? '',
+      exam_year: row.exam_year ?? new Date().getFullYear(),
+      exam_subjects: row.exam_subjects ?? [],
+      exam_instructions: row.exam_instructions ?? '',
+      results_published_on: row.results_published_on ?? '',
+    });
     setDialogOpen(true);
   };
 
@@ -82,12 +104,20 @@ export function ScholarshipsListPage() {
     e.preventDefault();
     setSubmitting(true);
     try {
-      const payload = {
+      const subjects = exam.exam_subjects.map((s) => s.trim()).filter(Boolean);
+      const payload: ScholarshipInput = {
         title: form.title,
         description: form.description || null,
         category: form.category || null,
         is_active: form.is_active,
         sort_order: form.sort_order,
+        has_admit_card: exam.has_admit_card,
+        exam_title: exam.exam_title.trim() || null,
+        exam_centre: exam.exam_centre.trim() || null,
+        exam_year: exam.exam_year || null,
+        exam_subjects: subjects.length > 0 || exam.has_admit_card ? subjects : null,
+        exam_instructions: exam.exam_instructions.trim() || null,
+        results_published_on: exam.results_published_on || null,
       };
       if (editing) {
         await apiClient.updateScholarship(editing.id, payload);
@@ -178,6 +208,7 @@ export function ScholarshipsListPage() {
                     <TableHead>Title</TableHead>
                     <TableHead>Category</TableHead>
                     <TableHead>Active</TableHead>
+                    <TableHead>Exam</TableHead>
                     <TableHead className="text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -188,6 +219,7 @@ export function ScholarshipsListPage() {
                       <TableCell className="font-medium">{row.title}</TableCell>
                       <TableCell>{row.category ?? '—'}</TableCell>
                       <TableCell>{row.is_active ? 'Yes' : 'No'}</TableCell>
+                      <TableCell>{row.has_admit_card ? row.exam_year ?? 'Yes' : '—'}</TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-2">
                           <Button size="sm" variant="outline" onClick={() => openEdit(row)}>
@@ -212,7 +244,7 @@ export function ScholarshipsListPage() {
       </Card>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent>
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle>{editing ? 'Edit Scholarship' : 'Add Scholarship'}</DialogTitle>
           </DialogHeader>
@@ -267,6 +299,7 @@ export function ScholarshipsListPage() {
                 }
               />
             </div>
+            <ExamSettingsFields value={exam} onChange={setExam} />
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
                 Cancel

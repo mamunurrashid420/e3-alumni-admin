@@ -293,9 +293,34 @@ export interface Scholarship {
   category: string | null;
   is_active: boolean;
   sort_order: number;
+  has_admit_card: boolean;
+  exam_title: string | null;
+  exam_centre: string | null;
+  exam_year: number | null;
+  exam_subjects: string[] | null;
+  exam_instructions: string | null;
+  results_published_on: string | null;
   created_at: string;
   updated_at: string;
 }
+
+/** Body of create/update scholarship requests. */
+export interface ScholarshipInput {
+  title: string;
+  description: string | null;
+  category: string | null;
+  is_active: boolean;
+  sort_order: number;
+  has_admit_card: boolean;
+  exam_title: string | null;
+  exam_centre: string | null;
+  exam_year: number | null;
+  exam_subjects: string[] | null;
+  exam_instructions: string | null;
+  results_published_on: string | null;
+}
+
+export type ScholarshipGender = 'MALE' | 'FEMALE' | 'OTHER';
 
 export interface ScholarshipApplication {
   id: number;
@@ -308,6 +333,15 @@ export interface ScholarshipApplication {
   class_or_grade: string | null;
   school_name: string | null;
   parent_or_guardian_name: string | null;
+  eiin: string | null;
+  father_name: string | null;
+  mother_name: string | null;
+  date_of_birth: string | null;
+  gender: ScholarshipGender | null;
+  photo: string | null;
+  roll_number: number | null;
+  scholarship_grade: string | null;
+  certificate_serial: number | null;
   academic_proof_file: string | null;
   other_document_file: string | null;
   statement: string | null;
