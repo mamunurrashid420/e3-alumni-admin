@@ -317,7 +317,7 @@ export function ScholarshipsListPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Delete scholarship</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to remove this scholarship? This cannot be undone.
+              Are you sure you want to remove this scholarship? Its pending and rejected applications are removed too. This cannot be undone. Scholarships with approved applications can&apos;t be deleted; make them inactive instead.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

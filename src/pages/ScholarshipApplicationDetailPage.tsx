@@ -190,6 +190,9 @@ export function ScholarshipApplicationDetailPage() {
     application.status === 'APPROVED' &&
     application.scholarship?.has_admit_card === true &&
     application.roll_number != null;
+  // Winner controls stay available even if the exam is switched off later, so a winner can
+  // still be printed or taken off the public holders list.
+  const isWinner = application.status === 'APPROVED' && !!application.scholarship_grade;
 
   return (
     <div className="space-y-4 lg:space-y-6">
@@ -214,7 +217,7 @@ export function ScholarshipApplicationDetailPage() {
               {downloading === 'admit' ? 'Preparing…' : 'Download admit card'}
             </Button>
           )}
-          {canPrintAdmitCard && application.scholarship_grade && (
+          {isWinner && (
             <Button variant="outline" onClick={downloadCertificate} disabled={downloading !== null}>
               {downloading === 'certificate' ? 'Preparing…' : 'Download certificate'}
             </Button>
@@ -356,7 +359,7 @@ export function ScholarshipApplicationDetailPage() {
                 </p>
               </div>
             )}
-            {canPrintAdmitCard && (
+            {(canPrintAdmitCard || isWinner) && (
               <div>
                 <p className="text-sm font-medium text-gray-500">Scholarship result</p>
                 {application.scholarship_grade ? (
@@ -370,9 +373,11 @@ export function ScholarshipApplicationDetailPage() {
                   <p className="text-base text-gray-600">Not marked as a winner</p>
                 )}
                 <div className="mt-2 flex flex-wrap gap-2">
-                  <Button size="sm" variant="outline" onClick={() => setWinnerDialogOpen(true)}>
-                    {application.scholarship_grade ? 'Change grade' : 'Mark as winner'}
-                  </Button>
+                  {canPrintAdmitCard && (
+                    <Button size="sm" variant="outline" onClick={() => setWinnerDialogOpen(true)}>
+                      {application.scholarship_grade ? 'Change grade' : 'Mark as winner'}
+                    </Button>
+                  )}
                   {application.scholarship_grade && (
                     <Button
                       size="sm"
