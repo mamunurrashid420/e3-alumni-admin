@@ -36,6 +36,7 @@ import { ScholarshipApplicationDetailPage } from '@/pages/ScholarshipApplication
 import { SiteSettingsPage } from '@/pages/SiteSettingsPage';
 import { ProgramsListPage } from '@/pages/ProgramsListPage';
 import { ConstitutionPagesListPage } from '@/pages/ConstitutionPagesListPage';
+import { ConstitutionPageEditPage } from '@/pages/ConstitutionPageEditPage';
 import { useAuthStore } from '@/stores/authStore';
 
 function App() {
@@ -92,6 +93,8 @@ function App() {
             <Route path="settings" element={<SiteSettingsPage />} />
             <Route path="programs" element={<ProgramsListPage />} />
             <Route path="constitution-pages" element={<ConstitutionPagesListPage />} />
+            <Route path="constitution-pages/new" element={<ConstitutionPageEditPage />} />
+            <Route path="constitution-pages/:id/edit" element={<ConstitutionPageEditPage />} />
           </Route>
           <Route path="*" element={<Navigate to={isAuthenticated ? '/dashboard' : '/login'} replace />} />
         </Routes>
