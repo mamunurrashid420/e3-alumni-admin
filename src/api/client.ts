@@ -57,6 +57,9 @@ import type {
   SiteSettingChange,
   UpdateSiteSettingsResponse,
   Program,
+  ConstitutionPage,
+  ConstitutionPagePayload,
+  UploadedImage,
 } from '@/types/api';
 import { endpoints } from './endpoints';
 import { getCookie, setCookie, removeCookie } from '@/lib/cookie';
@@ -1285,6 +1288,41 @@ class ApiClient {
 
   async reorderPrograms(ids: number[]): Promise<{ data: Program[] }> {
     const response = await this.client.post<{ data: Program[] }>(endpoints.programsReorder, { ids });
+    return response.data;
+  }
+
+  // Constitution pages (pages + subpages)
+  async getConstitutionPages(): Promise<{ data: ConstitutionPage[] }> {
+    const response = await this.client.get<{ data: ConstitutionPage[] }>(endpoints.constitutionPages);
+    return response.data;
+  }
+
+  async createConstitutionPage(payload: ConstitutionPagePayload): Promise<{ data: ConstitutionPage }> {
+    const response = await this.client.post<{ data: ConstitutionPage }>(endpoints.constitutionPages, payload);
+    return response.data;
+  }
+
+  async updateConstitutionPage(id: number, payload: ConstitutionPagePayload): Promise<{ data: ConstitutionPage }> {
+    const response = await this.client.put<{ data: ConstitutionPage }>(endpoints.constitutionPage(id), payload);
+    return response.data;
+  }
+
+  async deleteConstitutionPage(id: number): Promise<void> {
+    await this.client.delete(endpoints.constitutionPage(id));
+  }
+
+  async reorderConstitutionPages(parentId: number | null, ids: number[]): Promise<{ data: ConstitutionPage[] }> {
+    const response = await this.client.post<{ data: ConstitutionPage[] }>(endpoints.constitutionPagesReorder, {
+      parent_id: parentId,
+      ids,
+    });
+    return response.data;
+  }
+
+  async uploadConstitutionImage(file: File): Promise<{ data: UploadedImage }> {
+    const form = new FormData();
+    form.append('image', file);
+    const response = await this.client.post<{ data: UploadedImage }>(endpoints.constitutionPageImages, form);
     return response.data;
   }
 }

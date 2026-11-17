@@ -101,6 +101,10 @@ export const endpoints = {
   programs: `${API_BASE}/programs`,
   program: (id: number) => `${API_BASE}/programs/${id}`,
   programsReorder: `${API_BASE}/programs/reorder`,
+  constitutionPages: `${API_BASE}/constitution-pages`,
+  constitutionPage: (id: number) => `${API_BASE}/constitution-pages/${id}`,
+  constitutionPagesReorder: `${API_BASE}/constitution-pages/reorder`,
+  constitutionPageImages: `${API_BASE}/constitution-pages/images`,
   job: (id: number) => `${API_BASE}/jobs/${id}`,
 
   // Excel exports (super admin)

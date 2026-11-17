@@ -35,6 +35,7 @@ import { ScholarshipApplicationsListPage } from '@/pages/ScholarshipApplications
 import { ScholarshipApplicationDetailPage } from '@/pages/ScholarshipApplicationDetailPage';
 import { SiteSettingsPage } from '@/pages/SiteSettingsPage';
 import { ProgramsListPage } from '@/pages/ProgramsListPage';
+import { ConstitutionPagesListPage } from '@/pages/ConstitutionPagesListPage';
 import { useAuthStore } from '@/stores/authStore';
 
 function App() {
@@ -90,6 +91,7 @@ function App() {
             <Route path="about/batch-representatives" element={<BatchRepresentativesListPage />} />
             <Route path="settings" element={<SiteSettingsPage />} />
             <Route path="programs" element={<ProgramsListPage />} />
+            <Route path="constitution-pages" element={<ConstitutionPagesListPage />} />
           </Route>
           <Route path="*" element={<Navigate to={isAuthenticated ? '/dashboard' : '/login'} replace />} />
         </Routes>

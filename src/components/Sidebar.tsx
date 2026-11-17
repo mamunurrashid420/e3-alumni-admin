@@ -216,6 +216,14 @@ function SidebarNav({ onLinkClick }: { onLinkClick?: () => void }) {
           <span>Programs</span>
         </NavLink>
         <NavLink
+          to="/constitution-pages"
+          className={linkClass}
+          onClick={onLinkClick}
+        >
+          <BookOpen className="w-5 h-5" />
+          <span>Constitution</span>
+        </NavLink>
+        <NavLink
           to="/settings"
           className={linkClass}
           onClick={onLinkClick}

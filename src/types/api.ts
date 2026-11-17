@@ -674,6 +674,25 @@ export interface Program {
   sort_order: number;
 }
 
+export interface ConstitutionPage {
+  id: number;
+  parent_id: number | null;
+  title: string;
+  slug: string;
+  content: string | null;
+  sort_order: number;
+  is_hidden: boolean;
+  children?: ConstitutionPage[];
+}
+
+export type ConstitutionPagePayload = Partial<Pick<ConstitutionPage, 'title' | 'slug' | 'parent_id' | 'content' | 'is_hidden'>>;
+
+export interface UploadedImage {
+  url: string;
+  width: number;
+  height: number;
+}
+
 export interface UpdateSiteSettingsResponse {
   data: SiteSettings;
   changed: string[];
