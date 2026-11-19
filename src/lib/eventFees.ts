@@ -1,4 +1,4 @@
-import type { EventFee, EventFeeInput } from '@/types/api';
+import type { EventFee, EventFeeInput, EventRegistrationFeeLine } from '@/types/api';
 
 /** Fee list for a new event: the two mandatory rows. */
 export const DEFAULT_EVENT_FEES: EventFeeInput[] = [
@@ -33,4 +33,19 @@ export function feeListError(fees: EventFeeInput[]): string | null {
     return 'Fee row names must be different.';
   }
   return null;
+}
+
+/** Taka amount for display: `৳2,500`, or `৳999.99` when there are poisha. */
+export function formatTaka(amount: number): string {
+  const whole = Number.isInteger(amount);
+  return `৳${amount.toLocaleString('en-IN', {
+    minimumFractionDigits: whole ? 0 : 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+/** One-line breakdown of a registration, e.g. `Member ×1, Guest ×2`. */
+export function feeBreakdown(lines: EventRegistrationFeeLine[] | undefined): string {
+  if (!lines || lines.length === 0) return '—';
+  return lines.map((line) => `${line.name} ×${line.count}`).join(', ');
 }

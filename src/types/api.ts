@@ -555,6 +555,13 @@ export interface EventDetailResponse {
   data: Event;
 }
 
+export interface EventRegistrationFeeLine {
+  name: string;
+  amount: number;
+  count: number;
+  subtotal: number;
+}
+
 export interface EventRegistration {
   id: number;
   event_id: number;
@@ -563,6 +570,12 @@ export interface EventRegistration {
   phone: string | null;
   address: string | null;
   ssc_jsc: string | null;
+  father_name: string | null;
+  gender: string | null;
+  occupation: string | null;
+  team_name: string | null;
+  team_member_count: number | null;
+  fees?: EventRegistrationFeeLine[];
   registered_at: string;
   notes: string | null;
   guest_count: number;

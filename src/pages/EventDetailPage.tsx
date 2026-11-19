@@ -28,6 +28,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { formatDateTime } from '@/lib/format';
+import { feeBreakdown, formatTaka } from '@/lib/eventFees';
 import { Calendar, MapPin, Pencil, ArrowLeft } from 'lucide-react';
 import { PhotoViewer } from '@/components/PhotoViewer';
 import type { EventRegistration } from '@/types/api';
@@ -111,6 +112,9 @@ export function EventDetailPage() {
             <ArrowLeft className="w-4 h-4" />
           </Button>
           <h1 className="text-2xl xl:text-3xl font-bold">{event.title}</h1>
+          <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
+            {event.kind_label}
+          </span>
         </div>
         <Button onClick={() => navigate(`/events/${event.id}/edit`)}>
           <Pencil className="w-4 h-4 mr-2" />
@@ -244,11 +248,12 @@ export function EventDetailPage() {
                       <TableHead className="w-[11%] min-w-0">Email</TableHead>
                       <TableHead className="w-[8%] min-w-0">Phone</TableHead>
                       <TableHead className="w-[11%] min-w-0">Address</TableHead>
-                      <TableHead className="w-[6%] min-w-0">SSC Batch</TableHead>
-                      <TableHead className="w-[5%] min-w-0 text-right">Guests</TableHead>
+                      <TableHead className="w-[6%] min-w-0">
+                        {event.is_competition ? 'Team / Institute' : 'SSC/JSC batch'}
+                      </TableHead>
+                      <TableHead className="w-[10%] min-w-0">Fees</TableHead>
                       <TableHead className="w-[9%] min-w-0">Guest details</TableHead>
-                      <TableHead className="w-[5%] min-w-0 text-right">Fee</TableHead>
-                      <TableHead className="w-[5%] min-w-0 text-right">Total fees</TableHead>
+                      <TableHead className="w-[5%] min-w-0 text-right">Total</TableHead>
                       <TableHead className="w-[5%] min-w-0">Payment</TableHead>
                       <TableHead className="w-[9%] min-w-0">Notes</TableHead>
                       <TableHead className="w-[9%] min-w-0">Registered at</TableHead>
@@ -283,18 +288,20 @@ export function EventDetailPage() {
                           <TableCell className="min-w-0 truncate" title={address || undefined}>
                             {address || '—'}
                           </TableCell>
-                          <TableCell className="min-w-0 truncate" title={reg.ssc_jsc ?? undefined}>
-                            {reg.ssc_jsc ?? '—'}
+                          <TableCell
+                            className="min-w-0 truncate"
+                            title={(event.is_competition ? reg.team_name : reg.ssc_jsc) ?? undefined}
+                          >
+                            {(event.is_competition ? reg.team_name : reg.ssc_jsc) ?? '—'}
                           </TableCell>
-                          <TableCell className="min-w-0 text-right">{reg.guest_count ?? 0}</TableCell>
+                          <TableCell className="min-w-0 truncate" title={feeBreakdown(reg.fees)}>
+                            {feeBreakdown(reg.fees)}
+                          </TableCell>
                           <TableCell className="min-w-0 truncate" title={guestDetails || undefined}>
                             {guestDetails || '—'}
                           </TableCell>
-                          <TableCell className="min-w-0 text-right">
-                            {reg.participant_fee != null ? reg.participant_fee : '—'}
-                          </TableCell>
-                          <TableCell className="min-w-0 text-right">
-                            {reg.total_fees != null ? reg.total_fees : '—'}
+                          <TableCell className="min-w-0 text-right whitespace-nowrap">
+                            {reg.total_fees != null ? formatTaka(reg.total_fees) : '—'}
                           </TableCell>
                           <TableCell
                             className="min-w-0"
@@ -346,7 +353,7 @@ export function EventDetailPage() {
             <DialogTitle>Registration details</DialogTitle>
           </DialogHeader>
           {selectedRegistration && (
-            <RegistrationDetailContent reg={selectedRegistration} />
+            <RegistrationDetailContent reg={selectedRegistration} isCompetition={event.is_competition} />
           )}
         </DialogContent>
       </Dialog>
@@ -354,7 +361,13 @@ export function EventDetailPage() {
   );
 }
 
-function RegistrationDetailContent({ reg }: { reg: EventRegistration }) {
+function RegistrationDetailContent({
+  reg,
+  isCompetition,
+}: {
+  reg: EventRegistration;
+  isCompetition: boolean;
+}) {
   const name = reg.name ?? reg.user?.name ?? '—';
   const email = reg.user?.email ?? '—';
   const phone = reg.phone ?? reg.user?.phone ?? '—';
@@ -364,18 +377,39 @@ function RegistrationDetailContent({ reg }: { reg: EventRegistration }) {
       <DetailRow label="Member ID" value={reg.user?.member_id ?? '—'} />
       <DetailRow label="Email" value={email} />
       <DetailRow label="Phone" value={phone} />
+      <DetailRow label="Father's name" value={reg.father_name ?? '—'} />
+      <DetailRow label="Gender" value={reg.gender ?? '—'} />
       <DetailRow label="Address" value={reg.address ?? '—'} />
-      <DetailRow label="SSC Batch" value={reg.ssc_jsc ?? '—'} />
-      <DetailRow label="Guests" value={String(reg.guest_count ?? 0)} />
+      {(!isCompetition || reg.ssc_jsc) && (
+        <DetailRow label="SSC/JSC batch" value={reg.ssc_jsc ?? '—'} />
+      )}
+      {(!isCompetition || reg.occupation) && (
+        <DetailRow label="Occupation with institute name" value={reg.occupation ?? '—'} />
+      )}
+      {(isCompetition || reg.team_name) && (
+        <DetailRow label="Team / Institute name" value={reg.team_name ?? '—'} />
+      )}
+      {(isCompetition || reg.team_member_count != null) && (
+        <DetailRow
+          label="Total team members"
+          value={reg.team_member_count != null ? String(reg.team_member_count) : '—'}
+        />
+      )}
+      <DetailRow
+        label="Fees"
+        value={
+          reg.fees && reg.fees.length > 0
+            ? reg.fees
+                .map((line) => `${line.name} ×${line.count} @ ${formatTaka(line.amount)} = ${formatTaka(line.subtotal)}`)
+                .join('; ')
+            : '—'
+        }
+      />
+      <DetailRow
+        label="Total"
+        value={reg.total_fees != null ? formatTaka(reg.total_fees) : '—'}
+      />
       <DetailRow label="Guest details" value={reg.guest_details ?? '—'} />
-      <DetailRow
-        label="Participant fee"
-        value={reg.participant_fee != null ? String(reg.participant_fee) : '—'}
-      />
-      <DetailRow
-        label="Total fees"
-        value={reg.total_fees != null ? String(reg.total_fees) : '—'}
-      />
       <DetailRow
         label="Payment"
         value={
