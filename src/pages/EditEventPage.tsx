@@ -2,7 +2,10 @@ import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useEvent } from '@/hooks/useEvent';
 import { apiClient } from '@/api/client';
-import type { EventStatus } from '@/types/api';
+import type { EventFeeInput, EventKind, EventStatus } from '@/types/api';
+import { EventFeeListEditor } from '@/components/events/EventFeeListEditor';
+import { feeListError, toFeeInputs } from '@/lib/eventFees';
+import { EventKindSelect } from '@/components/events/EventKindSelect';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -55,7 +58,8 @@ export function EditEventPage() {
   const [registrationOpensAt, setRegistrationOpensAt] = useState('');
   const [registrationClosesAt, setRegistrationClosesAt] = useState('');
   const [status, setStatus] = useState<EventStatus>('draft');
-  const [fee, setFee] = useState<string>('');
+  const [kind, setKind] = useState<EventKind | ''>('');
+  const [fees, setFees] = useState<EventFeeInput[]>([]);
   const [coverPhoto, setCoverPhoto] = useState<File | null>(null);
   const [coverPhotoPreview, setCoverPhotoPreview] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -80,7 +84,8 @@ export function EditEventPage() {
       setRegistrationOpensAt(toLocalDatetime(event.registration_opens_at));
       setRegistrationClosesAt(toLocalDatetime(event.registration_closes_at));
       setStatus(event.status);
-      setFee(event.fee != null ? String(event.fee) : '');
+      setKind(event.kind);
+      setFees(toFeeInputs(event.fees));
     }
   }, [event]);
 
@@ -100,6 +105,15 @@ export function EditEventPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (eventId == null) return;
+    if (kind === '') {
+      toast.error('Choose the kind of event.');
+      return;
+    }
+    const feeError = feeListError(fees);
+    if (feeError) {
+      toast.error(feeError);
+      return;
+    }
     setSubmitting(true);
     try {
       await apiClient.updateEvent(eventId, {
@@ -112,7 +126,8 @@ export function EditEventPage() {
         registration_closes_at: new Date(registrationClosesAt).toISOString(),
         status,
         cover_photo: coverPhoto ?? undefined,
-        fee: fee === '' ? null : Number(fee),
+        kind,
+        fees,
       });
       toast.success('Event updated');
       refetchEvent();
@@ -341,21 +356,8 @@ export function EditEventPage() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="fee">Event fee (per person)</Label>
-              <Input
-                id="fee"
-                type="number"
-                min={0}
-                step={0.01}
-                value={fee}
-                onChange={(e) => setFee(e.target.value)}
-                placeholder="Optional — same for participant and each guest"
-              />
-              <p className="text-xs text-muted-foreground">
-                Fee per participant and per guest. Total fees = fee × (1 + number of guests).
-              </p>
-            </div>
+            <EventKindSelect value={kind} onChange={setKind} />
+            <EventFeeListEditor value={fees} onChange={setFees} />
             <div className="space-y-2">
               <Label htmlFor="cover_photo">Cover photo</Label>
               <Input

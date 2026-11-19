@@ -41,6 +41,8 @@ import type {
   EventDetailResponse,
   EventRegistration,
   EventStatus,
+  EventKind,
+  EventFeeInput,
   ScholarshipApplication,
   ScholarshipApplicationStatus,
   ScholarshipListResponse,
@@ -65,6 +67,16 @@ import { endpoints } from './endpoints';
 import { getCookie, setCookie, removeCookie } from '@/lib/cookie';
 
 const AUTH_TOKEN_COOKIE = 'auth_token';
+
+/** Append an event fee list as fees[i][type|name|amount|id] (order = display order). */
+function appendFees(form: FormData, fees: EventFeeInput[]): void {
+  fees.forEach((fee, i) => {
+    if (fee.id != null) form.append(`fees[${i}][id]`, String(fee.id));
+    form.append(`fees[${i}][type]`, fee.type);
+    form.append(`fees[${i}][name]`, fee.name);
+    form.append(`fees[${i}][amount]`, fee.amount.trim());
+  });
+}
 
 class ApiClient {
   private client: AxiosInstance;
@@ -867,7 +879,8 @@ class ApiClient {
     registration_closes_at: string;
     status: EventStatus;
     cover_photo?: File | null;
-    fee?: number | null;
+    kind: EventKind;
+    fees: EventFeeInput[];
   }): Promise<EventDetailResponse> {
     const form = new FormData();
     form.append('title', data.title);
@@ -879,7 +892,8 @@ class ApiClient {
     form.append('registration_closes_at', data.registration_closes_at);
     form.append('status', data.status);
     if (data.cover_photo) form.append('cover_photo', data.cover_photo);
-    if (data.fee != null) form.append('fee', String(data.fee));
+    form.append('kind', data.kind);
+    appendFees(form, data.fees);
     const response = await this.client.post<EventDetailResponse>(
       endpoints.events,
       form
@@ -899,7 +913,8 @@ class ApiClient {
       registration_closes_at?: string;
       status?: EventStatus;
       cover_photo?: File | null;
-      fee?: number | null;
+      kind?: EventKind;
+      fees?: EventFeeInput[];
       photos?: File[];
     }
   ): Promise<EventDetailResponse> {
@@ -914,7 +929,8 @@ class ApiClient {
     if (data.registration_closes_at != null) form.append('registration_closes_at', data.registration_closes_at);
     if (data.status != null) form.append('status', data.status);
     if (data.cover_photo) form.append('cover_photo', data.cover_photo);
-    if (data.fee !== undefined) form.append('fee', data.fee === null || data.fee === '' ? '' : String(data.fee));
+    if (data.kind != null) form.append('kind', data.kind);
+    if (data.fees) appendFees(form, data.fees);
     if (data.photos?.length) {
       data.photos.forEach((file) => form.append('photos[]', file));
     }

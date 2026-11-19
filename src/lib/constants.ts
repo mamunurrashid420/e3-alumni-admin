@@ -8,6 +8,7 @@ import type {
   BloodGroup,
   StudentshipProofType,
   SelfDeclarationStatus,
+  EventKind,
 } from '@/types/api';
 
 export const APPLICATION_STATUSES: ApplicationStatus[] = [
@@ -130,3 +131,16 @@ export const SELF_DECLARATION_STATUS_LABELS: Record<SelfDeclarationStatus, strin
   APPROVED: 'Approved',
   REJECTED: 'Rejected',
 };
+
+/** Event kinds; the group decides which registration form the public site shows. */
+export const EVENT_KINDS: { value: EventKind; label: string; group: 'Gathering' | 'Competition' }[] = [
+  { value: 'reunion', label: 'Reunion', group: 'Gathering' },
+  { value: 'get_together', label: 'Get-together', group: 'Gathering' },
+  { value: 'picnic', label: 'Picnic', group: 'Gathering' },
+  { value: 'study_tour', label: 'Study tour', group: 'Gathering' },
+  { value: 'other_gathering', label: 'Other gathering', group: 'Gathering' },
+  { value: 'sports', label: 'Sports competition', group: 'Competition' },
+  { value: 'debate', label: 'Debate competition', group: 'Competition' },
+  { value: 'fair', label: 'Fair', group: 'Competition' },
+  { value: 'other_competition', label: 'Other competition', group: 'Competition' },
+];
