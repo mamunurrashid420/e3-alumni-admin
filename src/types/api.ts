@@ -486,6 +486,89 @@ export interface TeacherFilters {
   search?: string;
 }
 
+/** Where a batch-list row comes from: a member, a typed-in ex-student, or an ex-student linked to a member. */
+export type BatchRowSource = 'member' | 'ex_student' | 'linked';
+
+/** One row of the batch-wise student list. Linked rows show the member's live details. */
+export interface BatchStudentRow {
+  key: string;
+  source: BatchRowSource;
+  ex_student_id: number | null;
+  user_id: number | null;
+  member_id: string | null;
+  is_disabled: boolean;
+  batch_year: number | null;
+  name: string;
+  name_bangla: string | null;
+  photo: string | null;
+  father_name: string | null;
+  mother_name: string | null;
+  gender: string | null;
+  ssc_year: number | null;
+  jsc_year: number | null;
+  highest_educational_degree: string | null;
+  present_address: string | null;
+  permanent_address: string | null;
+  email: string | null;
+  mobile_number: string | null;
+  profession: string | null;
+  designation: string | null;
+  institute_name: string | null;
+  t_shirt_size: string | null;
+  blood_group: string | null;
+  /** Ex-student rows only; always empty for member rows. */
+  health_condition: string | null;
+  is_deceased: boolean;
+  remarks: string | null;
+  /** Unlinked ex-student rows only: a member who may be the same person. */
+  possible_match: { user_id: number; member_id: string; name: string; reason: string } | null;
+}
+
+export interface BatchStudentFilters {
+  batch?: number;
+  source?: BatchRowSource;
+  /** alive / deceased / ill; deceased and ill apply to ex-student rows only. */
+  condition?: 'alive' | 'deceased' | 'ill';
+  search?: string;
+  page?: number;
+  per_page?: number;
+}
+
+export interface BatchStudentPage {
+  data: BatchStudentRow[];
+  meta: { current_page: number; last_page: number; per_page: number; total: number; from: number; to: number };
+}
+
+/** An ex-student row exactly as typed. */
+export interface ExStudent {
+  id: number;
+  user_id: number | null;
+  linked_member: { id: number; member_id: string; name: string } | null;
+  name: string;
+  name_bangla: string | null;
+  photo: string | null;
+  father_name: string | null;
+  mother_name: string | null;
+  gender: Gender | null;
+  ssc_year: number | null;
+  jsc_year: number | null;
+  highest_educational_degree: string | null;
+  present_address: string | null;
+  permanent_address: string | null;
+  email: string | null;
+  mobile_number: string | null;
+  profession: string | null;
+  designation: string | null;
+  institute_name: string | null;
+  t_shirt_size: TShirtSize | null;
+  blood_group: BloodGroup | null;
+  health_condition: string | null;
+  is_deceased: boolean;
+  remarks: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface HonorBoardEntry {
   id: number;
   role: HonorBoardRole;

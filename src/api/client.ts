@@ -33,6 +33,9 @@ import type {
   SubCommitteeSlug,
   Teacher,
   TeacherFilters,
+  BatchStudentFilters,
+  BatchStudentPage,
+  ExStudent,
   ExecutiveCommitteeEntry,
   MemberType,
   TermRoster,
@@ -751,6 +754,47 @@ class ApiClient {
 
   async reorderTeachers(ids: number[]): Promise<{ data: Teacher[] }> {
     const response = await this.client.post<{ data: Teacher[] }>(endpoints.teachersReorder, { ids });
+    return response.data;
+  }
+
+  // Batch-wise student list and ex-students
+  async getBatchStudents(filters: BatchStudentFilters = {}): Promise<BatchStudentPage> {
+    const response = await this.client.get<BatchStudentPage>(endpoints.batchStudents, { params: filters });
+    return response.data;
+  }
+
+  async getBatchStudentYears(): Promise<{ data: number[] }> {
+    const response = await this.client.get<{ data: number[] }>(endpoints.batchStudentYears);
+    return response.data;
+  }
+
+  async getExStudent(id: number): Promise<{ data: ExStudent }> {
+    const response = await this.client.get<{ data: ExStudent }>(endpoints.exStudent(id));
+    return response.data;
+  }
+
+  async createExStudent(data: FormData): Promise<{ data: ExStudent }> {
+    const response = await this.client.post<{ data: ExStudent }>(endpoints.exStudents, data);
+    return response.data;
+  }
+
+  async updateExStudent(id: number, data: FormData): Promise<{ data: ExStudent }> {
+    data.set('_method', 'PUT');
+    const response = await this.client.post<{ data: ExStudent }>(endpoints.exStudent(id), data);
+    return response.data;
+  }
+
+  async deleteExStudent(id: number): Promise<void> {
+    await this.client.delete(endpoints.exStudent(id));
+  }
+
+  async linkExStudent(id: number, memberId: string): Promise<{ data: ExStudent }> {
+    const response = await this.client.post<{ data: ExStudent }>(endpoints.exStudentLink(id), { member_id: memberId });
+    return response.data;
+  }
+
+  async unlinkExStudent(id: number): Promise<{ data: ExStudent }> {
+    const response = await this.client.delete<{ data: ExStudent }>(endpoints.exStudentLink(id));
     return response.data;
   }
 

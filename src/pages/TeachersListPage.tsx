@@ -6,6 +6,7 @@ import { endpoints } from '@/api/endpoints';
 import { useTeachers } from '@/hooks/useTeachers';
 import { ExportExcelButton } from '@/components/ExportExcelButton';
 import { handleApiError } from '@/lib/errorHandler';
+import { cn } from '@/lib/utils';
 import { BLOOD_GROUPS, GENDERS, T_SHIRT_SIZES } from '@/lib/constants';
 import type { Teacher, TeacherFilters } from '@/types/api';
 import { Button } from '@/components/ui/button';
@@ -205,7 +206,7 @@ export function TeachersListPage() {
         <div className="flex flex-wrap gap-2">
           <select
             aria-label="Filter by status"
-            className={`${selectClass} w-40`}
+            className={cn(selectClass, 'w-40')}
             value={status ?? ''}
             onChange={(e) => setStatus((e.target.value || undefined) as TeacherFilters['status'])}
           >
@@ -215,7 +216,7 @@ export function TeachersListPage() {
           </select>
           <select
             aria-label="Filter by alive or deceased"
-            className={`${selectClass} w-36`}
+            className={cn(selectClass, 'w-36')}
             value={alive ?? ''}
             onChange={(e) => setAlive((e.target.value || undefined) as TeacherFilters['alive'])}
           >

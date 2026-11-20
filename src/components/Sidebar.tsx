@@ -25,6 +25,7 @@ import {
   LayoutGrid,
   CalendarRange,
   School,
+  ListChecks,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { SUB_COMMITTEES } from '@/lib/subCommittees';
@@ -243,6 +244,12 @@ function SidebarNav({ onLinkClick }: { onLinkClick?: () => void }) {
           <NavLink to="/school/teachers" className={linkClass} onClick={onLinkClick}>
             <GraduationCap className="w-5 h-5" />
             <span>Teachers &amp; Staff</span>
+          </NavLink>
+        </NavGroup>
+        <NavGroup label="Lists" icon={ListChecks} paths={['/lists/']}>
+          <NavLink to="/lists/batch-students" className={linkClass} onClick={onLinkClick}>
+            <Users className="w-5 h-5" />
+            <span>Batch-wise Student List</span>
           </NavLink>
         </NavGroup>
         <NavLink

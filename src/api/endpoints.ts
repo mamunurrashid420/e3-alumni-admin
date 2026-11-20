@@ -111,6 +111,11 @@ export const endpoints = {
   teachers: `${API_BASE}/teachers`,
   teacher: (id: number) => `${API_BASE}/teachers/${id}`,
   teachersReorder: `${API_BASE}/teachers/reorder`,
+  batchStudents: `${API_BASE}/batch-students`,
+  batchStudentYears: `${API_BASE}/batch-students/batch-years`,
+  exStudents: `${API_BASE}/ex-students`,
+  exStudent: (id: number) => `${API_BASE}/ex-students/${id}`,
+  exStudentLink: (id: number) => `${API_BASE}/ex-students/${id}/link`,
   job: (id: number) => `${API_BASE}/jobs/${id}`,
 
   // Excel exports (super admin)
@@ -135,5 +140,6 @@ export const endpoints = {
     batchRepresentatives: `${API_BASE}/about/batch-representatives/export`,
     subCommittees: `${API_BASE}/sub-committees/export`,
     teachers: `${API_BASE}/teachers/export`,
+    batchStudents: `${API_BASE}/batch-students/export`,
   },
 } as const;
