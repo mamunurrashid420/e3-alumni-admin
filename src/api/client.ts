@@ -29,6 +29,8 @@ import type {
   AdvisoryBodyMember,
   CommitteeTerm,
   CommitteeTermInput,
+  SubCommitteeMember,
+  SubCommitteeSlug,
   ExecutiveCommitteeEntry,
   MemberType,
   TermRoster,
@@ -679,6 +681,49 @@ class ApiClient {
 
   async deleteExecutiveCommitteeMember(id: number): Promise<void> {
     await this.client.delete(endpoints.executiveCommitteeMember(id));
+  }
+
+  // Organising committee and sub-committees (per term)
+  async getSubCommittee(
+    committee: SubCommitteeSlug,
+    termId: number,
+    search?: string
+  ): Promise<TermRoster<SubCommitteeMember>> {
+    const response = await this.client.get<TermRoster<SubCommitteeMember>>(endpoints.subCommittees, {
+      params: { committee, term: termId, ...(search ? { search } : {}) },
+    });
+    return response.data;
+  }
+
+  async createSubCommitteeMember(data: FormData): Promise<{ data: SubCommitteeMember }> {
+    const response = await this.client.post<{ data: SubCommitteeMember }>(endpoints.subCommittees, data);
+    return response.data;
+  }
+
+  async updateSubCommitteeMember(id: number, data: FormData): Promise<{ data: SubCommitteeMember }> {
+    data.set('_method', 'PUT');
+    const response = await this.client.post<{ data: SubCommitteeMember }>(
+      endpoints.subCommitteeMember(id),
+      data
+    );
+    return response.data;
+  }
+
+  async deleteSubCommitteeMember(id: number): Promise<void> {
+    await this.client.delete(endpoints.subCommitteeMember(id));
+  }
+
+  async reorderSubCommitteeMembers(
+    termId: number,
+    committee: SubCommitteeSlug,
+    ids: number[]
+  ): Promise<{ data: SubCommitteeMember[] }> {
+    const response = await this.client.post<{ data: SubCommitteeMember[] }>(endpoints.subCommitteesReorder, {
+      committee_term_id: termId,
+      committee,
+      ids,
+    });
+    return response.data;
   }
 
   async getMemberTypes(): Promise<{ data: MemberType[] }> {

@@ -1,5 +1,8 @@
-import { NavLink } from 'react-router-dom';
+import { useId, useState, type ReactNode } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
 import {
+  ChevronDown,
+  type LucideIcon,
   LayoutDashboard,
   FileText,
   Users,
@@ -23,6 +26,7 @@ import {
   CalendarRange,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { SUB_COMMITTEES } from '@/lib/subCommittees';
 import {
   Sheet,
   SheetContent,
@@ -31,6 +35,54 @@ import {
 interface SidebarProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+}
+
+const COMMITTEE_PATHS = [
+  '/about/committee-terms',
+  '/about/executive-committee',
+  '/about/advisory-body',
+  '/about/convening-committee',
+  '/committees/',
+];
+
+interface NavGroupProps {
+  label: string;
+  icon: LucideIcon;
+  /** Path prefixes that belong to the group; the group starts open on any of them. */
+  paths: string[];
+  children: ReactNode;
+}
+
+/** A collapsible sidebar section. */
+function NavGroup({ label, icon: Icon, paths, children }: NavGroupProps) {
+  const { pathname } = useLocation();
+  const containsCurrentPage = paths.some((path) => pathname.startsWith(path));
+  const [open, setOpen] = useState(containsCurrentPage);
+  const id = useId();
+
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        aria-controls={id}
+        className={cn(
+          'flex w-full items-center gap-3 px-4 py-3 rounded-lg transition-colors text-left hover:bg-gray-50',
+          containsCurrentPage ? 'text-blue-700 font-medium' : 'text-gray-700'
+        )}
+      >
+        <Icon className="w-5 h-5" />
+        <span className="flex-1">{label}</span>
+        <ChevronDown className={cn('w-4 h-4 transition-transform', open && 'rotate-180')} />
+      </button>
+      {open && (
+        <div id={id} className="ml-4 pl-2 border-l space-y-1">
+          {children}
+        </div>
+      )}
+    </div>
+  );
 }
 
 function SidebarNav({ onLinkClick }: { onLinkClick?: () => void }) {
@@ -157,38 +209,35 @@ function SidebarNav({ onLinkClick }: { onLinkClick?: () => void }) {
         <span>Events</span>
       </NavLink>
       <div className="pt-4 border-t">
-        <NavLink
-          to="/about/committee-terms"
-          className={linkClass}
-          onClick={onLinkClick}
-        >
-          <CalendarRange className="w-5 h-5" />
-          <span>Committee Terms</span>
-        </NavLink>
-        <NavLink
-          to="/about/executive-committee"
-          className={linkClass}
-          onClick={onLinkClick}
-        >
-          <Users className="w-5 h-5" />
-          <span>Executive Committee</span>
-        </NavLink>
-        <NavLink
-          to="/about/convening-committee"
-          className={linkClass}
-          onClick={onLinkClick}
-        >
-          <UsersRound className="w-5 h-5" />
-          <span>Founding Convening Committee</span>
-        </NavLink>
-        <NavLink
-          to="/about/advisory-body"
-          className={linkClass}
-          onClick={onLinkClick}
-        >
-          <ShieldCheck className="w-5 h-5" />
-          <span>Advisory Body</span>
-        </NavLink>
+        <NavGroup label="Committees" icon={UsersRound} paths={COMMITTEE_PATHS}>
+          <NavLink to="/about/committee-terms" className={linkClass} onClick={onLinkClick}>
+            <CalendarRange className="w-5 h-5" />
+            <span>Committee Terms</span>
+          </NavLink>
+          <NavLink to="/about/executive-committee" className={linkClass} onClick={onLinkClick}>
+            <Users className="w-5 h-5" />
+            <span>Executive Committee</span>
+          </NavLink>
+          <NavLink to="/about/advisory-body" className={linkClass} onClick={onLinkClick}>
+            <ShieldCheck className="w-5 h-5" />
+            <span>Advisory Body</span>
+          </NavLink>
+          <NavLink to="/about/convening-committee" className={linkClass} onClick={onLinkClick}>
+            <UsersRound className="w-5 h-5" />
+            <span>Founding Convening Committee</span>
+          </NavLink>
+          {SUB_COMMITTEES.map((committee) => (
+            <NavLink
+              key={committee.slug}
+              to={`/committees/${committee.slug}`}
+              className={linkClass}
+              onClick={onLinkClick}
+            >
+              <Users className="w-5 h-5 shrink-0" />
+              <span>{committee.shortLabel}</span>
+            </NavLink>
+          ))}
+        </NavGroup>
         <NavLink
           to="/about/honor-board"
           className={linkClass}

@@ -105,6 +105,9 @@ export const endpoints = {
   constitutionPage: (id: number) => `${API_BASE}/constitution-pages/${id}`,
   constitutionPagesReorder: `${API_BASE}/constitution-pages/reorder`,
   constitutionPageImages: `${API_BASE}/constitution-pages/images`,
+  subCommittees: `${API_BASE}/sub-committees`,
+  subCommitteeMember: (id: number) => `${API_BASE}/sub-committees/${id}`,
+  subCommitteesReorder: `${API_BASE}/sub-committees/reorder`,
   job: (id: number) => `${API_BASE}/jobs/${id}`,
 
   // Excel exports (super admin)
@@ -127,5 +130,6 @@ export const endpoints = {
     executiveCommittee: `${API_BASE}/executive-committee/export`,
     honorBoard: `${API_BASE}/about/honor-board/export`,
     batchRepresentatives: `${API_BASE}/about/batch-representatives/export`,
+    subCommittees: `${API_BASE}/sub-committees/export`,
   },
 } as const;
