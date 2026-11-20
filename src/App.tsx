@@ -18,6 +18,7 @@ import { PaymentDetailPage } from '@/pages/PaymentDetailPage';
 import { ConveningCommitteeListPage } from '@/pages/ConveningCommitteeListPage';
 import { AdvisoryBodyListPage } from '@/pages/AdvisoryBodyListPage';
 import { CommitteeTermsListPage } from '@/pages/CommitteeTermsListPage';
+import { SubCommitteeRoute } from '@/pages/SubCommitteeListPage';
 import { ExecutiveCommitteeListPage } from '@/pages/ExecutiveCommitteeListPage';
 import { HonorBoardListPage } from '@/pages/HonorBoardListPage';
 import { BatchRepresentativesListPage } from '@/pages/BatchRepresentativesListPage';
@@ -88,6 +89,7 @@ function App() {
             <Route path="about/executive-committee" element={<ExecutiveCommitteeListPage />} />
             <Route path="about/convening-committee" element={<ConveningCommitteeListPage />} />
             <Route path="about/advisory-body" element={<AdvisoryBodyListPage />} />
+            <Route path="committees/:committee" element={<SubCommitteeRoute />} />
             <Route path="about/honor-board" element={<HonorBoardListPage />} />
             <Route path="about/batch-representatives" element={<BatchRepresentativesListPage />} />
             <Route path="settings" element={<SiteSettingsPage />} />

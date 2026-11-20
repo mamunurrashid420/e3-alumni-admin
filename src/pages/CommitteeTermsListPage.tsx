@@ -57,6 +57,7 @@ const emptyForm = {
   copy_from_term_id: null as number | null,
   copy_executive: true,
   copy_advisory: true,
+  copy_sub_committees: true,
 };
 type FormState = typeof emptyForm;
 
@@ -98,6 +99,7 @@ export function CommitteeTermsListPage() {
                 copy_from_term_id: form.copy_from_term_id,
                 copy_executive: form.copy_executive,
                 copy_advisory: form.copy_advisory,
+                copy_sub_committees: form.copy_sub_committees,
               }
             : dates
         );
@@ -297,6 +299,14 @@ export function CommitteeTermsListPage() {
                         onChange={(e) => setForm((f) => ({ ...f, copy_advisory: e.target.checked }))}
                       />
                       Advisory body
+                    </label>
+                    <label className="flex items-center gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        checked={form.copy_sub_committees}
+                        onChange={(e) => setForm((f) => ({ ...f, copy_sub_committees: e.target.checked }))}
+                      />
+                      Organising committee and sub-committees
                     </label>
                   </div>
                 )}
