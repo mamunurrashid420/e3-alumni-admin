@@ -90,7 +90,7 @@ export function TeachersListPage() {
   const [alive, setAlive] = useState<TeacherFilters['alive']>();
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
-  const { items, setItems, loading, error, refetch } = useTeachers({ status, alive, search });
+  const { items, loading, error, refetch } = useTeachers({ status, alive, search });
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<Teacher | null>(null);
   const [form, setForm] = useState<FormState>(emptyForm);
@@ -169,8 +169,9 @@ export function TeachersListPage() {
     [reordered[index], reordered[target]] = [reordered[target], reordered[index]];
     setBusyId(items[index].id);
     try {
-      const response = await apiClient.reorderTeachers(reordered.map((item) => item.id));
-      setItems(response.data);
+      await apiClient.reorderTeachers(reordered.map((item) => item.id));
+      // Reload through the hook so a filter changed meanwhile is respected.
+      await refetch();
     } catch (err) {
       toast.error(handleApiError(err));
       refetch();

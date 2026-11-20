@@ -67,6 +67,12 @@ function NavGroup({ label, icon: Icon, paths, children }: NavGroupProps) {
   const containsCurrentPage = paths.some((path) => pathname.startsWith(path));
   const [open, setOpen] = useState(containsCurrentPage);
   const id = useId();
+  // Open when the current page joins the group later, e.g. a built list once the lists have loaded.
+  const [wasCurrent, setWasCurrent] = useState(containsCurrentPage);
+  if (containsCurrentPage !== wasCurrent) {
+    setWasCurrent(containsCurrentPage);
+    if (containsCurrentPage) setOpen(true);
+  }
 
   return (
     <div>
