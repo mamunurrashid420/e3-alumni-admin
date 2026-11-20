@@ -10,7 +10,8 @@ import { TermSelect } from '@/components/TermSelect';
 import { ExportExcelButton } from '@/components/ExportExcelButton';
 import { findSubCommittee, type SubCommitteeInfo } from '@/lib/subCommittees';
 import { handleApiError } from '@/lib/errorHandler';
-import type { SubCommitteeMember } from '@/types/api';
+import { todayIso } from '@/lib/committeeTerms';
+import type { CommitteeTerm, SubCommitteeMember } from '@/types/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -55,10 +56,27 @@ export function SubCommitteeRoute() {
   return <SubCommitteeListPage key={info.slug} committee={info} />;
 }
 
+/**
+ * The term picked on any committee page. Admins usually walk through all ten committees for one term (e.g. setting
+ * up an upcoming term), so the choice survives moving between committee pages; it resets on a full page reload.
+ */
+let rememberedTermId: number | null = null;
+
+function termStatus(term: CommitteeTerm): string {
+  if (term.is_current) return 'current';
+  return term.starts_on > todayIso() ? 'upcoming' : 'past';
+}
+
 function SubCommitteeListPage({ committee }: { committee: SubCommitteeInfo }) {
   const { terms, currentTerm, loading: termsLoading } = useCommitteeTerms();
-  const [pickedTermId, setPickedTermId] = useState<number | null>(null);
-  const termId = pickedTermId ?? currentTerm?.id ?? null;
+  const [pickedTermId, setPickedTermIdState] = useState<number | null>(rememberedTermId);
+  const setPickedTermId = (id: number | null) => {
+    rememberedTermId = id;
+    setPickedTermIdState(id);
+  };
+  const pickedTermExists = pickedTermId != null && terms.some((term) => term.id === pickedTermId);
+  const termId = (pickedTermExists ? pickedTermId : null) ?? currentTerm?.id ?? null;
+  const selectedTerm = terms.find((term) => term.id === termId) ?? null;
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
   const { items, setItems, loading, error, refetch } = useSubCommittee(committee.slug, termId, search);
@@ -201,7 +219,11 @@ function SubCommitteeListPage({ committee }: { committee: SubCommitteeInfo }) {
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">{committee.label}</h1>
-          <p className="text-sm lg:text-base text-gray-600 mt-1">Members of this committee for the selected term</p>
+          <p className="text-sm lg:text-base text-gray-600 mt-1">
+            {selectedTerm
+              ? `Members for the ${selectedTerm.label} term (${termStatus(selectedTerm)})`
+              : 'Members of this committee for the selected term'}
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <TermSelect terms={terms} value={termId} onChange={setPickedTermId} />
