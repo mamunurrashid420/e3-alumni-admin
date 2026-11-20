@@ -24,6 +24,7 @@ import {
   Settings,
   LayoutGrid,
   CalendarRange,
+  School,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { SUB_COMMITTEES } from '@/lib/subCommittees';
@@ -237,6 +238,12 @@ function SidebarNav({ onLinkClick }: { onLinkClick?: () => void }) {
               <span>{committee.shortLabel}</span>
             </NavLink>
           ))}
+        </NavGroup>
+        <NavGroup label="School" icon={School} paths={['/school/']}>
+          <NavLink to="/school/teachers" className={linkClass} onClick={onLinkClick}>
+            <GraduationCap className="w-5 h-5" />
+            <span>Teachers &amp; Staff</span>
+          </NavLink>
         </NavGroup>
         <NavLink
           to="/about/honor-board"

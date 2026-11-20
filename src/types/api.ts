@@ -449,6 +449,43 @@ export interface SubCommitteeMember {
   updated_at: string;
 }
 
+/** A teacher or staff member, every field (admin only). */
+export interface Teacher {
+  id: number;
+  name: string;
+  name_bangla: string | null;
+  photo: string | null;
+  post: string | null;
+  class_teacher_of: string | null;
+  department: string | null;
+  highest_educational_degree: string | null;
+  father_name: string | null;
+  mother_name: string | null;
+  gender: Gender | null;
+  present_address: string | null;
+  permanent_address: string | null;
+  email: string | null;
+  mobile_number: string | null;
+  t_shirt_size: TShirtSize | null;
+  blood_group: BloodGroup | null;
+  membership_status: string | null;
+  health_condition: string | null;
+  /** Still serving at the school. */
+  is_current: boolean;
+  is_deceased: boolean;
+  remarks: string | null;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface TeacherFilters {
+  /** current = serving and alive; former = retired or deceased (the public page's split). */
+  status?: 'current' | 'former';
+  alive?: 'alive' | 'deceased';
+  search?: string;
+}
+
 export interface HonorBoardEntry {
   id: number;
   role: HonorBoardRole;

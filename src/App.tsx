@@ -19,6 +19,7 @@ import { ConveningCommitteeListPage } from '@/pages/ConveningCommitteeListPage';
 import { AdvisoryBodyListPage } from '@/pages/AdvisoryBodyListPage';
 import { CommitteeTermsListPage } from '@/pages/CommitteeTermsListPage';
 import { SubCommitteeRoute } from '@/pages/SubCommitteeListPage';
+import { TeachersListPage } from '@/pages/TeachersListPage';
 import { ExecutiveCommitteeListPage } from '@/pages/ExecutiveCommitteeListPage';
 import { HonorBoardListPage } from '@/pages/HonorBoardListPage';
 import { BatchRepresentativesListPage } from '@/pages/BatchRepresentativesListPage';
@@ -86,6 +87,7 @@ function App() {
             <Route path="events/:id" element={<EventDetailPage />} />
             <Route path="events/:id/edit" element={<EditEventPage />} />
             <Route path="about/committee-terms" element={<CommitteeTermsListPage />} />
+            <Route path="school/teachers" element={<TeachersListPage />} />
             <Route path="about/executive-committee" element={<ExecutiveCommitteeListPage />} />
             <Route path="about/convening-committee" element={<ConveningCommitteeListPage />} />
             <Route path="about/advisory-body" element={<AdvisoryBodyListPage />} />

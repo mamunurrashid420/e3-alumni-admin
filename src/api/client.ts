@@ -31,6 +31,8 @@ import type {
   CommitteeTermInput,
   SubCommitteeMember,
   SubCommitteeSlug,
+  Teacher,
+  TeacherFilters,
   ExecutiveCommitteeEntry,
   MemberType,
   TermRoster,
@@ -723,6 +725,32 @@ class ApiClient {
       committee,
       ids,
     });
+    return response.data;
+  }
+
+  // Teachers & staff
+  async getTeachers(filters: TeacherFilters = {}): Promise<{ data: Teacher[] }> {
+    const response = await this.client.get<{ data: Teacher[] }>(endpoints.teachers, { params: filters });
+    return response.data;
+  }
+
+  async createTeacher(data: FormData): Promise<{ data: Teacher }> {
+    const response = await this.client.post<{ data: Teacher }>(endpoints.teachers, data);
+    return response.data;
+  }
+
+  async updateTeacher(id: number, data: FormData): Promise<{ data: Teacher }> {
+    data.set('_method', 'PUT');
+    const response = await this.client.post<{ data: Teacher }>(endpoints.teacher(id), data);
+    return response.data;
+  }
+
+  async deleteTeacher(id: number): Promise<void> {
+    await this.client.delete(endpoints.teacher(id));
+  }
+
+  async reorderTeachers(ids: number[]): Promise<{ data: Teacher[] }> {
+    const response = await this.client.post<{ data: Teacher[] }>(endpoints.teachersReorder, { ids });
     return response.data;
   }
 
