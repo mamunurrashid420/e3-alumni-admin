@@ -116,6 +116,14 @@ export const endpoints = {
   exStudents: `${API_BASE}/ex-students`,
   exStudent: (id: number) => `${API_BASE}/ex-students/${id}`,
   exStudentLink: (id: number) => `${API_BASE}/ex-students/${id}/link`,
+  dataLists: `${API_BASE}/data-lists`,
+  dataList: (slug: string) => `${API_BASE}/data-lists/${slug}`,
+  dataListColumns: (slug: string) => `${API_BASE}/data-lists/${slug}/columns`,
+  dataListColumn: (slug: string, id: number) => `${API_BASE}/data-lists/${slug}/columns/${id}`,
+  dataListColumnsReorder: (slug: string) => `${API_BASE}/data-lists/${slug}/columns/reorder`,
+  dataListRows: (slug: string) => `${API_BASE}/data-lists/${slug}/rows`,
+  dataListRow: (slug: string, id: number) => `${API_BASE}/data-lists/${slug}/rows/${id}`,
+  dataListRowMove: (slug: string, id: number) => `${API_BASE}/data-lists/${slug}/rows/${id}/move`,
   job: (id: number) => `${API_BASE}/jobs/${id}`,
 
   // Excel exports (super admin)
@@ -141,5 +149,6 @@ export const endpoints = {
     subCommittees: `${API_BASE}/sub-committees/export`,
     teachers: `${API_BASE}/teachers/export`,
     batchStudents: `${API_BASE}/batch-students/export`,
+    dataListRows: (slug: string) => `${API_BASE}/data-lists/${slug}/rows/export`,
   },
 } as const;

@@ -21,6 +21,9 @@ import { CommitteeTermsListPage } from '@/pages/CommitteeTermsListPage';
 import { SubCommitteeRoute } from '@/pages/SubCommitteeListPage';
 import { TeachersListPage } from '@/pages/TeachersListPage';
 import { BatchStudentsListPage } from '@/pages/BatchStudentsListPage';
+import { DataListRoute } from '@/pages/DataListPage';
+import { ManageDataListsPage } from '@/pages/ManageDataListsPage';
+import { DataListColumnsRoute } from '@/pages/DataListColumnsPage';
 import { ExecutiveCommitteeListPage } from '@/pages/ExecutiveCommitteeListPage';
 import { HonorBoardListPage } from '@/pages/HonorBoardListPage';
 import { BatchRepresentativesListPage } from '@/pages/BatchRepresentativesListPage';
@@ -90,6 +93,9 @@ function App() {
             <Route path="about/committee-terms" element={<CommitteeTermsListPage />} />
             <Route path="school/teachers" element={<TeachersListPage />} />
             <Route path="lists/batch-students" element={<BatchStudentsListPage />} />
+            <Route path="lists/manage" element={<ManageDataListsPage />} />
+            <Route path="lists/manage/:slug/columns" element={<DataListColumnsRoute />} />
+            <Route path="data-lists/:slug" element={<DataListRoute />} />
             <Route path="about/executive-committee" element={<ExecutiveCommitteeListPage />} />
             <Route path="about/convening-committee" element={<ConveningCommitteeListPage />} />
             <Route path="about/advisory-body" element={<AdvisoryBodyListPage />} />

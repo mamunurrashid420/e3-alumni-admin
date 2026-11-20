@@ -36,6 +36,10 @@ import type {
   BatchStudentFilters,
   BatchStudentPage,
   ExStudent,
+  DataList,
+  DataListColumnInput,
+  DataListRow,
+  DataListRowPage,
   ExecutiveCommitteeEntry,
   MemberType,
   TermRoster,
@@ -796,6 +800,75 @@ class ApiClient {
   async unlinkExStudent(id: number): Promise<{ data: ExStudent }> {
     const response = await this.client.delete<{ data: ExStudent }>(endpoints.exStudentLink(id));
     return response.data;
+  }
+
+  // List builder
+  async getDataLists(): Promise<{ data: DataList[] }> {
+    const response = await this.client.get<{ data: DataList[] }>(endpoints.dataLists);
+    return response.data;
+  }
+
+  async getDataList(slug: string): Promise<{ data: DataList }> {
+    const response = await this.client.get<{ data: DataList }>(endpoints.dataList(slug));
+    return response.data;
+  }
+
+  async createDataList(input: { name: string; group: string }): Promise<{ data: DataList }> {
+    const response = await this.client.post<{ data: DataList }>(endpoints.dataLists, input);
+    return response.data;
+  }
+
+  async updateDataList(slug: string, input: { name: string; group: string }): Promise<{ data: DataList }> {
+    const response = await this.client.put<{ data: DataList }>(endpoints.dataList(slug), input);
+    return response.data;
+  }
+
+  async deleteDataList(slug: string): Promise<void> {
+    await this.client.delete(endpoints.dataList(slug));
+  }
+
+  async createDataListColumn(slug: string, input: DataListColumnInput): Promise<{ data: DataList }> {
+    const response = await this.client.post<{ data: DataList }>(endpoints.dataListColumns(slug), input);
+    return response.data;
+  }
+
+  async updateDataListColumn(slug: string, id: number, input: DataListColumnInput): Promise<{ data: DataList }> {
+    const response = await this.client.put<{ data: DataList }>(endpoints.dataListColumn(slug, id), input);
+    return response.data;
+  }
+
+  async deleteDataListColumn(slug: string, id: number): Promise<{ data: DataList }> {
+    const response = await this.client.delete<{ data: DataList }>(endpoints.dataListColumn(slug, id));
+    return response.data;
+  }
+
+  async reorderDataListColumns(slug: string, ids: number[]): Promise<{ data: DataList }> {
+    const response = await this.client.post<{ data: DataList }>(endpoints.dataListColumnsReorder(slug), { ids });
+    return response.data;
+  }
+
+  async getDataListRows(slug: string, params: { search?: string; page?: number; per_page?: number }): Promise<DataListRowPage> {
+    const response = await this.client.get<DataListRowPage>(endpoints.dataListRows(slug), { params });
+    return response.data;
+  }
+
+  async createDataListRow(slug: string, data: FormData): Promise<{ data: DataListRow }> {
+    const response = await this.client.post<{ data: DataListRow }>(endpoints.dataListRows(slug), data);
+    return response.data;
+  }
+
+  async updateDataListRow(slug: string, id: number, data: FormData): Promise<{ data: DataListRow }> {
+    data.set('_method', 'PUT');
+    const response = await this.client.post<{ data: DataListRow }>(endpoints.dataListRow(slug, id), data);
+    return response.data;
+  }
+
+  async deleteDataListRow(slug: string, id: number): Promise<void> {
+    await this.client.delete(endpoints.dataListRow(slug, id));
+  }
+
+  async moveDataListRow(slug: string, id: number, direction: 'up' | 'down'): Promise<void> {
+    await this.client.post(endpoints.dataListRowMove(slug, id), { direction });
   }
 
   async getMemberTypes(): Promise<{ data: MemberType[] }> {

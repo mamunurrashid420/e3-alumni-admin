@@ -569,6 +569,53 @@ export interface ExStudent {
   updated_at: string;
 }
 
+/** Value kind of a list-builder column; fixed once the column exists. */
+export type DataListColumnType = 'text' | 'long_text' | 'number' | 'phone' | 'email' | 'date' | 'photo' | 'dropdown';
+
+export interface DataListColumn {
+  id: number;
+  /** Stable storage key: row values are stored under it, so renaming a column keeps its data. */
+  key: string;
+  label: string;
+  type: DataListColumnType;
+  options: string[];
+  required: boolean;
+  section: string | null;
+  sort_order: number;
+}
+
+/** An admin-built list (Hospitals, Library…). The slug is its address and never changes. */
+export interface DataList {
+  id: number;
+  name: string;
+  slug: string;
+  /** Sidebar section, e.g. "Services" or "School". */
+  group: string;
+  sort_order: number;
+  rows_count?: number;
+  columns: DataListColumn[];
+}
+
+export interface DataListRow {
+  id: number;
+  /** Column key => value; photo columns hold the photo URL. */
+  values: Record<string, string | number | null>;
+  sort_order: number;
+}
+
+export interface DataListRowPage {
+  data: DataListRow[];
+  meta: { current_page: number; last_page: number; per_page: number; total: number; from: number; to: number };
+}
+
+export interface DataListColumnInput {
+  label: string;
+  type?: DataListColumnType;
+  options?: string[];
+  required: boolean;
+  section: string | null;
+}
+
 export interface HonorBoardEntry {
   id: number;
   role: HonorBoardRole;

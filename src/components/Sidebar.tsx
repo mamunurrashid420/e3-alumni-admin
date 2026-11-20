@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
   ChevronDown,
@@ -26,9 +26,15 @@ import {
   CalendarRange,
   School,
   ListChecks,
+  HeartPulse,
+  FolderOpen,
+  Table2,
+  Wrench,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { SUB_COMMITTEES } from '@/lib/subCommittees';
+import { useDataListsStore } from '@/stores/dataListsStore';
+import type { DataList } from '@/types/api';
 import {
   Sheet,
   SheetContent,
@@ -95,6 +101,22 @@ function SidebarNav({ onLinkClick }: { onLinkClick?: () => void }) {
         ? 'bg-blue-50 text-blue-700 font-medium'
         : 'text-gray-700 hover:bg-gray-50'
     );
+  const { lists, loaded, load } = useDataListsStore();
+  useEffect(() => {
+    if (!loaded) load();
+  }, [loaded, load]);
+  /** Built lists of one sidebar group, in their order. */
+  const groupLists = (group: string) => lists.filter((list) => list.group === group);
+  const otherGroups = [...new Set(lists.map((list) => list.group))].filter(
+    (group) => group !== 'Services' && group !== 'School'
+  );
+  const listPaths = (groupItems: DataList[]) => groupItems.map((list) => `/data-lists/${list.slug}`);
+  const listLink = (list: DataList) => (
+    <NavLink key={list.slug} to={`/data-lists/${list.slug}`} className={linkClass} onClick={onLinkClick}>
+      <Table2 className="w-5 h-5 shrink-0" />
+      <span>{list.name}</span>
+    </NavLink>
+  );
 
   return (
     <nav className="p-4 space-y-2">
@@ -240,16 +262,31 @@ function SidebarNav({ onLinkClick }: { onLinkClick?: () => void }) {
             </NavLink>
           ))}
         </NavGroup>
-        <NavGroup label="School" icon={School} paths={['/school/']}>
+        {groupLists('Services').length > 0 && (
+          <NavGroup label="Services" icon={HeartPulse} paths={listPaths(groupLists('Services'))}>
+            {groupLists('Services').map(listLink)}
+          </NavGroup>
+        )}
+        <NavGroup label="School" icon={School} paths={['/school/', ...listPaths(groupLists('School'))]}>
           <NavLink to="/school/teachers" className={linkClass} onClick={onLinkClick}>
             <GraduationCap className="w-5 h-5" />
             <span>Teachers &amp; Staff</span>
           </NavLink>
+          {groupLists('School').map(listLink)}
         </NavGroup>
+        {otherGroups.map((group) => (
+          <NavGroup key={group} label={group} icon={FolderOpen} paths={listPaths(groupLists(group))}>
+            {groupLists(group).map(listLink)}
+          </NavGroup>
+        ))}
         <NavGroup label="Lists" icon={ListChecks} paths={['/lists/']}>
           <NavLink to="/lists/batch-students" className={linkClass} onClick={onLinkClick}>
             <Users className="w-5 h-5" />
             <span>Batch-wise Student List</span>
+          </NavLink>
+          <NavLink to="/lists/manage" className={linkClass} onClick={onLinkClick}>
+            <Wrench className="w-5 h-5" />
+            <span>Manage lists</span>
           </NavLink>
         </NavGroup>
         <NavLink
