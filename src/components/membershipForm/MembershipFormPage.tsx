@@ -168,13 +168,13 @@ export function MembershipFormPage({ form }: { form: RegistrationFormData }) {
           flexDirection: 'column',
           height: '100%',
           border: '1px solid #555',
-          padding: '12px 10px 6px',
+          padding: '12px 10px 12px',
           boxSizing: 'border-box',
         }}
       >
         {/* Header: logo, names, photo */}
         <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-          <img src={logo} alt="" style={{ width: 88, height: 88, objectFit: 'contain', flexShrink: 0 }} />
+          <img src={logo} alt="" style={{ display: 'block', width: 88, height: 88, objectFit: 'contain', flexShrink: 0 }} />
           <div style={{ flex: 1, textAlign: 'center', minWidth: 0 }}>
             <div style={{ fontSize: 17, fontWeight: 700 }}>JAHAPUR SECONDARY SCHOOL ALUMNI ASSOCIATION (JSSAA)</div>
             <div style={{ fontSize: 18, fontWeight: 700, marginTop: 2, whiteSpace: 'nowrap' }}>জাহাপুর মাধ্যমিক বিদ্যালয় অ্যালামনাই অ্যাসোসিয়েশন</div>
@@ -201,7 +201,7 @@ export function MembershipFormPage({ form }: { form: RegistrationFormData }) {
             }}
           >
             {form.photo ? (
-              <img src={form.photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img src={form.photo} alt="" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />
             ) : (
               <span>
                 Passport size
@@ -346,16 +346,16 @@ export function MembershipFormPage({ form }: { form: RegistrationFormData }) {
         {/* Signatures */}
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 4 }}>
           <div style={{ width: 210, textAlign: 'center' }}>
-            <div style={{ height: 46, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
+            <div style={{ height: 40, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
               {form.signature && (
-                <img src={form.signature} alt="" style={{ maxHeight: 44, maxWidth: 190, objectFit: 'contain' }} />
+                <img src={form.signature} alt="" style={{ display: 'block', maxHeight: 44, maxWidth: 190, objectFit: 'contain' }} />
               )}
             </div>
             <div style={{ borderTop: BORDER, paddingTop: 2 }}>Applicant Signature</div>
           </div>
         </div>
         <div style={{ textAlign: 'center', fontWeight: 700, textDecoration: 'underline' }}>Approved by</div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 30 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 24 }}>
           <div style={{ width: 190, borderTop: BORDER, paddingTop: 2 }}>General Secretary</div>
           <div style={{ width: 130, borderTop: BORDER, paddingTop: 2, textAlign: 'right' }}>President</div>
         </div>
