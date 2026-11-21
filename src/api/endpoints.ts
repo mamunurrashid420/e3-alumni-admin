@@ -148,6 +148,7 @@ export const endpoints = {
     jobs: `${API_BASE}/jobs/export`,
     events: `${API_BASE}/events/export`,
     eventRegistrations: (eventId: number) => `${API_BASE}/events/${eventId}/registrations/export`,
+    eventSouvenir: (eventId: number) => `${API_BASE}/events/${eventId}/registrations/souvenir-export`,
     conveningCommittee: `${API_BASE}/about/convening-committee/export`,
     advisoryBody: `${API_BASE}/about/advisory-body/export`,
     executiveCommittee: `${API_BASE}/executive-committee/export`,

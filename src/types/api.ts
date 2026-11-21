@@ -854,6 +854,8 @@ export interface EventRegistration {
   name: string | null;
   phone: string | null;
   address: string | null;
+  email: string | null;
+  workplace: string | null;
   ssc_jsc: string | null;
   father_name: string | null;
   gender: string | null;

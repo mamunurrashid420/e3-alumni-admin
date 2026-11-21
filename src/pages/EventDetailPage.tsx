@@ -30,9 +30,10 @@ import {
 import { formatDateTime } from '@/lib/format';
 import { feeBreakdown, formatTaka } from '@/lib/eventFees';
 import { generateEventCard } from '@/lib/eventCardGenerator';
+import { generateSouvenir } from '@/lib/souvenirGenerator';
 import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
-import { Calendar, MapPin, Pencil, ArrowLeft, IdCard, Loader2 } from 'lucide-react';
+import { Calendar, MapPin, Pencil, ArrowLeft, IdCard, Loader2, BookOpen } from 'lucide-react';
 import { PhotoViewer } from '@/components/PhotoViewer';
 import type { EventRegistration } from '@/types/api';
 
@@ -63,6 +64,20 @@ export function EventDetailPage() {
       toast.error(handleApiError(err));
     } finally {
       setDownloadingCardId(null);
+    }
+  };
+
+  const [downloadingSouvenirId, setDownloadingSouvenirId] = useState<number | null>(null);
+
+  const downloadSouvenir = async (reg: EventRegistration, eventTitle: string) => {
+    if (eventId == null || downloadingSouvenirId != null) return;
+    setDownloadingSouvenirId(reg.id);
+    try {
+      await generateSouvenir(eventId, eventTitle, reg);
+    } catch (err) {
+      toast.error(handleApiError(err));
+    } finally {
+      setDownloadingSouvenirId(null);
     }
   };
 
@@ -238,11 +253,17 @@ export function EventDetailPage() {
               </CardDescription>
             </div>
             {event.registration_count != null && event.registration_count > 0 && (
-              <div className="flex justify-end shrink-0">
+              <div className="flex justify-end gap-2 shrink-0">
                 <ExportExcelButton
                   size="sm"
                   endpoint={endpoints.exports.eventRegistrations(event.id)}
                   filePrefix={`event-${event.id}-registrations`}
+                />
+                <ExportExcelButton
+                  size="sm"
+                  label="Souvenir Excel"
+                  endpoint={endpoints.exports.eventSouvenir(event.id)}
+                  filePrefix={`event-${event.id}-souvenir`}
                 />
               </div>
             )}
@@ -263,7 +284,7 @@ export function EventDetailPage() {
                       <TableHead className="w-[7%] min-w-0">Member ID</TableHead>
                       <TableHead className="w-[11%] min-w-0">Email</TableHead>
                       <TableHead className="w-[8%] min-w-0">Phone</TableHead>
-                      <TableHead className="w-[11%] min-w-0">Address</TableHead>
+                      <TableHead className="w-[11%] min-w-0">Permanent address</TableHead>
                       <TableHead className="w-[6%] min-w-0">
                         {event.is_competition ? 'Team / Institute' : 'SSC/JSC batch'}
                       </TableHead>
@@ -279,7 +300,7 @@ export function EventDetailPage() {
                   <TableBody>
                     {registrations.map((reg) => {
                       const name = reg.name ?? reg.user?.name ?? '—';
-                      const email = reg.user?.email ?? '—';
+                      const email = reg.email ?? reg.user?.email ?? '—';
                       const phone = reg.phone ?? reg.user?.phone ?? '—';
                       const address = reg.address ?? '—';
                       const guestDetails = reg.guest_details ?? '—';
@@ -360,6 +381,21 @@ export function EventDetailPage() {
                                 <IdCard className="h-3.5 w-3.5" />
                               )}
                             </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="ml-1 h-7 px-2"
+                              disabled={downloadingSouvenirId != null}
+                              onClick={() => downloadSouvenir(reg, event.title)}
+                              title="Download souvenir details (PDF)"
+                              aria-label={`Download souvenir details for ${name}`}
+                            >
+                              {downloadingSouvenirId === reg.id ? (
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                              ) : (
+                                <BookOpen className="h-3.5 w-3.5" />
+                              )}
+                            </Button>
                           </TableCell>
                         </TableRow>
                       );
@@ -402,6 +438,19 @@ export function EventDetailPage() {
                   )}
                   Download event card
                 </Button>
+                <Button
+                  variant="outline"
+                  className="ml-2"
+                  disabled={downloadingSouvenirId != null}
+                  onClick={() => downloadSouvenir(selectedRegistration, event.title)}
+                >
+                  {downloadingSouvenirId === selectedRegistration.id ? (
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  ) : (
+                    <BookOpen className="mr-2 h-4 w-4" />
+                  )}
+                  Download souvenir details
+                </Button>
               </div>
             </>
           )}
@@ -419,7 +468,7 @@ function RegistrationDetailContent({
   isCompetition: boolean;
 }) {
   const name = reg.name ?? reg.user?.name ?? '—';
-  const email = reg.user?.email ?? '—';
+  const email = reg.email ?? reg.user?.email ?? '—';
   const phone = reg.phone ?? reg.user?.phone ?? '—';
   return (
     <dl className="grid gap-3 text-sm sm:grid-cols-[auto_1fr]">
@@ -429,12 +478,15 @@ function RegistrationDetailContent({
       <DetailRow label="Phone" value={phone} />
       <DetailRow label="Father's name" value={reg.father_name ?? '—'} />
       <DetailRow label="Gender" value={reg.gender ?? '—'} />
-      <DetailRow label="Address" value={reg.address ?? '—'} />
+      <DetailRow label="Permanent address" value={reg.address ?? '—'} />
       {(!isCompetition || reg.ssc_jsc) && (
         <DetailRow label="SSC/JSC batch" value={reg.ssc_jsc ?? '—'} />
       )}
       {(!isCompetition || reg.occupation) && (
-        <DetailRow label="Occupation with institute name" value={reg.occupation ?? '—'} />
+        <DetailRow label="Occupation" value={reg.occupation ?? '—'} />
+      )}
+      {(!isCompetition || reg.workplace) && (
+        <DetailRow label="Institute / Workplace" value={reg.workplace ?? '—'} />
       )}
       {(isCompetition || reg.team_name) && (
         <DetailRow label="Team / Institute name" value={reg.team_name ?? '—'} />
