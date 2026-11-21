@@ -8,6 +8,8 @@ import type {
   ApplicationDetailResponse,
   ApproveApplicationResponse,
   RejectApplicationResponse,
+  ApplicantMessage,
+  RegistrationFormData,
   ApiError,
   LogoutResponse,
   ApplicationStatus,
@@ -214,12 +216,43 @@ class ApiClient {
   }
 
   async rejectApplication(
-    id: number
+    id: number,
+    options: { reason?: string; notify?: boolean } = {}
   ): Promise<RejectApplicationResponse> {
     const response = await this.client.post<RejectApplicationResponse>(
-      endpoints.rejectApplication(id)
+      endpoints.rejectApplication(id),
+      { reason: options.reason?.trim() || null, notify: options.notify ?? true }
     );
     return response.data;
+  }
+
+  async getApplicationMessages(id: number): Promise<ApplicantMessage[]> {
+    const response = await this.client.get<{ data: ApplicantMessage[] }>(
+      endpoints.applicationMessages(id)
+    );
+    return response.data.data;
+  }
+
+  async sendApplicationMessage(id: number, body: string): Promise<ApplicantMessage> {
+    const response = await this.client.post<{ data: ApplicantMessage }>(
+      endpoints.applicationMessages(id),
+      { body }
+    );
+    return response.data.data;
+  }
+
+  async getApplicationRegistrationForm(id: number): Promise<RegistrationFormData> {
+    const response = await this.client.get<{ data: RegistrationFormData }>(
+      endpoints.applicationRegistrationForm(id)
+    );
+    return response.data.data;
+  }
+
+  async getMemberRegistrationForm(id: number): Promise<RegistrationFormData> {
+    const response = await this.client.get<{ data: RegistrationFormData }>(
+      endpoints.memberRegistrationForm(id)
+    );
+    return response.data.data;
   }
 
   // Member Management

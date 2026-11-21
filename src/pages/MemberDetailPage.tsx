@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { apiClient } from '@/api/client';
 import type { Member, MemberProfile } from '@/types/api';
+import { DownloadFormButton } from '@/components/membershipForm/DownloadFormButton';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -343,6 +344,7 @@ export function MemberDetailPage() {
               Edit
             </Button>
           ) : null}
+          {!isEditing && <DownloadFormButton source="member" id={member.id} size="default" />}
           {member.phone && !isEditing && (
             <Button
               variant="outline"

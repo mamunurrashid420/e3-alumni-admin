@@ -5,6 +5,9 @@ import { apiClient } from '@/api/client';
 import type { ApplicationStatus } from '@/types/api';
 import { Button } from '@/components/ui/button';
 import { ExportExcelButton } from '@/components/ExportExcelButton';
+import { deliveryFailed, deliverySummary } from '@/components/applications/applicantMessages';
+import { RejectApplicationDialog, type RejectOptions } from '@/components/applications/RejectApplicationDialog';
+import { DownloadFormButton } from '@/components/membershipForm/DownloadFormButton';
 import { endpoints } from '@/api/endpoints';
 import {
   Table,
@@ -54,6 +57,7 @@ export function ApplicationsListPage() {
     currentPage
   );
   const [actionLoading, setActionLoading] = useState<number | null>(null);
+  const [rejecting, setRejecting] = useState<{ id: number; name: string } | null>(null);
   const [confirmDialog, setConfirmDialog] = useState<{
     open: boolean;
     action: 'approve' | 'reject' | null;
@@ -83,18 +87,23 @@ export function ApplicationsListPage() {
     }
   };
 
-  const handleReject = async (id: number) => {
+  const handleReject = async (id: number, options: RejectOptions) => {
     setActionLoading(id);
     try {
-      await apiClient.rejectApplication(id);
-      toast.success('Application rejected successfully');
+      const response = await apiClient.rejectApplication(id, options);
+      const sent = response.applicant_message;
+      if (sent) {
+        (deliveryFailed(sent) ? toast.warning : toast.success)(`Application rejected. ${deliverySummary(sent)}.`);
+      } else {
+        toast.success('Application rejected. The applicant was not messaged.');
+      }
+      setRejecting(null);
       refetch();
     } catch (err) {
       const errorMessage = handleApiError(err);
       toast.error(errorMessage);
     } finally {
       setActionLoading(null);
-      setConfirmDialog({ open: false, action: null, applicationId: null, applicationName: '' });
     }
   };
 
@@ -106,14 +115,14 @@ export function ApplicationsListPage() {
     id: number,
     name: string
   ) => {
+    if (action === 'reject') {
+      setRejecting({ id, name });
+      return;
+    }
     if (isMobileViewport()) {
-      const msg =
-        action === 'approve'
-          ? `Approve application for ${name}? This will create a user account and send credentials via email.`
-          : `Reject application for ${name}? This cannot be undone.`;
+      const msg = `Approve application for ${name}? This will create a user account and send credentials via email.`;
       if (window.confirm(msg)) {
-        if (action === 'approve') handleApprove(id);
-        else handleReject(id);
+        handleApprove(id);
       }
     } else {
       setConfirmDialog({
@@ -128,8 +137,6 @@ export function ApplicationsListPage() {
   const handleConfirm = () => {
     if (confirmDialog.action === 'approve' && confirmDialog.applicationId) {
       handleApprove(confirmDialog.applicationId);
-    } else if (confirmDialog.action === 'reject' && confirmDialog.applicationId) {
-      handleReject(confirmDialog.applicationId);
     }
   };
 
@@ -279,6 +286,7 @@ export function ApplicationsListPage() {
                               </Button>
                             </>
                           )}
+                          <DownloadFormButton source="application" id={app.id} compact />
                           <Button size="sm" variant="outline" asChild>
                             <Link to={`/applications/${app.id}`}>View</Link>
                           </Button>
@@ -303,6 +311,14 @@ export function ApplicationsListPage() {
           )}
         </CardContent>
       </Card>
+
+      <RejectApplicationDialog
+        open={rejecting !== null}
+        onOpenChange={(open) => !open && setRejecting(null)}
+        applicantName={rejecting?.name ?? ''}
+        busy={rejecting !== null && actionLoading === rejecting.id}
+        onConfirm={(options) => rejecting && handleReject(rejecting.id, options)}
+      />
 
       <AlertDialog open={confirmDialog.open} onOpenChange={(open) => 
         setConfirmDialog(prev => ({ ...prev, open }))

@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { AuthenticatedImage } from '@/components/AuthenticatedImage';
+import { ApplicantMessagesCard } from '@/components/applications/ApplicantMessagesCard';
+import { deliveryFailed, deliverySummary } from '@/components/applications/applicantMessages';
+import { RejectApplicationDialog, type RejectOptions } from '@/components/applications/RejectApplicationDialog';
+import { DownloadFormButton } from '@/components/membershipForm/DownloadFormButton';
 import { apiClient } from '@/api/client';
 import type { MembershipApplication } from '@/types/api';
 import { Button } from '@/components/ui/button';
@@ -38,9 +42,11 @@ export function ApplicationDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [actionLoading, setActionLoading] = useState(false);
+  const [rejectOpen, setRejectOpen] = useState(false);
+  const [messagesKey, setMessagesKey] = useState(0);
   const [confirmDialog, setConfirmDialog] = useState<{
     open: boolean;
-    action: 'approve' | 'reject' | null;
+    action: 'approve' | null;
   }>({
     open: false,
     action: null,
@@ -84,19 +90,25 @@ export function ApplicationDetailPage() {
     }
   };
 
-  const handleReject = async () => {
+  const handleReject = async (options: RejectOptions) => {
     if (!id) return;
     setActionLoading(true);
     try {
-      await apiClient.rejectApplication(Number(id));
-      toast.success('Application rejected successfully');
+      const response = await apiClient.rejectApplication(Number(id), options);
+      const sent = response.applicant_message;
+      if (sent) {
+        (deliveryFailed(sent) ? toast.warning : toast.success)(`Application rejected. ${deliverySummary(sent)}.`);
+      } else {
+        toast.success('Application rejected. The applicant was not messaged.');
+      }
+      setRejectOpen(false);
+      setMessagesKey((k) => k + 1);
       loadApplication();
     } catch (err) {
       const errorMessage = handleApiError(err);
       toast.error(errorMessage);
     } finally {
       setActionLoading(false);
-      setConfirmDialog({ open: false, action: null });
     }
   };
 
@@ -115,12 +127,7 @@ export function ApplicationDetailPage() {
 
   const handleRejectClick = () => {
     if (!application) return;
-    if (isMobileViewport()) {
-      const msg = `Reject application for ${application.full_name}? This cannot be undone.`;
-      if (window.confirm(msg)) handleReject();
-    } else {
-      setConfirmDialog({ open: true, action: 'reject' });
-    }
+    setRejectOpen(true);
   };
 
   const getStatusBadgeVariant = (status: string) => {
@@ -177,10 +184,11 @@ export function ApplicationDetailPage() {
             </Link>
           </p>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-4">
           <Badge variant={getStatusBadgeVariant(application.status)}>
             {STATUS_LABELS[application.status]}
           </Badge>
+          <DownloadFormButton source="application" id={application.id} size="default" />
           {application.status === 'PENDING' && (
             <div className="flex gap-2">
               <Button
@@ -492,7 +500,17 @@ export function ApplicationDetailPage() {
             )}
           </CardContent>
         </Card>
+
+        <ApplicantMessagesCard application={application} refreshKey={messagesKey} />
       </div>
+
+      <RejectApplicationDialog
+        open={rejectOpen}
+        onOpenChange={setRejectOpen}
+        applicantName={application.full_name}
+        busy={actionLoading}
+        onConfirm={handleReject}
+      />
 
       <AlertDialog
         open={confirmDialog.open}
@@ -502,33 +520,16 @@ export function ApplicationDetailPage() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>
-              {confirmDialog.action === 'approve'
-                ? 'Approve Application'
-                : 'Reject Application'}
-            </AlertDialogTitle>
+            <AlertDialogTitle>Approve Application</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to {confirmDialog.action} this application
-              for <strong>{application.full_name}</strong>? This action
-              {confirmDialog.action === 'approve'
-                ? ' will create a user account and send credentials via email.'
-                : ' cannot be undone.'}
+              Are you sure you want to approve this application for{' '}
+              <strong>{application.full_name}</strong>? This action will create a user account and
+              send credentials via email.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={
-                confirmDialog.action === 'approve' ? handleApprove : handleReject
-              }
-              className={
-                confirmDialog.action === 'reject'
-                  ? 'bg-red-600 hover:bg-red-700'
-                  : ''
-              }
-            >
-              {confirmDialog.action === 'approve' ? 'Approve' : 'Reject'}
-            </AlertDialogAction>
+            <AlertDialogAction onClick={handleApprove}>Approve</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

@@ -147,6 +147,56 @@ export interface ApproveApplicationResponse {
 export interface RejectApplicationResponse {
   message: string;
   application: MembershipApplication;
+  applicant_message: ApplicantMessage | null;
+}
+
+export type ApplicantMessageKind = 'INFO' | 'REJECTION';
+export type MessageDeliveryStatus = 'SENT' | 'FAILED' | 'SKIPPED';
+
+/** A message sent to a membership applicant by SMS and email. */
+export interface ApplicantMessage {
+  id: number;
+  kind: ApplicantMessageKind;
+  body: string;
+  sms_status: MessageDeliveryStatus;
+  email_status: MessageDeliveryStatus;
+  sent_by: string | null;
+  created_at: string;
+}
+
+/** Data printed on the membership form PDF (constitution Appendix 04). */
+export interface RegistrationFormData {
+  membership_no: string | null;
+  status: ApplicationStatus | null;
+  membership_type: MembershipType | null;
+  full_name: string | null;
+  name_bangla: string | null;
+  father_name: string | null;
+  mother_name: string | null;
+  gender: Gender | null;
+  jsc_year: number | null;
+  ssc_year: number | null;
+  studentship_proof_type: StudentshipProofType | null;
+  highest_educational_degree: string | null;
+  present_address: string | null;
+  permanent_address: string | null;
+  email: string | null;
+  mobile_number: string | null;
+  profession: string | null;
+  designation: string | null;
+  institute_name: string | null;
+  t_shirt_size: string | null;
+  blood_group: string | null;
+  entry_fee: string | number | null;
+  yearly_fee: string | number | null;
+  payment_years: string | number | null;
+  total_paid_amount: string | number | null;
+  submitted_at: string | null;
+  approved_at: string | null;
+  /** Data URL. */
+  photo: string | null;
+  /** Data URL. */
+  signature: string | null;
 }
 
 export interface ApiError {
@@ -215,6 +265,7 @@ export interface Payment {
   payment_purpose: PaymentPurpose;
   payment_purpose_details: string | null;
   payment_amount: number;
+  remarks: string | null;
   payment_proof_file: string | null;
   receipt_file: string | null;
   status: PaymentStatus;

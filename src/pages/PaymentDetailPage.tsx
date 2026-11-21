@@ -258,6 +258,12 @@ export function PaymentDetailPage() {
                 {formatCurrency(payment.payment_amount)}
               </p>
             </div>
+            {payment.remarks && (
+              <div>
+                <p className="text-sm font-medium text-gray-500">Remarks from payer</p>
+                <p className="text-base whitespace-pre-line break-words">{payment.remarks}</p>
+              </div>
+            )}
             <div>
               <p className="text-sm font-medium text-gray-500">Status</p>
               <Badge variant={getStatusBadgeVariant(payment.status)}>

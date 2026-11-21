@@ -15,6 +15,10 @@ export const endpoints = {
     `${API_BASE}/membership-applications/${id}/approve`,
   rejectApplication: (id: number) =>
     `${API_BASE}/membership-applications/${id}/reject`,
+  applicationMessages: (id: number) =>
+    `${API_BASE}/membership-applications/${id}/messages`,
+  applicationRegistrationForm: (id: number) =>
+    `${API_BASE}/membership-applications/${id}/registration-form`,
 
   // Members
   members: `${API_BASE}/members`,
@@ -23,6 +27,7 @@ export const endpoints = {
   updateMember: (id: number) => `${API_BASE}/members/${id}`,
   memberProfile: (id: number) => `${API_BASE}/members/${id}/profile`,
   resendSms: (id: number) => `${API_BASE}/members/${id}/resend-sms`,
+  memberRegistrationForm: (id: number) => `${API_BASE}/members/${id}/registration-form`,
   renewMembership: (id: number) => `${API_BASE}/members/${id}/renew-membership`,
   disableMember: (id: number) => `${API_BASE}/members/${id}/disable`,
   enableMember: (id: number) => `${API_BASE}/members/${id}/enable`,

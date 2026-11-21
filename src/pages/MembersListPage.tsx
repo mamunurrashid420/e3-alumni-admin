@@ -5,6 +5,7 @@ import { apiClient } from '@/api/client';
 import type { MembershipType, Member } from '@/types/api';
 import { Button } from '@/components/ui/button';
 import { ExportExcelButton } from '@/components/ExportExcelButton';
+import { DownloadFormButton } from '@/components/membershipForm/DownloadFormButton';
 import { endpoints } from '@/api/endpoints';
 import {
   Table,
@@ -267,7 +268,7 @@ export function MembersListPage() {
                     <TableHead>Current Post</TableHead>
                     <TableHead>Email Verified</TableHead>
                     <TableHead>Created</TableHead>
-                    <TableHead className="w-[120px]">Actions</TableHead>
+                    <TableHead className="w-[170px]">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -340,6 +341,7 @@ export function MembersListPage() {
                             <Pencil className="w-3.5 h-3.5" />
                             Edit
                           </Button>
+                          <DownloadFormButton source="member" id={member.id} compact className="h-8" />
                           <Button
                             variant="outline"
                             size="sm"
