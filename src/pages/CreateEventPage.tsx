@@ -41,6 +41,7 @@ export function CreateEventPage() {
   const defaultRegOpens = new Date(now.getTime() + 24 * 60 * 60 * 1000);
   const defaultRegCloses = new Date(defaultEventAt.getTime() - 24 * 60 * 60 * 1000);
   const [title, setTitle] = useState('');
+  const [cardTitle, setCardTitle] = useState('');
   const [description, setDescription] = useState('');
   const [shortDescription, setShortDescription] = useState('');
   const [location, setLocation] = useState('');
@@ -68,6 +69,7 @@ export function CreateEventPage() {
     try {
       await apiClient.createEvent({
         title,
+        card_title: cardTitle.trim() || null,
         description: description || null,
         short_description: shortDescription || null,
         location: location || null,
@@ -113,6 +115,19 @@ export function CreateEventPage() {
                 required
                 placeholder="Event title"
               />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="card_title">Card title</Label>
+              <Input
+                id="card_title"
+                value={cardTitle}
+                onChange={(e) => setCardTitle(e.target.value)}
+                maxLength={100}
+                placeholder="e.g. REUNION -2027"
+              />
+              <p className="text-xs text-muted-foreground">
+                Short name printed on the event card. Leave empty to use the title.
+              </p>
             </div>
             <div className="space-y-2">
               <Label htmlFor="short_description">Short description</Label>

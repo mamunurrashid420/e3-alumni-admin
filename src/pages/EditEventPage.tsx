@@ -51,6 +51,7 @@ export function EditEventPage() {
   const { event, loading, error, refetchEvent } = useEvent(eventId);
 
   const [title, setTitle] = useState('');
+  const [cardTitle, setCardTitle] = useState('');
   const [description, setDescription] = useState('');
   const [shortDescription, setShortDescription] = useState('');
   const [location, setLocation] = useState('');
@@ -77,6 +78,7 @@ export function EditEventPage() {
   useEffect(() => {
     if (event) {
       setTitle(event.title);
+      setCardTitle(event.card_title ?? '');
       setDescription(event.description ?? '');
       setShortDescription(event.short_description ?? '');
       setLocation(event.location ?? '');
@@ -118,6 +120,7 @@ export function EditEventPage() {
     try {
       await apiClient.updateEvent(eventId, {
         title,
+        card_title: cardTitle.trim(),
         description: description || null,
         short_description: shortDescription || null,
         location: location || null,
@@ -275,6 +278,19 @@ export function EditEventPage() {
                 required
                 placeholder="Event title"
               />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="card_title">Card title</Label>
+              <Input
+                id="card_title"
+                value={cardTitle}
+                onChange={(e) => setCardTitle(e.target.value)}
+                maxLength={100}
+                placeholder="e.g. REUNION -2027"
+              />
+              <p className="text-xs text-muted-foreground">
+                Short name printed on the event card. Leave empty to use the title.
+              </p>
             </div>
             <div className="space-y-2">
               <Label htmlFor="short_description">Short description</Label>

@@ -53,6 +53,7 @@ import type {
   EventListResponse,
   EventDetailResponse,
   EventRegistration,
+  EventCardData,
   EventStatus,
   EventKind,
   EventFeeInput,
@@ -1094,6 +1095,7 @@ class ApiClient {
 
   async createEvent(data: {
     title: string;
+    card_title?: string | null;
     description?: string | null;
     short_description?: string | null;
     location?: string | null;
@@ -1107,6 +1109,7 @@ class ApiClient {
   }): Promise<EventDetailResponse> {
     const form = new FormData();
     form.append('title', data.title);
+    if (data.card_title != null) form.append('card_title', data.card_title);
     if (data.description != null) form.append('description', data.description);
     if (data.short_description != null) form.append('short_description', data.short_description);
     if (data.location != null) form.append('location', data.location);
@@ -1128,6 +1131,8 @@ class ApiClient {
     id: number,
     data: {
       title?: string;
+      /** An empty string clears it (Laravel turns empty strings into null). */
+      card_title?: string;
       description?: string | null;
       short_description?: string | null;
       location?: string | null;
@@ -1144,6 +1149,7 @@ class ApiClient {
     const form = new FormData();
     form.append('_method', 'PUT');
     if (data.title != null) form.append('title', data.title);
+    if (data.card_title !== undefined) form.append('card_title', data.card_title);
     if (data.description != null) form.append('description', data.description);
     if (data.short_description != null) form.append('short_description', data.short_description);
     if (data.location != null) form.append('location', data.location);
@@ -1183,6 +1189,13 @@ class ApiClient {
       PaginatedResponse<EventRegistration>
     >(endpoints.eventRegistrations(id), { params: requestParams });
     return response.data;
+  }
+
+  async getEventRegistrationCard(eventId: number, registrationId: number): Promise<EventCardData> {
+    const response = await this.client.get<{ data: EventCardData }>(
+      endpoints.eventRegistrationCard(eventId, registrationId)
+    );
+    return response.data.data;
   }
 
   // Gallery photos

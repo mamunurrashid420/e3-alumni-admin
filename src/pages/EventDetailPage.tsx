@@ -29,7 +29,10 @@ import {
 } from '@/components/ui/dialog';
 import { formatDateTime } from '@/lib/format';
 import { feeBreakdown, formatTaka } from '@/lib/eventFees';
-import { Calendar, MapPin, Pencil, ArrowLeft } from 'lucide-react';
+import { generateEventCard } from '@/lib/eventCardGenerator';
+import { handleApiError } from '@/lib/errorHandler';
+import { toast } from 'sonner';
+import { Calendar, MapPin, Pencil, ArrowLeft, IdCard, Loader2 } from 'lucide-react';
 import { PhotoViewer } from '@/components/PhotoViewer';
 import type { EventRegistration } from '@/types/api';
 
@@ -49,6 +52,19 @@ export function EventDetailPage() {
   const [photoViewerAlt, setPhotoViewerAlt] = useState('');
   const [selectedRegistration, setSelectedRegistration] =
     useState<EventRegistration | null>(null);
+  const [downloadingCardId, setDownloadingCardId] = useState<number | null>(null);
+
+  const downloadEventCard = async (registrationId: number) => {
+    if (eventId == null || downloadingCardId != null) return;
+    setDownloadingCardId(registrationId);
+    try {
+      await generateEventCard(eventId, registrationId);
+    } catch (err) {
+      toast.error(handleApiError(err));
+    } finally {
+      setDownloadingCardId(null);
+    }
+  };
 
   if (eventId == null || Number.isNaN(eventId)) {
     return (
@@ -240,7 +256,7 @@ export function EventDetailPage() {
           ) : (
             <>
               <div className="rounded-md border overflow-x-auto max-w-full">
-                <Table className="table-fixed min-w-[900px]">
+                <Table className="table-fixed min-w-[1000px]">
                   <TableHeader>
                     <TableRow>
                       <TableHead className="w-[9%] min-w-0">Name</TableHead>
@@ -257,6 +273,7 @@ export function EventDetailPage() {
                       <TableHead className="w-[5%] min-w-0">Payment</TableHead>
                       <TableHead className="w-[9%] min-w-0">Notes</TableHead>
                       <TableHead className="w-[9%] min-w-0">Registered at</TableHead>
+                      <TableHead className="w-[5%] min-w-0">Card</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -324,8 +341,25 @@ export function EventDetailPage() {
                           <TableCell className="min-w-0 truncate" title={notes || undefined}>
                             {notes || '—'}
                           </TableCell>
-                          <TableCell className="min-w-0 whitespace-nowrap" title={formatDateTime(reg.registered_at)}>
+                          <TableCell className="min-w-0 truncate" title={formatDateTime(reg.registered_at)}>
                             {formatDateTime(reg.registered_at)}
+                          </TableCell>
+                          <TableCell className="min-w-0" onClick={(e) => e.stopPropagation()}>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="h-7 px-2"
+                              disabled={downloadingCardId != null}
+                              onClick={() => downloadEventCard(reg.id)}
+                              title="Download event card (PDF)"
+                              aria-label={`Download event card for ${name}`}
+                            >
+                              {downloadingCardId === reg.id ? (
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                              ) : (
+                                <IdCard className="h-3.5 w-3.5" />
+                              )}
+                            </Button>
                           </TableCell>
                         </TableRow>
                       );
@@ -353,7 +387,23 @@ export function EventDetailPage() {
             <DialogTitle>Registration details</DialogTitle>
           </DialogHeader>
           {selectedRegistration && (
-            <RegistrationDetailContent reg={selectedRegistration} isCompetition={event.is_competition} />
+            <>
+              <RegistrationDetailContent reg={selectedRegistration} isCompetition={event.is_competition} />
+              <div className="flex justify-end pt-2">
+                <Button
+                  variant="outline"
+                  disabled={downloadingCardId != null}
+                  onClick={() => downloadEventCard(selectedRegistration.id)}
+                >
+                  {downloadingCardId === selectedRegistration.id ? (
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  ) : (
+                    <IdCard className="mr-2 h-4 w-4" />
+                  )}
+                  Download event card
+                </Button>
+              </div>
+            </>
           )}
         </DialogContent>
       </Dialog>

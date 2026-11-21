@@ -779,6 +779,8 @@ export interface EventFeeInput {
 export interface Event {
   id: number;
   title: string;
+  /** Short name printed on the event card; the title is used when empty. */
+  card_title: string | null;
   description: string | null;
   short_description: string | null;
   location: string | null;
@@ -804,6 +806,32 @@ export interface EventListResponse {
 
 export interface EventDetailResponse {
   data: Event;
+}
+
+export interface EventCardSignatory {
+  name: string | null;
+  /** Signature image as a data URL, or null for a blank line. */
+  signature: string | null;
+}
+
+/** Everything printed on one registration's event card. */
+export interface EventCardData {
+  registration_id: number;
+  registered_at: string | null;
+  name: string | null;
+  father_name: string | null;
+  gender: string | null;
+  ssc_jsc: string | null;
+  /** Null for guests (registrations not linked to a member account). */
+  member_id: string | null;
+  /** Member profile photo as a data URL; null for guests or when missing. */
+  photo: string | null;
+  event: { id: number; heading: string; location: string | null; event_at: string };
+  signatories: {
+    convener: EventCardSignatory;
+    secretary_general: EventCardSignatory;
+    president: EventCardSignatory;
+  };
 }
 
 export interface EventRegistrationFeeLine {

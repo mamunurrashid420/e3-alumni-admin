@@ -63,13 +63,29 @@ export function Watermark() {
   );
 }
 
-/** One signature block: blank space and line for a pen signature, then title and organisation. */
-export function SignatureBlock({ title, organisation }: { title: string; organisation: string }) {
+/**
+ * One signature block: space and line for a pen signature (or a printed signature image), then title,
+ * the signer's name when known, and organisation.
+ */
+export function SignatureBlock({
+  title,
+  organisation,
+  name,
+  signature,
+}: {
+  title: string;
+  organisation: string;
+  name?: string | null;
+  signature?: string | null;
+}) {
   return (
     <div style={{ flex: 1, textAlign: 'center', padding: '0 8px' }}>
-      <div style={{ height: 44 }} />
+      <div style={{ height: 44, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
+        {signature ? <img src={signature} alt="" style={{ maxHeight: 42, maxWidth: '80%', objectFit: 'contain' }} /> : null}
+      </div>
       <div style={{ borderTop: '1px solid #000', margin: '0 18px 4px' }} />
       <div style={{ fontWeight: 700 }}>{title}</div>
+      {name ? <div style={{ fontSize: 13 }}>{name}</div> : null}
       <div style={{ fontSize: 12.5 }}>{organisation}</div>
     </div>
   );
