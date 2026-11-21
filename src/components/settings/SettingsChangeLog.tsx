@@ -61,29 +61,29 @@ export function SettingsChangeLog({ prefix, limit = 10 }: Props) {
     <div className="mt-6 border-t pt-4">
       <h3 className="text-sm font-semibold">Change history</h3>
       {loading && changes.length === 0 ? (
-        <p className="text-sm text-gray-500 mt-2">Loading...</p>
+        <p className="text-sm text-muted-foreground mt-2">Loading...</p>
       ) : error ? (
         <p className="text-sm text-red-600 mt-2">Could not load the change history: {error}</p>
       ) : !latest ? (
-        <p className="text-sm text-gray-500 mt-2">No changes saved yet.</p>
+        <p className="text-sm text-muted-foreground mt-2">No changes saved yet.</p>
       ) : (
         <>
-          <p className="text-sm text-gray-600 mt-2">
+          <p className="text-sm text-muted-foreground mt-2">
             Last changed by <span className="font-medium">{latest.changed_by?.name ?? 'a deleted user'}</span> on{' '}
             {formatDateTime(latest.created_at)}
           </p>
           <ul className="mt-3 space-y-2">
             {changes.slice(0, limit).map((change) => (
-              <li key={change.id} className="text-sm rounded-md bg-gray-50 px-3 py-2">
+              <li key={change.id} className="text-sm rounded-md bg-muted/60 px-3 py-2">
                 <div className="flex flex-wrap justify-between gap-2">
                   <span className="font-medium">{SETTING_LABELS[change.key] ?? change.key}</span>
-                  <span className="text-xs text-gray-500">
+                  <span className="text-xs text-muted-foreground">
                     {change.changed_by?.name ?? 'a deleted user'} · {formatDateTime(change.created_at)}
                   </span>
                 </div>
                 <div className="mt-1 break-all">
-                  <span className="text-gray-500 line-through">{formatValue(change.old_value)}</span>
-                  <span className="mx-2 text-gray-400">→</span>
+                  <span className="text-muted-foreground line-through">{formatValue(change.old_value)}</span>
+                  <span className="mx-2 text-muted-foreground/70">→</span>
                   <span>{formatValue(change.new_value)}</span>
                 </div>
               </li>

@@ -78,7 +78,7 @@ export function EventsListPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
           <div className="text-lg">Loading...</div>
         </div>
       </div>
@@ -104,7 +104,7 @@ export function EventsListPage() {
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Events</h1>
-          <p className="text-sm lg:text-base text-gray-600 mt-1">Manage events and registrations</p>
+          <p className="text-sm lg:text-base text-muted-foreground mt-1">Manage events and registrations</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <ExportExcelButton
@@ -142,7 +142,7 @@ export function EventsListPage() {
         </CardHeader>
         <CardContent>
           {items.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">No events yet</div>
+            <div className="text-center py-8 text-muted-foreground">No events yet</div>
           ) : (
             <div className="rounded-md border">
               <Table>
@@ -170,7 +170,7 @@ export function EventsListPage() {
                             event.status === 'open'
                               ? 'text-green-600'
                               : event.status === 'closed'
-                                ? 'text-gray-600'
+                                ? 'text-muted-foreground'
                                 : 'text-amber-600'
                           }
                         >

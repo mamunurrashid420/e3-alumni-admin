@@ -13,8 +13,8 @@ interface AuthenticatedImageProps {
 export function AuthenticatedImage({ src, alt, className, onError }: AuthenticatedImageProps) {
   if (!src) {
     return (
-      <div className={`flex items-center justify-center bg-gray-100 ${className}`}>
-        <span className="text-gray-500 text-sm">No image</span>
+      <div className={`flex items-center justify-center bg-muted ${className}`}>
+        <span className="text-muted-foreground text-sm">No image</span>
       </div>
     );
   }

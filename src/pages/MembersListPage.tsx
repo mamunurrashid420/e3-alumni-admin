@@ -139,7 +139,7 @@ export function MembersListPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
           <div className="text-lg">Loading members...</div>
         </div>
       </div>
@@ -165,7 +165,7 @@ export function MembersListPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Members</h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-muted-foreground mt-1">
             View and manage all member users
           </p>
         </div>
@@ -185,7 +185,7 @@ export function MembersListPage() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4">
               <div className="flex-1 relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground/70 w-5 h-5" />
                 <Input
                   type="text"
                   placeholder="Search by name, email, or member ID"
@@ -250,7 +250,7 @@ export function MembersListPage() {
         </CardHeader>
         <CardContent>
           {members.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-muted-foreground">
               No members found
             </div>
           ) : (
@@ -275,7 +275,7 @@ export function MembersListPage() {
                   {members.map((member) => (
                     <TableRow
                       key={member.id}
-                      className="cursor-pointer hover:bg-gray-50"
+                      className="cursor-pointer hover:bg-muted/60"
                       onClick={() => navigate(`/members/${member.id}`)}
                     >
                       <TableCell className="font-medium">{member.id}</TableCell>
@@ -285,7 +285,7 @@ export function MembersListPage() {
                         {member.member_id ? (
                           <Badge variant="outline">{member.member_id}</Badge>
                         ) : (
-                          <span className="text-gray-400">N/A</span>
+                          <span className="text-muted-foreground/70">N/A</span>
                         )}
                       </TableCell>
                       <TableCell>
@@ -301,14 +301,14 @@ export function MembersListPage() {
                             {MEMBERSHIP_TYPE_LABELS[member.primary_member_type]}
                           </Badge>
                         ) : (
-                          <span className="text-gray-400">N/A</span>
+                          <span className="text-muted-foreground/70">N/A</span>
                         )}
                       </TableCell>
                       <TableCell>
                         {member.membership_expires_at ? (
                           formatDate(member.membership_expires_at)
                         ) : (
-                          <span className="text-gray-400">
+                          <span className="text-muted-foreground/70">
                             {member.primary_member_type === 'LIFETIME'
                               ? 'Never'
                               : 'N/A'}
@@ -319,7 +319,7 @@ export function MembersListPage() {
                         {member.current_posts && member.current_posts.length > 0 ? (
                           <span>{member.current_posts.join(', ')}</span>
                         ) : (
-                          <span className="text-gray-400">—</span>
+                          <span className="text-muted-foreground/70">—</span>
                         )}
                       </TableCell>
                       <TableCell>

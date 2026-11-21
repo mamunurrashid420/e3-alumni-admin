@@ -55,7 +55,7 @@ export function ExamSettingsFields({ value, onChange }: ExamSettingsFieldsProps)
           />
           <Label htmlFor="has_admit_card">Has exam / admit card</Label>
         </div>
-        <p className="mt-1 text-xs text-gray-500">Create a new scholarship for each year&apos;s exam.</p>
+        <p className="mt-1 text-xs text-muted-foreground">Create a new scholarship for each year&apos;s exam.</p>
       </div>
 
       {value.has_admit_card && (
@@ -99,7 +99,7 @@ export function ExamSettingsFields({ value, onChange }: ExamSettingsFieldsProps)
             <ol className="mt-1 space-y-2">
               {value.exam_subjects.map((subject, index) => (
                 <li key={index} className="flex items-center gap-2">
-                  <span className="w-5 text-right text-sm text-gray-500">{index + 1}.</span>
+                  <span className="w-5 text-right text-sm text-muted-foreground">{index + 1}.</span>
                   <Input
                     value={subject}
                     onChange={(e) => setSubject(index, e.target.value)}
@@ -134,7 +134,7 @@ export function ExamSettingsFields({ value, onChange }: ExamSettingsFieldsProps)
             <textarea
               id="exam_instructions"
               rows={7}
-              className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+              className="flex w-full rounded-md border border-input bg-card px-3 py-2 text-sm"
               value={value.exam_instructions}
               onChange={(e) => set('exam_instructions', e.target.value)}
               required
@@ -148,7 +148,7 @@ export function ExamSettingsFields({ value, onChange }: ExamSettingsFieldsProps)
               value={value.results_published_on}
               onChange={(e) => set('results_published_on', e.target.value)}
             />
-            <p className="mt-1 text-xs text-gray-500">Winners appear on the public site from this date.</p>
+            <p className="mt-1 text-xs text-muted-foreground">Winners appear on the public site from this date.</p>
           </div>
         </>
       )}

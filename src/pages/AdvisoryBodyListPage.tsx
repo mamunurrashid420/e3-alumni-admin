@@ -137,7 +137,7 @@ export function AdvisoryBodyListPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
           <div className="text-lg">Loading...</div>
         </div>
       </div>
@@ -163,7 +163,7 @@ export function AdvisoryBodyListPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Advisory Body</h1>
-          <p className="text-sm lg:text-base text-gray-600 mt-1">Manage advisory body members</p>
+          <p className="text-sm lg:text-base text-muted-foreground mt-1">Manage advisory body members</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <TermSelect terms={terms} value={termId} onChange={setPickedTermId} />
@@ -183,7 +183,7 @@ export function AdvisoryBodyListPage() {
         </CardHeader>
         <CardContent>
           {items.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">No members yet</div>
+            <div className="text-center py-8 text-muted-foreground">No members yet</div>
           ) : (
             <div className="rounded-md border">
               <Table>
@@ -209,7 +209,7 @@ export function AdvisoryBodyListPage() {
                             className="h-10 w-10 rounded-full object-cover"
                           />
                         ) : (
-                          <span className="text-gray-400">—</span>
+                          <span className="text-muted-foreground/70">—</span>
                         )}
                       </TableCell>
                       <TableCell>{row.sort_order || index + 1}</TableCell>

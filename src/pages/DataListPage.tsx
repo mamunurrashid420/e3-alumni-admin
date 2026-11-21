@@ -29,9 +29,9 @@ const PER_PAGE = 50;
 /** How many columns the table shows; the full row opens in the form and every column is in the export. */
 const TABLE_COLUMNS = 5;
 const textareaClass =
-  'flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
+  'flex w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 const selectClass =
-  'flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
+  'flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 
 /** Route entry: `/data-lists/:slug`. Keyed so switching lists starts with fresh search, page and dialogs. */
 export function DataListRoute() {
@@ -51,7 +51,7 @@ function sectionRuns(columns: DataListColumn[]): { section: string | null; colum
 }
 
 function CellValue({ column, value }: { column: DataListColumn; value: string | number | null | undefined }) {
-  if (value == null || value === '') return <span className="text-gray-400">—</span>;
+  if (value == null || value === '') return <span className="text-muted-foreground/70">—</span>;
   if (column.type === 'photo') return <img src={String(value)} alt="" className="h-10 w-10 rounded object-cover" />;
   const text = String(value);
   return <span title={text}>{text.length > 60 ? `${text.slice(0, 60)}…` : text}</span>;
@@ -129,7 +129,7 @@ function DataListPage({ slug }: { slug: string }) {
     );
   }
   if (!list) {
-    return <div className="py-16 text-center text-gray-500">Loading…</div>;
+    return <div className="py-16 text-center text-muted-foreground">Loading…</div>;
   }
 
   const shownColumns = list.columns.slice(0, TABLE_COLUMNS);
@@ -315,9 +315,9 @@ function DataListPage({ slug }: { slug: string }) {
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">{list.name}</h1>
-          <p className="text-sm lg:text-base text-gray-600 mt-1">
+          <p className="text-sm lg:text-base text-muted-foreground mt-1">
             {list.group} · {list.columns.length} column(s) ·{' '}
-            <Link to={`/lists/manage/${list.slug}/columns`} className="text-blue-700 hover:underline">
+            <Link to={`/lists/manage/${list.slug}/columns`} className="text-primary hover:underline">
               Edit columns
             </Link>
           </p>
@@ -352,9 +352,9 @@ function DataListPage({ slug }: { slug: string }) {
         </CardHeader>
         <CardContent>
           {list.columns.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-muted-foreground">
               This list has no columns yet.{' '}
-              <Link to={`/lists/manage/${list.slug}/columns`} className="text-blue-700 hover:underline">
+              <Link to={`/lists/manage/${list.slug}/columns`} className="text-primary hover:underline">
                 Add columns
               </Link>
             </div>
@@ -364,9 +364,9 @@ function DataListPage({ slug }: { slug: string }) {
               <Button onClick={() => loadRows()}>Retry</Button>
             </div>
           ) : rowsLoading && rows.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">Loading…</div>
+            <div className="text-center py-8 text-muted-foreground">Loading…</div>
           ) : rows.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">{searching ? 'No matching rows' : 'No rows yet'}</div>
+            <div className="text-center py-8 text-muted-foreground">{searching ? 'No matching rows' : 'No rows yet'}</div>
           ) : (
             <div className="rounded-md border overflow-x-auto">
               <Table>
@@ -411,7 +411,7 @@ function DataListPage({ slug }: { slug: string }) {
                             </Button>
                           </div>
                         </TableCell>
-                        <TableCell className="text-gray-500">{searching ? '—' : serial}</TableCell>
+                        <TableCell className="text-muted-foreground">{searching ? '—' : serial}</TableCell>
                         {shownColumns.map((column) => (
                           <TableCell key={column.key}>
                             <CellValue column={column} value={row.values[column.key]} />
@@ -450,7 +450,7 @@ function DataListPage({ slug }: { slug: string }) {
           <form onSubmit={handleSubmit} className="space-y-5">
             {sectionRuns(list.columns).map((run, index) => (
               <fieldset key={`${run.section ?? ''}-${index}`} className="space-y-3">
-                {run.section && <legend className="text-sm font-semibold text-gray-700">{run.section}</legend>}
+                {run.section && <legend className="text-sm font-semibold text-foreground/80">{run.section}</legend>}
                 <div className="grid gap-3 sm:grid-cols-2">{run.columns.map(fieldFor)}</div>
               </fieldset>
             ))}

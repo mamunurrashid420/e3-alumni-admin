@@ -28,9 +28,9 @@ import {
 } from '@/components/ui/alert-dialog';
 
 const textareaClass =
-  'flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
+  'flex w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 const selectClass =
-  'flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
+  'flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 
 const emptyForm = {
   name: '',
@@ -200,7 +200,7 @@ export function TeachersListPage() {
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Teachers &amp; Staff</h1>
-          <p className="text-sm lg:text-base text-gray-600 mt-1">
+          <p className="text-sm lg:text-base text-muted-foreground mt-1">
             The website shows only photo, name, post, class, department and degree. Everything else stays here.
           </p>
         </div>
@@ -257,9 +257,9 @@ export function TeachersListPage() {
               <Button onClick={() => refetch()}>Retry</Button>
             </div>
           ) : loading && items.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">Loading…</div>
+            <div className="text-center py-8 text-muted-foreground">Loading…</div>
           ) : items.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">{filtered ? 'No matching teachers' : 'No teachers yet'}</div>
+            <div className="text-center py-8 text-muted-foreground">{filtered ? 'No matching teachers' : 'No teachers yet'}</div>
           ) : (
             <div className="rounded-md border">
               <Table>
@@ -306,12 +306,12 @@ export function TeachersListPage() {
                         {row.photo ? (
                           <img src={row.photo} alt="" className="h-10 w-10 rounded-full object-cover" />
                         ) : (
-                          <span className="text-gray-400">—</span>
+                          <span className="text-muted-foreground/70">—</span>
                         )}
                       </TableCell>
                       <TableCell className="font-medium">
                         <div>{row.name}</div>
-                        {row.name_bangla && <div className="text-xs text-gray-500">{row.name_bangla}</div>}
+                        {row.name_bangla && <div className="text-xs text-muted-foreground">{row.name_bangla}</div>}
                       </TableCell>
                       <TableCell>{row.post ?? '—'}</TableCell>
                       <TableCell>{row.department ?? '—'}</TableCell>
@@ -353,7 +353,7 @@ export function TeachersListPage() {
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-5">
             <fieldset className="space-y-3">
-              <legend className="text-sm font-semibold text-gray-700">Shown on the website</legend>
+              <legend className="text-sm font-semibold text-foreground/80">Shown on the website</legend>
               <div className="grid gap-3 sm:grid-cols-2">
                 <TextInput id="name" label="Name" form={form} onChange={setField} required />
                 <TextInput id="name_bangla" label="Name (Bangla)" form={form} onChange={setField} />
@@ -391,7 +391,7 @@ export function TeachersListPage() {
             </fieldset>
 
             <fieldset className="space-y-3">
-              <legend className="text-sm font-semibold text-gray-700">Admin only</legend>
+              <legend className="text-sm font-semibold text-foreground/80">Admin only</legend>
               <div className="grid gap-3 sm:grid-cols-2">
                 <TextInput id="father_name" label="Father's name" form={form} onChange={setField} />
                 <TextInput id="mother_name" label="Mother's name" form={form} onChange={setField} />

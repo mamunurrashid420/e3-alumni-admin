@@ -194,7 +194,7 @@ export function EditEventPage() {
     return (
       <Card>
         <CardContent className="pt-6">
-          <p className="text-gray-600">Invalid event ID.</p>
+          <p className="text-muted-foreground">Invalid event ID.</p>
           <Button variant="link" onClick={() => navigate('/events')}>
             Back to events
           </Button>
@@ -207,7 +207,7 @@ export function EditEventPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
           <div className="text-lg">Loading...</div>
         </div>
       </div>
@@ -235,7 +235,7 @@ export function EditEventPage() {
     return (
       <Card>
         <CardContent className="pt-6">
-          <p className="text-gray-600">Event not found.</p>
+          <p className="text-muted-foreground">Event not found.</p>
           <Button variant="link" onClick={() => navigate('/events')}>
             Back to events
           </Button>
@@ -312,7 +312,7 @@ export function EditEventPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 rows={4}
-                className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex min-h-[80px] w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 placeholder="Full event description"
               />
             </div>
@@ -384,7 +384,7 @@ export function EditEventPage() {
               />
               {event.cover_photo && !coverPhoto && (
                 <div className="mt-2">
-                  <p className="text-xs text-gray-500 mb-2">Current cover photo:</p>
+                  <p className="text-xs text-muted-foreground mb-2">Current cover photo:</p>
                   <button
                     type="button"
                     onClick={() => {
@@ -404,7 +404,7 @@ export function EditEventPage() {
               )}
               {coverPhotoPreview && (
                 <div className="mt-2">
-                  <p className="text-xs text-gray-500 mb-2">New cover photo preview:</p>
+                  <p className="text-xs text-muted-foreground mb-2">New cover photo preview:</p>
                   <img
                     src={coverPhotoPreview}
                     alt="Preview"
@@ -523,7 +523,7 @@ export function EditEventPage() {
               onChange={(e) => setClosePhotos(Array.from(e.target.files ?? []))}
             />
             {closePhotos.length > 0 && (
-              <p className="text-xs text-gray-500">{closePhotos.length} file(s) selected</p>
+              <p className="text-xs text-muted-foreground">{closePhotos.length} file(s) selected</p>
             )}
           </div>
           <DialogFooter>

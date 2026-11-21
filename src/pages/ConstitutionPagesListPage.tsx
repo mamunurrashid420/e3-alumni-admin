@@ -67,7 +67,7 @@ export function ConstitutionPagesListPage() {
       key={row.id}
       className={cn(
         'flex flex-wrap items-center gap-3 px-3 py-2 border-b last:border-b-0',
-        parentId !== null && 'pl-10 bg-gray-50/50'
+        parentId !== null && 'pl-10 bg-muted/30'
       )}
     >
       <div className="flex gap-1">
@@ -94,9 +94,9 @@ export function ConstitutionPagesListPage() {
       </div>
       <div className="min-w-0 flex-1">
         <span className={cn('font-medium', parentId === null ? '' : 'text-sm')}>{row.title}</span>
-        <span className="ml-2 text-sm text-gray-500">/{row.slug}</span>
+        <span className="ml-2 text-sm text-muted-foreground">/{row.slug}</span>
         {row.is_hidden && (
-          <span className="ml-2 rounded bg-gray-200 px-2 py-0.5 text-xs text-gray-700">Hidden</span>
+          <span className="ml-2 rounded bg-muted px-2 py-0.5 text-xs text-foreground/80">Hidden</span>
         )}
       </div>
       <div className="flex gap-2">
@@ -119,7 +119,7 @@ export function ConstitutionPagesListPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
           <div className="text-lg">Loading...</div>
         </div>
       </div>
@@ -147,7 +147,7 @@ export function ConstitutionPagesListPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Constitution</h1>
-          <p className="text-sm lg:text-base text-gray-600 mt-1">Pages and subpages of the public constitution, in display order</p>
+          <p className="text-sm lg:text-base text-muted-foreground mt-1">Pages and subpages of the public constitution, in display order</p>
         </div>
         <Button onClick={() => navigate('/constitution-pages/new')}>New page</Button>
       </div>
@@ -159,7 +159,7 @@ export function ConstitutionPagesListPage() {
         </CardHeader>
         <CardContent>
           {items.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">No pages yet</div>
+            <div className="text-center py-8 text-muted-foreground">No pages yet</div>
           ) : (
             <div className="rounded-md border">
               {items.map((page, index) => {

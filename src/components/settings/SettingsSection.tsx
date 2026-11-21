@@ -78,7 +78,7 @@ export function TextSettingField({
       <div className="flex items-baseline justify-between">
         <Label htmlFor={id}>{label}</Label>
         {showCounter && maxLength && (
-          <span className={`text-xs ${value.length > maxLength ? 'text-red-600' : 'text-gray-500'}`}>
+          <span className={`text-xs ${value.length > maxLength ? 'text-red-600' : 'text-muted-foreground'}`}>
             {value.length}/{maxLength}
           </span>
         )}
@@ -93,7 +93,7 @@ export function TextSettingField({
         aria-invalid={errors && errors.length > 0 ? true : undefined}
         className="mt-1"
       />
-      {hint && <p className="text-xs text-gray-500 mt-1">{hint}</p>}
+      {hint && <p className="text-xs text-muted-foreground mt-1">{hint}</p>}
       <FieldError messages={errors} />
     </div>
   );

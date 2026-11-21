@@ -136,7 +136,7 @@ export function NewsListPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
           <div className="text-lg">Loading...</div>
         </div>
       </div>
@@ -162,7 +162,7 @@ export function NewsListPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">News</h1>
-          <p className="text-sm lg:text-base text-gray-600 mt-1">
+          <p className="text-sm lg:text-base text-muted-foreground mt-1">
             Manage homepage news & events
           </p>
         </div>
@@ -182,7 +182,7 @@ export function NewsListPage() {
         </CardHeader>
         <CardContent>
           {items.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">No news yet</div>
+            <div className="text-center py-8 text-muted-foreground">No news yet</div>
           ) : (
             <div className="rounded-md border">
               <Table>
@@ -213,7 +213,7 @@ export function NewsListPage() {
                         {row.is_published ? (
                           <span className="text-green-600">Published</span>
                         ) : (
-                          <span className="text-gray-500">Draft</span>
+                          <span className="text-muted-foreground">Draft</span>
                         )}
                       </TableCell>
                       <TableCell className="text-right">
@@ -331,7 +331,7 @@ export function NewsListPage() {
                 onChange={(e) =>
                   setForm((f) => ({ ...f, is_published: e.target.checked }))
                 }
-                className="h-4 w-4 rounded border-gray-300"
+                className="h-4 w-4 rounded border-input"
               />
               <Label htmlFor="is_published">Published (show on homepage)</Label>
             </div>

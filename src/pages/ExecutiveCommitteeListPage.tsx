@@ -247,7 +247,7 @@ export function ExecutiveCommitteeListPage() {
   if ((termsLoading || loading) && items.length === 0 && !error) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
       </div>
     );
   }
@@ -257,7 +257,7 @@ export function ExecutiveCommitteeListPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Executive Committee</h1>
-          <p className="text-sm lg:text-base text-gray-600 mt-1">
+          <p className="text-sm lg:text-base text-muted-foreground mt-1">
             Members of each term's executive committee, in display order
           </p>
         </div>
@@ -276,7 +276,7 @@ export function ExecutiveCommitteeListPage() {
 
       {terms.length === 0 && (
         <Card>
-          <CardContent className="py-6 text-gray-600">
+          <CardContent className="py-6 text-muted-foreground">
             Create a committee term first (Committee Terms page).
           </CardContent>
         </Card>
@@ -303,7 +303,7 @@ export function ExecutiveCommitteeListPage() {
                 <Button onClick={() => refetch()}>Retry</Button>
               </div>
             ) : items.length === 0 ? (
-              <div className="text-center py-8 text-gray-500">No members in this term yet</div>
+              <div className="text-center py-8 text-muted-foreground">No members in this term yet</div>
             ) : (
               <div className="rounded-md border">
                 <Table>
@@ -326,13 +326,13 @@ export function ExecutiveCommitteeListPage() {
                           {row.photo ? (
                             <img src={row.photo} alt="" className="h-10 w-10 rounded-full object-cover" />
                           ) : (
-                            <span className="text-gray-400">—</span>
+                            <span className="text-muted-foreground/70">—</span>
                           )}
                         </TableCell>
                         <TableCell className="font-medium">
                           {row.name ?? '—'}
                           {row.member_id && (
-                            <span className="block text-xs text-gray-500">{row.member_id}</span>
+                            <span className="block text-xs text-muted-foreground">{row.member_id}</span>
                           )}
                         </TableCell>
                         <TableCell>{row.post?.name ?? '—'}</TableCell>
@@ -377,7 +377,7 @@ export function ExecutiveCommitteeListPage() {
                   <span>
                     {form.account.name}
                     {form.account.member_id && (
-                      <span className="text-gray-500"> · {form.account.member_id}</span>
+                      <span className="text-muted-foreground"> · {form.account.member_id}</span>
                     )}
                   </span>
                   <Button
@@ -399,12 +399,12 @@ export function ExecutiveCommitteeListPage() {
                     autoComplete="off"
                   />
                   {searchResults.length > 0 && (
-                    <ul className="absolute z-10 mt-1 max-h-56 w-full overflow-y-auto rounded-md border bg-white shadow">
+                    <ul className="absolute z-10 mt-1 max-h-56 w-full overflow-y-auto rounded-md border bg-popover shadow">
                       {searchResults.map((m) => (
                         <li key={m.id}>
                           <button
                             type="button"
-                            className="w-full px-3 py-2 text-left text-sm hover:bg-gray-100"
+                            className="w-full px-3 py-2 text-left text-sm hover:bg-muted"
                             onClick={() => {
                               setForm((f) => ({
                                 ...f,
@@ -415,7 +415,7 @@ export function ExecutiveCommitteeListPage() {
                             }}
                           >
                             {m.name}
-                            {m.member_id && <span className="text-gray-500"> · {m.member_id}</span>}
+                            {m.member_id && <span className="text-muted-foreground"> · {m.member_id}</span>}
                           </button>
                         </li>
                       ))}
@@ -556,7 +556,7 @@ export function ExecutiveCommitteeListPage() {
                 </div>
               )}
               {form.account && !photoFile && !editing?.typed_photo && (
-                <p className="text-xs text-gray-500 mt-1">Leave empty to use the account photo.</p>
+                <p className="text-xs text-muted-foreground mt-1">Leave empty to use the account photo.</p>
               )}
               {fieldError('photo')}
             </div>

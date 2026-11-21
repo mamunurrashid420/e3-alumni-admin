@@ -312,7 +312,7 @@ export function MemberDetailPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
           <div className="text-lg">Loading member details...</div>
         </div>
       </div>
@@ -348,8 +348,8 @@ export function MemberDetailPage() {
               <Badge variant="destructive">Disabled</Badge>
             )}
           </div>
-          <p className="text-gray-600 mt-1">
-            <Link to="/members" className="text-blue-600 hover:underline">
+          <p className="text-muted-foreground mt-1">
+            <Link to="/members" className="text-primary hover:underline">
               ← Back to members
             </Link>
           </p>
@@ -590,45 +590,45 @@ export function MemberDetailPage() {
             ) : (
               <>
                 <div>
-                  <p className="text-sm font-medium text-gray-500">User ID</p>
+                  <p className="text-sm font-medium text-muted-foreground">User ID</p>
                   <p className="text-base">{member.id}</p>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Name</p>
+                  <p className="text-sm font-medium text-muted-foreground">Name</p>
                   <p className="text-base">{member.name}</p>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Email</p>
+                  <p className="text-sm font-medium text-muted-foreground">Email</p>
                   <p className="text-base">{member.email || 'N/A'}</p>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Phone</p>
+                  <p className="text-sm font-medium text-muted-foreground">Phone</p>
                   <p className="text-base">{member.phone || 'N/A'}</p>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Lives abroad</p>
+                  <p className="text-sm font-medium text-muted-foreground">Lives abroad</p>
                   <p className="text-base">
                     {member.lives_abroad ? 'Yes (email only, no SMS)' : 'No'}
                   </p>
                 </div>
                 {member.lives_abroad && (
                   <div>
-                    <p className="text-sm font-medium text-gray-500">Foreign number</p>
+                    <p className="text-sm font-medium text-muted-foreground">Foreign number</p>
                     <p className="text-base">{member.foreign_phone || 'N/A'}</p>
                   </div>
                 )}
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Role</p>
+                  <p className="text-sm font-medium text-muted-foreground">Role</p>
                   <p className="text-base">{member.role}</p>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Member ID</p>
+                  <p className="text-sm font-medium text-muted-foreground">Member ID</p>
                   {member.member_id ? (
                     <Badge variant="outline" className="text-base">
                       {member.member_id}
                     </Badge>
                   ) : (
-                    <p className="text-base text-gray-400">N/A</p>
+                    <p className="text-base text-muted-foreground/70">N/A</p>
                   )}
                 </div>
               </>
@@ -643,7 +643,7 @@ export function MemberDetailPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <p className="text-sm font-medium text-gray-500">
+              <p className="text-sm font-medium text-muted-foreground">
                 Primary Member Type
               </p>
               {member.primary_member_type ? (
@@ -651,27 +651,27 @@ export function MemberDetailPage() {
                   {MEMBERSHIP_TYPE_LABELS[member.primary_member_type]}
                 </Badge>
               ) : (
-                <p className="text-base text-gray-400">N/A</p>
+                <p className="text-base text-muted-foreground/70">N/A</p>
               )}
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-500">
+              <p className="text-sm font-medium text-muted-foreground">
                 Membership Expires
               </p>
               {member.membership_expires_at ? (
                 <p className="text-base">{formatDate(member.membership_expires_at)}</p>
               ) : (
-                <p className="text-base text-gray-400">
+                <p className="text-base text-muted-foreground/70">
                   {member.primary_member_type === 'LIFETIME' ? 'Never (Lifetime)' : 'N/A'}
                 </p>
               )}
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-500">Current Post</p>
+              <p className="text-sm font-medium text-muted-foreground">Current Post</p>
               {member.current_posts && member.current_posts.length > 0 ? (
                 <p className="text-base font-medium">{member.current_posts.join(', ')}</p>
               ) : (
-                <p className="text-base text-gray-400">N/A</p>
+                <p className="text-base text-muted-foreground/70">N/A</p>
               )}
             </div>
           </CardContent>
@@ -881,7 +881,7 @@ export function MemberDetailPage() {
                       onChange={(e) =>
                         setProfileForm((p) => ({ ...p, comments: e.target.value }))
                       }
-                      className="mt-1 flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="mt-1 flex w-full rounded-md border border-input bg-card px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     />
                   </div>
                   <div className="sm:col-span-2 flex gap-2 pt-2">
@@ -896,71 +896,71 @@ export function MemberDetailPage() {
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <p className="text-sm font-medium text-gray-500">Name (Bangla)</p>
+                    <p className="text-sm font-medium text-muted-foreground">Name (Bangla)</p>
                     <p className="text-base">{member.profile.name_bangla || 'N/A'}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-gray-500">Father&apos;s Name</p>
+                    <p className="text-sm font-medium text-muted-foreground">Father&apos;s Name</p>
                     <p className="text-base">{member.profile.father_name || 'N/A'}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-gray-500">Mother&apos;s Name</p>
+                    <p className="text-sm font-medium text-muted-foreground">Mother&apos;s Name</p>
                     <p className="text-base">{member.profile.mother_name || 'N/A'}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-gray-500">Gender</p>
+                    <p className="text-sm font-medium text-muted-foreground">Gender</p>
                     <p className="text-base">{member.profile.gender || 'N/A'}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-gray-500">SSC Year</p>
+                    <p className="text-sm font-medium text-muted-foreground">SSC Year</p>
                     <p className="text-base">{member.profile.ssc_year ?? 'N/A'}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-gray-500">Highest Degree</p>
+                    <p className="text-sm font-medium text-muted-foreground">Highest Degree</p>
                     <p className="text-base">{member.profile.highest_educational_degree || 'N/A'}</p>
                   </div>
                   <div className="sm:col-span-2">
-                    <p className="text-sm font-medium text-gray-500">Present Address</p>
+                    <p className="text-sm font-medium text-muted-foreground">Present Address</p>
                     <p className="text-base whitespace-pre-wrap">{member.profile.present_address || 'N/A'}</p>
                   </div>
                   <div className="sm:col-span-2">
-                    <p className="text-sm font-medium text-gray-500">Permanent Address</p>
+                    <p className="text-sm font-medium text-muted-foreground">Permanent Address</p>
                     <p className="text-base whitespace-pre-wrap">{member.profile.permanent_address || 'N/A'}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-gray-500">Profession</p>
+                    <p className="text-sm font-medium text-muted-foreground">Profession</p>
                     <p className="text-base">{member.profile.profession || 'N/A'}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-gray-500">Designation</p>
+                    <p className="text-sm font-medium text-muted-foreground">Designation</p>
                     <p className="text-base">{member.profile.designation || 'N/A'}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-gray-500">Institute</p>
+                    <p className="text-sm font-medium text-muted-foreground">Institute</p>
                     <p className="text-base">{member.profile.institute_name || 'N/A'}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-gray-500">T-shirt Size</p>
+                    <p className="text-sm font-medium text-muted-foreground">T-shirt Size</p>
                     <p className="text-base">{member.profile.t_shirt_size || 'N/A'}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-gray-500">Blood Group</p>
+                    <p className="text-sm font-medium text-muted-foreground">Blood Group</p>
                     <p className="text-base">{member.profile.blood_group || 'N/A'}</p>
                   </div>
                   <div className="sm:col-span-2">
-                    <p className="text-sm font-medium text-gray-500">Comments / Extra Information</p>
+                    <p className="text-sm font-medium text-muted-foreground">Comments / Extra Information</p>
                     <p className="text-base whitespace-pre-line">{member.profile.comments || 'N/A'}</p>
                   </div>
                   {(member.profile.photo || member.profile.signature) && (
                     <div className="sm:col-span-2 flex flex-wrap gap-4">
                       {member.profile.photo && (
                         <div>
-                          <p className="text-sm font-medium text-gray-500 mb-1">Photo</p>
+                          <p className="text-sm font-medium text-muted-foreground mb-1">Photo</p>
                           <a
                             href={member.profile.photo}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-blue-600 hover:underline text-sm"
+                            className="text-primary hover:underline text-sm"
                           >
                             View photo
                           </a>
@@ -968,12 +968,12 @@ export function MemberDetailPage() {
                       )}
                       {member.profile.signature && (
                         <div>
-                          <p className="text-sm font-medium text-gray-500 mb-1">Signature</p>
+                          <p className="text-sm font-medium text-muted-foreground mb-1">Signature</p>
                           <a
                             href={member.profile.signature}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-blue-600 hover:underline text-sm"
+                            className="text-primary hover:underline text-sm"
                           >
                             View signature
                           </a>
@@ -984,7 +984,7 @@ export function MemberDetailPage() {
                 </div>
               )
             ) : (
-              <p className="text-gray-500 text-sm">No profile data (member may not have an approved profile yet).</p>
+              <p className="text-muted-foreground text-sm">No profile data (member may not have an approved profile yet).</p>
             )}
           </CardContent>
         </Card>
@@ -996,7 +996,7 @@ export function MemberDetailPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <p className="text-sm font-medium text-gray-500">
+              <p className="text-sm font-medium text-muted-foreground">
                 Email Verified
               </p>
               {member.email_verified_at ? (
@@ -1004,7 +1004,7 @@ export function MemberDetailPage() {
                   <Badge variant="default" className="mb-1">
                     Yes
                   </Badge>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-muted-foreground">
                     Verified on {formatDate(member.email_verified_at)}
                   </p>
                 </div>
@@ -1013,11 +1013,11 @@ export function MemberDetailPage() {
               )}
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-500">Account Created</p>
+              <p className="text-sm font-medium text-muted-foreground">Account Created</p>
               <p className="text-base">{formatDate(member.created_at)}</p>
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-500">Last Updated</p>
+              <p className="text-sm font-medium text-muted-foreground">Last Updated</p>
               <p className="text-base">{formatDate(member.updated_at)}</p>
             </div>
           </CardContent>

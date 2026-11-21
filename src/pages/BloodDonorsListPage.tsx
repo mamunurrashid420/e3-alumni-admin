@@ -73,7 +73,7 @@ export function BloodDonorsListPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
           <div className="text-lg">Loading blood donors...</div>
         </div>
       </div>
@@ -102,7 +102,7 @@ export function BloodDonorsListPage() {
             <Droplets className="w-8 h-8 text-red-500" />
             Blood Donors
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-muted-foreground mt-1">
             Members who have shared their blood group (from member profiles)
           </p>
         </div>
@@ -118,7 +118,7 @@ export function BloodDonorsListPage() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4">
               <div className="flex-1 relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground/70 w-5 h-5" />
                 <Input
                   type="text"
                   placeholder="Search by name, email, or member ID"
@@ -161,7 +161,7 @@ export function BloodDonorsListPage() {
         </CardHeader>
         <CardContent>
           {members.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-muted-foreground">
               No blood donors found. Members must have a blood group set in their profile to appear here.
             </div>
           ) : (
@@ -180,7 +180,7 @@ export function BloodDonorsListPage() {
                   {members.map((member: Member) => (
                     <TableRow
                       key={member.id}
-                      className="cursor-pointer hover:bg-gray-50"
+                      className="cursor-pointer hover:bg-muted/60"
                       onClick={() => navigate(`/members/${member.id}`)}
                     >
                       <TableCell className="font-medium">{member.name}</TableCell>

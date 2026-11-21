@@ -77,8 +77,8 @@ function ToolbarButton({
       onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
       className={cn(
-        'inline-flex h-8 w-8 items-center justify-center rounded text-gray-700 hover:bg-gray-100 disabled:opacity-40 disabled:pointer-events-none',
-        active && 'bg-blue-100 text-blue-700 hover:bg-blue-100'
+        'inline-flex h-8 w-8 items-center justify-center rounded text-foreground/80 hover:bg-muted disabled:opacity-40 disabled:pointer-events-none',
+        active && 'bg-accent text-primary hover:bg-accent'
       )}
     >
       {children}
@@ -87,7 +87,7 @@ function ToolbarButton({
 }
 
 function Separator() {
-  return <span className="mx-1 h-5 w-px bg-gray-200" />;
+  return <span className="mx-1 h-5 w-px bg-border" />;
 }
 
 interface TableMenuState {
@@ -144,15 +144,15 @@ function TableMenu({ editor, state }: { editor: Editor; state: TableMenuState })
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          'inline-flex h-8 items-center gap-0.5 rounded px-1.5 text-gray-700 hover:bg-gray-100',
-          (open || state.inTable) && 'bg-blue-100 text-blue-700 hover:bg-blue-100'
+          'inline-flex h-8 items-center gap-0.5 rounded px-1.5 text-foreground/80 hover:bg-muted',
+          (open || state.inTable) && 'bg-accent text-primary hover:bg-accent'
         )}
       >
         <TableIcon className="h-4 w-4" />
         <ChevronDown className="h-3 w-3" />
       </button>
       {open && (
-        <div role="menu" className="absolute left-0 top-full z-20 mt-1 w-60 rounded-md border bg-white py-1 shadow-md">
+        <div role="menu" className="absolute left-0 top-full z-20 mt-1 w-60 rounded-md border bg-popover py-1 shadow-md">
           {items.map((item) => (
             <button
               key={item.label}
@@ -164,7 +164,7 @@ function TableMenu({ editor, state }: { editor: Editor; state: TableMenuState })
                 item.run();
                 setOpen(false);
               }}
-              className="block w-full px-3 py-1.5 text-left text-sm text-gray-700 hover:bg-gray-100 disabled:pointer-events-none disabled:opacity-40"
+              className="block w-full px-3 py-1.5 text-left text-sm text-foreground/80 hover:bg-muted disabled:pointer-events-none disabled:opacity-40"
             >
               {item.label}
             </button>
@@ -335,7 +335,7 @@ export function RichTextEditor({
   };
 
   return (
-    <div className="rounded-md border border-input bg-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
+    <div className="rounded-md border border-input bg-card focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
       <div className="flex flex-wrap items-center gap-1 border-b px-2 py-1" role="toolbar" aria-label="Formatting">
         <ToolbarButton label="Bold" active={state?.bold} onClick={() => editor.chain().focus().toggleBold().run()}>
           <Bold className="h-4 w-4" />
@@ -346,7 +346,7 @@ export function RichTextEditor({
         <ToolbarButton label="Underline" active={state?.underline} onClick={() => editor.chain().focus().toggleUnderline().run()}>
           <Underline className="h-4 w-4" />
         </ToolbarButton>
-        <span className="mx-1 h-5 w-px bg-gray-200" />
+        <span className="mx-1 h-5 w-px bg-border" />
         <ToolbarButton label="Heading" active={state?.h2} onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}>
           <Heading2 className="h-4 w-4" />
         </ToolbarButton>
@@ -358,7 +358,7 @@ export function RichTextEditor({
             <Heading4 className="h-4 w-4" />
           </ToolbarButton>
         )}
-        <span className="mx-1 h-5 w-px bg-gray-200" />
+        <span className="mx-1 h-5 w-px bg-border" />
         <ToolbarButton label="Bulleted list" active={state?.bulletList} onClick={() => editor.chain().focus().toggleBulletList().run()}>
           <List className="h-4 w-4" />
         </ToolbarButton>
@@ -419,7 +419,7 @@ export function RichTextEditor({
             />
           </>
         )}
-        <span className="mx-1 h-5 w-px bg-gray-200" />
+        <span className="mx-1 h-5 w-px bg-border" />
         <ToolbarButton label="Undo" disabled={!state?.canUndo} onClick={() => editor.chain().focus().undo().run()}>
           <Undo2 className="h-4 w-4" />
         </ToolbarButton>
@@ -432,7 +432,7 @@ export function RichTextEditor({
       )}
       <div className="relative">
         {state?.isEmpty && placeholder && (
-          <p className="pointer-events-none absolute left-4 top-5 text-sm text-gray-400">{placeholder}</p>
+          <p className="pointer-events-none absolute left-4 top-5 text-sm text-muted-foreground/70">{placeholder}</p>
         )}
         <EditorContent editor={editor} />
       </div>

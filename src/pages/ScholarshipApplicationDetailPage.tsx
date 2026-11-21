@@ -158,7 +158,7 @@ export function ScholarshipApplicationDetailPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
           <div className="text-lg">Loading application details...</div>
         </div>
       </div>
@@ -199,10 +199,10 @@ export function ScholarshipApplicationDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Scholarship Application #{application.id}</h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-muted-foreground mt-1">
             <Link
               to="/scholarship-applications"
-              className="text-blue-600 hover:underline"
+              className="text-primary hover:underline"
             >
               ← Back to applications
             </Link>
@@ -249,76 +249,76 @@ export function ScholarshipApplicationDetailPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <p className="text-sm font-medium text-gray-500">Name</p>
+              <p className="text-sm font-medium text-muted-foreground">Name</p>
               <p className="text-base">{application.applicant_name}</p>
             </div>
             {application.applicant_email && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Email</p>
+                <p className="text-sm font-medium text-muted-foreground">Email</p>
                 <p className="text-base">{application.applicant_email}</p>
               </div>
             )}
             <div>
-              <p className="text-sm font-medium text-gray-500">Phone</p>
+              <p className="text-sm font-medium text-muted-foreground">Phone</p>
               <p className="text-base">{application.applicant_phone}</p>
             </div>
             {application.applicant_address && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Address</p>
+                <p className="text-sm font-medium text-muted-foreground">Address</p>
                 <p className="text-base">{application.applicant_address}</p>
               </div>
             )}
             {application.class_or_grade && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Class / Grade</p>
+                <p className="text-sm font-medium text-muted-foreground">Class / Grade</p>
                 <p className="text-base">{application.class_or_grade}</p>
               </div>
             )}
             {application.school_name && (
               <div>
-                <p className="text-sm font-medium text-gray-500">School</p>
+                <p className="text-sm font-medium text-muted-foreground">School</p>
                 <p className="text-base">{application.school_name}</p>
               </div>
             )}
             {application.eiin && (
               <div>
-                <p className="text-sm font-medium text-gray-500">EIIN</p>
+                <p className="text-sm font-medium text-muted-foreground">EIIN</p>
                 <p className="text-base">{application.eiin}</p>
               </div>
             )}
             {application.father_name && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Father&apos;s name</p>
+                <p className="text-sm font-medium text-muted-foreground">Father&apos;s name</p>
                 <p className="text-base">{application.father_name}</p>
               </div>
             )}
             {application.mother_name && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Mother&apos;s name</p>
+                <p className="text-sm font-medium text-muted-foreground">Mother&apos;s name</p>
                 <p className="text-base">{application.mother_name}</p>
               </div>
             )}
             {application.parent_or_guardian_name && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Parent / Guardian</p>
+                <p className="text-sm font-medium text-muted-foreground">Parent / Guardian</p>
                 <p className="text-base">{application.parent_or_guardian_name}</p>
               </div>
             )}
             {application.date_of_birth && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Date of birth</p>
+                <p className="text-sm font-medium text-muted-foreground">Date of birth</p>
                 <p className="text-base">{formatDmy(application.date_of_birth)}</p>
               </div>
             )}
             {application.gender && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Gender</p>
+                <p className="text-sm font-medium text-muted-foreground">Gender</p>
                 <p className="text-base">{GENDER_LABELS[application.gender]}</p>
               </div>
             )}
             {application.photo && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Photo</p>
+                <p className="text-sm font-medium text-muted-foreground">Photo</p>
                 <a href={application.photo} target="_blank" rel="noopener noreferrer">
                   <img
                     src={application.photo}
@@ -330,7 +330,7 @@ export function ScholarshipApplicationDetailPage() {
             )}
             {application.statement && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Statement</p>
+                <p className="text-sm font-medium text-muted-foreground">Statement</p>
                 <p className="text-base whitespace-pre-wrap">{application.statement}</p>
               </div>
             )}
@@ -343,17 +343,17 @@ export function ScholarshipApplicationDetailPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <p className="text-sm font-medium text-gray-500">Scholarship</p>
+              <p className="text-sm font-medium text-muted-foreground">Scholarship</p>
               <p className="text-base">
                 {application.scholarship?.title ?? `#${application.scholarship_id}`}
               </p>
               {application.scholarship?.category && (
-                <p className="text-sm text-gray-600">{application.scholarship.category}</p>
+                <p className="text-sm text-muted-foreground">{application.scholarship.category}</p>
               )}
             </div>
             {application.scholarship?.has_admit_card && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Roll No.</p>
+                <p className="text-sm font-medium text-muted-foreground">Roll No.</p>
                 <p className="text-base">
                   {application.roll_number != null ? formatRollNumber(application.roll_number) : '— (given on approval)'}
                 </p>
@@ -361,16 +361,16 @@ export function ScholarshipApplicationDetailPage() {
             )}
             {(canPrintAdmitCard || isWinner) && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Scholarship result</p>
+                <p className="text-sm font-medium text-muted-foreground">Scholarship result</p>
                 {application.scholarship_grade ? (
                   <p className="text-base">
                     Winner — {application.scholarship_grade}
                     {application.certificate_serial != null && (
-                      <span className="text-gray-600"> (Sl. No. {formatRollNumber(application.certificate_serial)})</span>
+                      <span className="text-muted-foreground"> (Sl. No. {formatRollNumber(application.certificate_serial)})</span>
                     )}
                   </p>
                 ) : (
-                  <p className="text-base text-gray-600">Not marked as a winner</p>
+                  <p className="text-base text-muted-foreground">Not marked as a winner</p>
                 )}
                 <div className="mt-2 flex flex-wrap gap-2">
                   {canPrintAdmitCard && (
@@ -392,17 +392,17 @@ export function ScholarshipApplicationDetailPage() {
               </div>
             )}
             <div>
-              <p className="text-sm font-medium text-gray-500">Applied at</p>
+              <p className="text-sm font-medium text-muted-foreground">Applied at</p>
               <p className="text-base">{formatDate(application.created_at)}</p>
             </div>
             {application.academic_proof_file && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Academic proof</p>
+                <p className="text-sm font-medium text-muted-foreground">Academic proof</p>
                 <a
                   href={application.academic_proof_file}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline"
+                  className="text-primary hover:underline"
                 >
                   View file
                 </a>
@@ -410,12 +410,12 @@ export function ScholarshipApplicationDetailPage() {
             )}
             {application.other_document_file && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Other document</p>
+                <p className="text-sm font-medium text-muted-foreground">Other document</p>
                 <a
                   href={application.other_document_file}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline"
+                  className="text-primary hover:underline"
                 >
                   View file
                 </a>
@@ -423,12 +423,12 @@ export function ScholarshipApplicationDetailPage() {
             )}
             {application.applicant_signature && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Applicant signature</p>
+                <p className="text-sm font-medium text-muted-foreground">Applicant signature</p>
                 <a
                   href={application.applicant_signature}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline"
+                  className="text-primary hover:underline"
                 >
                   View file
                 </a>
@@ -436,7 +436,7 @@ export function ScholarshipApplicationDetailPage() {
             )}
             {application.status === 'REJECTED' && application.rejected_reason && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Rejection reason</p>
+                <p className="text-sm font-medium text-muted-foreground">Rejection reason</p>
                 <p className="text-base">{application.rejected_reason}</p>
               </div>
             )}
@@ -510,7 +510,7 @@ export function ScholarshipApplicationDetailPage() {
           </AlertDialogHeader>
           <div className="py-2">
             <textarea
-              className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+              className="flex min-h-[80px] w-full rounded-md border border-input bg-card px-3 py-2 text-sm"
               placeholder="Rejection reason (optional)"
               value={rejectReason}
               onChange={(e) => setRejectReason(e.target.value)}

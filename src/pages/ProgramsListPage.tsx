@@ -165,7 +165,7 @@ export function ProgramsListPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
           <div className="text-lg">Loading...</div>
         </div>
       </div>
@@ -193,7 +193,7 @@ export function ProgramsListPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Programs</h1>
-          <p className="text-sm lg:text-base text-gray-600 mt-1">The “Our Programs” cards on the homepage, in display order</p>
+          <p className="text-sm lg:text-base text-muted-foreground mt-1">The “Our Programs” cards on the homepage, in display order</p>
         </div>
         <Button onClick={openAdd}>Add Program</Button>
       </div>
@@ -207,7 +207,7 @@ export function ProgramsListPage() {
         </CardHeader>
         <CardContent>
           {items.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">No programs yet</div>
+            <div className="text-center py-8 text-muted-foreground">No programs yet</div>
           ) : (
             <div className="rounded-md border">
               <Table>
@@ -253,17 +253,17 @@ export function ProgramsListPage() {
                         {row.photo_url ? (
                           <img src={row.photo_url} alt={row.title} className="h-12 w-12 object-cover rounded" />
                         ) : (
-                          <span className="text-xs text-gray-400">Default</span>
+                          <span className="text-xs text-muted-foreground/70">Default</span>
                         )}
                       </TableCell>
                       <TableCell>
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-blue-700 text-sm">
+                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent text-primary text-sm">
                           <ProgramIcon icon={row.icon} className="h-5 w-5" />
                         </span>
                       </TableCell>
                       <TableCell className="font-medium">{row.title}</TableCell>
                       <TableCell className="hidden md:table-cell max-w-xs">
-                        <span className="line-clamp-2 text-sm text-gray-600">{row.description}</span>
+                        <span className="line-clamp-2 text-sm text-muted-foreground">{row.description}</span>
                       </TableCell>
                       <TableCell>
                         <input
@@ -303,7 +303,7 @@ export function ProgramsListPage() {
             <div>
               <div className="flex items-baseline justify-between">
                 <Label htmlFor="program-title">Title *</Label>
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-muted-foreground">
                   {form.title.length}/{TITLE_MAX}
                 </span>
               </div>
@@ -320,7 +320,7 @@ export function ProgramsListPage() {
             <div>
               <div className="flex items-baseline justify-between">
                 <Label htmlFor="program-description">Description *</Label>
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-muted-foreground">
                   {form.description.length}/{DESCRIPTION_MAX}
                 </span>
               </div>
@@ -331,7 +331,7 @@ export function ProgramsListPage() {
                 required
                 rows={3}
                 onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-                className="mt-1 flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="mt-1 flex w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               />
               <FieldError messages={errors.description} />
             </div>
@@ -347,8 +347,8 @@ export function ProgramsListPage() {
                     title={PROGRAM_ICONS[key].label}
                     onClick={() => setForm((f) => ({ ...f, icon: key }))}
                     className={cn(
-                      'flex flex-col items-center gap-1 rounded-md border px-2 py-2 text-xs hover:bg-gray-50',
-                      form.icon === key ? 'border-blue-600 bg-blue-50 text-blue-700' : 'text-gray-700'
+                      'flex flex-col items-center gap-1 rounded-md border px-2 py-2 text-xs hover:bg-muted/60',
+                      form.icon === key ? 'border-primary bg-accent text-primary' : 'text-foreground/80'
                     )}
                   >
                     <ProgramIcon icon={key} className="h-5 w-5 text-sm" />
@@ -364,7 +364,7 @@ export function ProgramsListPage() {
                 {shownPhoto ? (
                   <img src={shownPhoto} alt="Program photo" className="h-20 w-20 rounded object-cover border" />
                 ) : (
-                  <div className="flex h-20 w-20 items-center justify-center rounded border border-dashed text-center text-xs text-gray-400">
+                  <div className="flex h-20 w-20 items-center justify-center rounded border border-dashed text-center text-xs text-muted-foreground/70">
                     Default image
                   </div>
                 )}
@@ -382,7 +382,7 @@ export function ProgramsListPage() {
                   )}
                 </div>
               </div>
-              <p className="text-xs text-gray-500 mt-1">JPG, PNG or WEBP, up to 5 MB. Without a photo the card uses a default image.</p>
+              <p className="text-xs text-muted-foreground mt-1">JPG, PNG or WEBP, up to 5 MB. Without a photo the card uses a default image.</p>
               <FieldError messages={errors.photo} />
             </div>
             <label className="flex items-center gap-2 text-sm">

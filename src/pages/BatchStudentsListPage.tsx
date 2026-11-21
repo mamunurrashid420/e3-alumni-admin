@@ -30,9 +30,9 @@ import {
 
 const PER_PAGE = 50;
 const textareaClass =
-  'flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
+  'flex w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 const selectClass =
-  'flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
+  'flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 
 const SOURCE_LABELS: Record<BatchRowSource, string> = {
   member: 'Member',
@@ -302,7 +302,7 @@ export function BatchStudentsListPage() {
       <div className="flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Batch-wise Student List</h1>
-          <p className="text-sm lg:text-base text-gray-600 mt-1">
+          <p className="text-sm lg:text-base text-muted-foreground mt-1">
             Every member appears automatically in their batch. Add ex-students who are not members here; health and
             “late” notes on these rows never change a member account.
           </p>
@@ -381,9 +381,9 @@ export function BatchStudentsListPage() {
               <Button onClick={() => refetch()}>Retry</Button>
             </div>
           ) : loading && rows.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">Loading…</div>
+            <div className="text-center py-8 text-muted-foreground">Loading…</div>
           ) : rows.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">{filtered ? 'No matching people' : 'Nobody yet'}</div>
+            <div className="text-center py-8 text-muted-foreground">{filtered ? 'No matching people' : 'Nobody yet'}</div>
           ) : (
             <div className="rounded-md border overflow-x-auto">
               <Table>
@@ -406,12 +406,12 @@ export function BatchStudentsListPage() {
                         {row.photo ? (
                           <img src={row.photo} alt="" className="h-10 w-10 rounded-full object-cover" />
                         ) : (
-                          <span className="text-gray-400">—</span>
+                          <span className="text-muted-foreground/70">—</span>
                         )}
                       </TableCell>
                       <TableCell>
                         <div className="font-medium">{row.name}</div>
-                        {row.name_bangla && <div className="text-xs text-gray-500">{row.name_bangla}</div>}
+                        {row.name_bangla && <div className="text-xs text-muted-foreground">{row.name_bangla}</div>}
                         <div className="flex flex-wrap gap-1 mt-1">
                           {row.member_id && <Badge variant="outline">{row.member_id}</Badge>}
                           {row.is_deceased && <Badge variant="secondary">Late</Badge>}
@@ -430,8 +430,8 @@ export function BatchStudentsListPage() {
                       <TableCell>{row.profession ?? '—'}</TableCell>
                       <TableCell className="max-w-[16rem] text-sm">
                         {row.health_condition && <div>{row.health_condition}</div>}
-                        {row.remarks && <div className="text-gray-500">{row.remarks}</div>}
-                        {!row.health_condition && !row.remarks && <span className="text-gray-400">—</span>}
+                        {row.remarks && <div className="text-muted-foreground">{row.remarks}</div>}
+                        {!row.health_condition && !row.remarks && <span className="text-muted-foreground/70">—</span>}
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-2 flex-wrap">
@@ -483,7 +483,7 @@ export function BatchStudentsListPage() {
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-5">
             <fieldset className="space-y-3">
-              <legend className="text-sm font-semibold text-gray-700">Health and notes</legend>
+              <legend className="text-sm font-semibold text-foreground/80">Health and notes</legend>
               <label className="flex items-center gap-2 text-sm">
                 <input type="checkbox" checked={isDeceased} onChange={(e) => setIsDeceased(e.target.checked)} />
                 Deceased (shown as “Late”)
@@ -513,7 +513,7 @@ export function BatchStudentsListPage() {
             </fieldset>
 
             <fieldset className="space-y-3">
-              <legend className="text-sm font-semibold text-gray-700">Personal details</legend>
+              <legend className="text-sm font-semibold text-foreground/80">Personal details</legend>
               {linkedEdit && (
                 <p className="rounded-md bg-amber-50 p-3 text-sm text-amber-800">
                   Linked to member {editing?.linked_member?.member_id} ({editing?.linked_member?.name}). The list shows
@@ -608,7 +608,7 @@ export function BatchStudentsListPage() {
             <DialogTitle>Link {linkTarget?.name} to a member</DialogTitle>
           </DialogHeader>
           <form onSubmit={handleLink} className="space-y-4">
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted-foreground">
               The list will show the member’s own profile instead of the typed details, and the member will not be
               listed twice. Health, “late” and remarks stay on this row. The member account is not changed.
             </p>

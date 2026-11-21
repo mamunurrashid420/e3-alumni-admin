@@ -147,7 +147,7 @@ export function ApplicationDetailPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
           <div className="text-lg">Loading application details...</div>
         </div>
       </div>
@@ -178,8 +178,8 @@ export function ApplicationDetailPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Application #{application.id}</h1>
-          <p className="text-gray-600 mt-1">
-            <Link to="/applications" className="text-blue-600 hover:underline">
+          <p className="text-muted-foreground mt-1">
+            <Link to="/applications" className="text-primary hover:underline">
               ← Back to applications
             </Link>
           </p>
@@ -217,73 +217,73 @@ export function ApplicationDetailPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <p className="text-sm font-medium text-gray-500">Full Name</p>
+              <p className="text-sm font-medium text-muted-foreground">Full Name</p>
               <p className="text-base">{application.full_name}</p>
             </div>
             {application.name_bangla && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Name (Bangla)</p>
+                <p className="text-sm font-medium text-muted-foreground">Name (Bangla)</p>
                 <p className="text-base">{application.name_bangla}</p>
               </div>
             )}
             <div>
-              <p className="text-sm font-medium text-gray-500">Gender</p>
+              <p className="text-sm font-medium text-muted-foreground">Gender</p>
               <p className="text-base">
                 {application.gender ? GENDER_LABELS[application.gender] : 'N/A'}
               </p>
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-500">Email</p>
+              <p className="text-sm font-medium text-muted-foreground">Email</p>
               <p className="text-base">{application.email || 'N/A'}</p>
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-500">Mobile Number</p>
+              <p className="text-sm font-medium text-muted-foreground">Mobile Number</p>
               <p className="text-base">{formatPhoneNumber(application.mobile_number)}</p>
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-500">Lives Abroad</p>
+              <p className="text-sm font-medium text-muted-foreground">Lives Abroad</p>
               <p className="text-base">
                 {application.lives_abroad ? 'Yes (email only, no SMS)' : 'No'}
               </p>
             </div>
             {application.lives_abroad && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Foreign Number</p>
+                <p className="text-sm font-medium text-muted-foreground">Foreign Number</p>
                 <p className="text-base">{application.foreign_phone || 'N/A'}</p>
               </div>
             )}
             <div>
-              <p className="text-sm font-medium text-gray-500">Blood Group</p>
+              <p className="text-sm font-medium text-muted-foreground">Blood Group</p>
               <p className="text-base">{application.blood_group || 'N/A'}</p>
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-500">T-Shirt Size</p>
+              <p className="text-sm font-medium text-muted-foreground">T-Shirt Size</p>
               <p className="text-base">{application.t_shirt_size || 'N/A'}</p>
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-500">Comments / Extra Information</p>
+              <p className="text-sm font-medium text-muted-foreground">Comments / Extra Information</p>
               <p className="text-base whitespace-pre-line">{application.comments || 'N/A'}</p>
             </div>
             {application.photo && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Photo</p>
+                <p className="text-sm font-medium text-muted-foreground">Photo</p>
                 <div className="mt-2">
                   <AuthenticatedImage
                     src={application.photo}
                     alt="Photo"
-                    className="max-w-xs h-auto rounded-lg border border-gray-200"
+                    className="max-w-xs h-auto rounded-lg border border-border"
                   />
                 </div>
               </div>
             )}
             {application.signature && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Signature</p>
+                <p className="text-sm font-medium text-muted-foreground">Signature</p>
                 <div className="mt-2">
                   <AuthenticatedImage
                     src={application.signature}
                     alt="Signature"
-                    className="max-w-xs h-auto rounded-lg border border-gray-200"
+                    className="max-w-xs h-auto rounded-lg border border-border"
                   />
                 </div>
               </div>
@@ -299,13 +299,13 @@ export function ApplicationDetailPage() {
           <CardContent className="space-y-4">
             {application.father_name && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Father's Name</p>
+                <p className="text-sm font-medium text-muted-foreground">Father's Name</p>
                 <p className="text-base">{application.father_name}</p>
               </div>
             )}
             {application.mother_name && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Mother's Name</p>
+                <p className="text-sm font-medium text-muted-foreground">Mother's Name</p>
                 <p className="text-base">{application.mother_name}</p>
               </div>
             )}
@@ -320,19 +320,19 @@ export function ApplicationDetailPage() {
           <CardContent className="space-y-4">
             {application.jsc_year && (
               <div>
-                <p className="text-sm font-medium text-gray-500">JSC Year</p>
+                <p className="text-sm font-medium text-muted-foreground">JSC Year</p>
                 <p className="text-base">{application.jsc_year}</p>
               </div>
             )}
             {application.ssc_year && (
               <div>
-                <p className="text-sm font-medium text-gray-500">SSC Year</p>
+                <p className="text-sm font-medium text-muted-foreground">SSC Year</p>
                 <p className="text-base">{application.ssc_year}</p>
               </div>
             )}
             {application.highest_educational_degree && (
               <div>
-                <p className="text-sm font-medium text-gray-500">
+                <p className="text-sm font-medium text-muted-foreground">
                   Highest Educational Degree
                 </p>
                 <p className="text-base">{application.highest_educational_degree}</p>
@@ -340,7 +340,7 @@ export function ApplicationDetailPage() {
             )}
             {application.studentship_proof_type && (
               <div>
-                <p className="text-sm font-medium text-gray-500">
+                <p className="text-sm font-medium text-muted-foreground">
                   Studentship Proof Type
                 </p>
                 <p className="text-base">{application.studentship_proof_type}</p>
@@ -348,14 +348,14 @@ export function ApplicationDetailPage() {
             )}
             {application.studentship_proof_file && (
               <div>
-                <p className="text-sm font-medium text-gray-500">
+                <p className="text-sm font-medium text-muted-foreground">
                   Studentship Proof File
                 </p>
                 <div className="mt-2">
                   <AuthenticatedImage
                     src={application.studentship_proof_file}
                     alt="Studentship Proof"
-                    className="max-w-md h-auto rounded-lg border border-gray-200"
+                    className="max-w-md h-auto rounded-lg border border-border"
                   />
                 </div>
               </div>
@@ -371,13 +371,13 @@ export function ApplicationDetailPage() {
           <CardContent className="space-y-4">
             {application.present_address && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Present Address</p>
+                <p className="text-sm font-medium text-muted-foreground">Present Address</p>
                 <p className="text-base">{application.present_address}</p>
               </div>
             )}
             {application.permanent_address && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Permanent Address</p>
+                <p className="text-sm font-medium text-muted-foreground">Permanent Address</p>
                 <p className="text-base">{application.permanent_address}</p>
               </div>
             )}
@@ -392,19 +392,19 @@ export function ApplicationDetailPage() {
           <CardContent className="space-y-4">
             {application.profession && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Profession</p>
+                <p className="text-sm font-medium text-muted-foreground">Profession</p>
                 <p className="text-base">{application.profession}</p>
               </div>
             )}
             {application.designation && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Designation</p>
+                <p className="text-sm font-medium text-muted-foreground">Designation</p>
                 <p className="text-base">{application.designation}</p>
               </div>
             )}
             {application.institute_name && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Institute Name</p>
+                <p className="text-sm font-medium text-muted-foreground">Institute Name</p>
                 <p className="text-base">{application.institute_name}</p>
               </div>
             )}
@@ -418,23 +418,23 @@ export function ApplicationDetailPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <p className="text-sm font-medium text-gray-500">Membership Type</p>
+              <p className="text-sm font-medium text-muted-foreground">Membership Type</p>
               <p className="text-base">
                 {MEMBERSHIP_TYPE_LABELS[application.membership_type]}
               </p>
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-500">Entry Fee</p>
+              <p className="text-sm font-medium text-muted-foreground">Entry Fee</p>
               <p className="text-base">
                 {formatCurrency(application.entry_fee)}
               </p>
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-500">Yearly Fee</p>
+              <p className="text-sm font-medium text-muted-foreground">Yearly Fee</p>
               <p className="text-base">{formatCurrency(application.yearly_fee)}</p>
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-500">Payment Years</p>
+              <p className="text-sm font-medium text-muted-foreground">Payment Years</p>
               <p className="text-base">
                 {typeof application.payment_years === 'string' &&
                 application.payment_years.toLowerCase() === 'lifetime'
@@ -442,8 +442,8 @@ export function ApplicationDetailPage() {
                   : application.payment_years}
               </p>
             </div>
-            <div className="pt-2 border-t border-gray-200">
-              <p className="text-sm font-medium text-gray-500">Membership Fee</p>
+            <div className="pt-2 border-t border-border">
+              <p className="text-sm font-medium text-muted-foreground">Membership Fee</p>
               <p className="text-base">
                 {typeof application.payment_years === 'string' &&
                 application.payment_years.toLowerCase() === 'lifetime' ? (
@@ -458,23 +458,23 @@ export function ApplicationDetailPage() {
                 )}
               </p>
             </div>
-            <div className="pt-2 border-t border-gray-200">
-              <p className="text-sm font-medium text-gray-500">Total Paid Amount</p>
+            <div className="pt-2 border-t border-border">
+              <p className="text-sm font-medium text-muted-foreground">Total Paid Amount</p>
               <p className="text-lg font-semibold">
                 {formatCurrency(application.total_paid_amount)}
               </p>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 (Entry fee is shown separately and not included in this total)
               </p>
             </div>
             {application.receipt_file && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Receipt File</p>
+                <p className="text-sm font-medium text-muted-foreground">Receipt File</p>
                 <div className="mt-2">
                   <AuthenticatedImage
                     src={application.receipt_file}
                     alt="Receipt"
-                    className="max-w-md h-auto rounded-lg border border-gray-200"
+                    className="max-w-md h-auto rounded-lg border border-border"
                   />
                 </div>
               </div>
@@ -489,24 +489,24 @@ export function ApplicationDetailPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <p className="text-sm font-medium text-gray-500">Status</p>
+              <p className="text-sm font-medium text-muted-foreground">Status</p>
               <Badge variant={getStatusBadgeVariant(application.status)}>
                 {STATUS_LABELS[application.status]}
               </Badge>
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-500">Created At</p>
+              <p className="text-sm font-medium text-muted-foreground">Created At</p>
               <p className="text-base">{formatDate(application.created_at)}</p>
             </div>
             {application.approved_at && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Approved At</p>
+                <p className="text-sm font-medium text-muted-foreground">Approved At</p>
                 <p className="text-base">{formatDate(application.approved_at)}</p>
               </div>
             )}
             {application.updated_at && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Last Updated</p>
+                <p className="text-sm font-medium text-muted-foreground">Last Updated</p>
                 <p className="text-base">{formatDate(application.updated_at)}</p>
               </div>
             )}

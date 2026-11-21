@@ -100,14 +100,14 @@ export function ApplicantMessagesCard({ application, refreshKey = 0 }: Applicant
       </CardHeader>
       <CardContent>
         {loading ? (
-          <p className="text-sm text-gray-500">Loading messages…</p>
+          <p className="text-sm text-muted-foreground">Loading messages…</p>
         ) : messages.length === 0 ? (
-          <p className="text-sm text-gray-500">No messages sent yet.</p>
+          <p className="text-sm text-muted-foreground">No messages sent yet.</p>
         ) : (
           <ul className="space-y-3">
             {messages.map((m) => (
-              <li key={m.id} className="rounded-md border border-gray-200 p-3">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-gray-600">
+              <li key={m.id} className="rounded-md border border-border p-3">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                   <Badge variant={m.kind === 'REJECTION' ? 'destructive' : 'secondary'}>
                     {m.kind === 'REJECTION' ? 'Rejection' : 'Message'}
                   </Badge>
@@ -147,7 +147,7 @@ export function ApplicantMessagesCard({ application, refreshKey = 0 }: Applicant
               onChange={(e) => setBody(e.target.value)}
               placeholder="e.g. Please send a clearer copy of your SSC certificate to …"
             />
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-muted-foreground">
               {body.length}/{MAX_NOTE_LENGTH}. It starts with “Dear {application.full_name}, About your JSSAA membership
               application:”.
             </p>

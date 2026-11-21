@@ -28,7 +28,7 @@ export function FigurePanel({ editor, caption, alt, size }: FigurePanelProps) {
     editor.commands.updateConstitutionFigure(attributes);
 
   return (
-    <div className="flex flex-wrap items-end gap-3 border-b bg-gray-50 px-3 py-2" aria-label="Photo settings">
+    <div className="flex flex-wrap items-end gap-3 border-b bg-muted/60 px-3 py-2" aria-label="Photo settings">
       <div className="min-w-[12rem] flex-1">
         <Label htmlFor={`${id}-caption`} className="text-xs">
           Caption
@@ -64,7 +64,7 @@ export function FigurePanel({ editor, caption, alt, size }: FigurePanelProps) {
             onClick={() => update({ size: option })}
             className={cn(
               'h-8 px-3 text-sm first:rounded-l-md last:rounded-r-md',
-              size === option ? 'bg-blue-100 text-blue-700' : 'text-gray-700 hover:bg-gray-100'
+              size === option ? 'bg-accent text-primary' : 'text-foreground/80 hover:bg-muted'
             )}
           >
             {option === 'full' ? 'Full width' : 'Half width'}

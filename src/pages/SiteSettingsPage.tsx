@@ -17,7 +17,7 @@ export function SiteSettingsPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
           <div className="text-lg">Loading...</div>
         </div>
       </div>
@@ -42,7 +42,7 @@ export function SiteSettingsPage() {
     <div className="space-y-4 lg:space-y-6 max-w-4xl">
       <div>
         <h1 className="text-2xl xl:text-3xl font-bold">Site Settings</h1>
-        <p className="text-sm lg:text-base text-gray-600 mt-1">
+        <p className="text-sm lg:text-base text-muted-foreground mt-1">
           Content shown on the public website. Each section is saved separately.
         </p>
       </div>

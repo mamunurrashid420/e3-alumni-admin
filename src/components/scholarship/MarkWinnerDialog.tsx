@@ -68,7 +68,7 @@ export function MarkWinnerDialog({ application, open, onOpenChange, onSaved }: M
                 <option key={s} value={s} />
               ))}
             </datalist>
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-muted-foreground">
               Printed on the certificate as “achieving … Scholarship”.
             </p>
           </div>

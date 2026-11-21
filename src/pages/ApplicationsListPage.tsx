@@ -157,7 +157,7 @@ export function ApplicationsListPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
           <div className="text-lg">Loading applications...</div>
         </div>
       </div>
@@ -183,7 +183,7 @@ export function ApplicationsListPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Membership Applications</h1>
-          <p className="text-sm lg:text-base text-gray-600 mt-1">
+          <p className="text-sm lg:text-base text-muted-foreground mt-1">
             Manage and review membership applications
           </p>
         </div>
@@ -231,7 +231,7 @@ export function ApplicationsListPage() {
         </CardHeader>
         <CardContent>
           {applications.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-muted-foreground">
               No applications found
             </div>
           ) : (

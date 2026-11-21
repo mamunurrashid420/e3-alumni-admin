@@ -75,7 +75,7 @@ function RejectForm({
               onChange={(e) => setReason(e.target.value)}
               placeholder="e.g. The SSC certificate is not readable. Please apply again with a clear copy."
             />
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-muted-foreground">
               {reason.length}/{MAX_NOTE_LENGTH}. The applicant gets: “Your JSSAA membership application has not been
               approved.” followed by the reason, if given.
             </p>

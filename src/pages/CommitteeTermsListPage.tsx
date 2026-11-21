@@ -132,7 +132,7 @@ export function CommitteeTermsListPage() {
   if (loading && terms.length === 0) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
       </div>
     );
   }
@@ -156,7 +156,7 @@ export function CommitteeTermsListPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Committee Terms</h1>
-          <p className="text-sm lg:text-base text-gray-600 mt-1">
+          <p className="text-sm lg:text-base text-muted-foreground mt-1">
             Each term has its own executive committee and advisory body
           </p>
         </div>
@@ -170,7 +170,7 @@ export function CommitteeTermsListPage() {
         </CardHeader>
         <CardContent>
           {terms.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">No terms yet</div>
+            <div className="text-center py-8 text-muted-foreground">No terms yet</div>
           ) : (
             <div className="rounded-md border">
               <Table>
@@ -255,7 +255,7 @@ export function CommitteeTermsListPage() {
               </div>
             </div>
             {editing && (
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-muted-foreground">
                 People who served the whole term move with new dates; others are kept inside them.
               </p>
             )}

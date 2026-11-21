@@ -35,9 +35,9 @@ const TYPE_LABELS: Record<DataListColumnType, string> = {
   dropdown: 'Dropdown',
 };
 const textareaClass =
-  'flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
+  'flex w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 const selectClass =
-  'flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-60';
+  'flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-60';
 
 /** Route entry: `/lists/manage/:slug/columns`. */
 export function DataListColumnsRoute() {
@@ -88,7 +88,7 @@ function DataListColumnsPage({ slug }: { slug: string }) {
       </Card>
     );
   }
-  if (!list) return <div className="py-16 text-center text-gray-500">Loading…</div>;
+  if (!list) return <div className="py-16 text-center text-muted-foreground">Loading…</div>;
 
   const sections = [...new Set(list.columns.map((column) => column.section).filter(Boolean))] as string[];
 
@@ -174,12 +174,12 @@ function DataListColumnsPage({ slug }: { slug: string }) {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">{list.name}: Columns</h1>
-          <p className="text-sm lg:text-base text-gray-600 mt-1">
-            <Link to="/lists/manage" className="text-blue-700 hover:underline">
+          <p className="text-sm lg:text-base text-muted-foreground mt-1">
+            <Link to="/lists/manage" className="text-primary hover:underline">
               Manage lists
             </Link>{' '}
             ·{' '}
-            <Link to={`/data-lists/${list.slug}`} className="text-blue-700 hover:underline">
+            <Link to={`/data-lists/${list.slug}`} className="text-primary hover:underline">
               Open the list ({list.rows_count ?? 0} rows)
             </Link>
           </p>
@@ -197,7 +197,7 @@ function DataListColumnsPage({ slug }: { slug: string }) {
         </CardHeader>
         <CardContent>
           {list.columns.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">No columns yet</div>
+            <div className="text-center py-8 text-muted-foreground">No columns yet</div>
           ) : (
             <div className="rounded-md border overflow-x-auto">
               <Table>
@@ -295,7 +295,7 @@ function DataListColumnsPage({ slug }: { slug: string }) {
                   </option>
                 ))}
               </select>
-              {editing && <p className="text-xs text-gray-500 mt-1">The type can’t be changed after the column is created.</p>}
+              {editing && <p className="text-xs text-muted-foreground mt-1">The type can’t be changed after the column is created.</p>}
             </div>
             {type === 'dropdown' && (
               <div>

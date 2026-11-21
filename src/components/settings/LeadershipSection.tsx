@@ -101,7 +101,7 @@ function LeadershipBlock({ role, heading, message, onSave }: BlockProps) {
           {shownPhoto ? (
             <img src={shownPhoto} alt={`${heading} photo`} className="h-24 w-24 rounded object-cover border" />
           ) : (
-            <div className="flex h-24 w-24 items-center justify-center rounded border border-dashed text-xs text-gray-400">
+            <div className="flex h-24 w-24 items-center justify-center rounded border border-dashed text-xs text-muted-foreground/70">
               No photo
             </div>
           )}
@@ -132,7 +132,7 @@ function LeadershipBlock({ role, heading, message, onSave }: BlockProps) {
             )}
           </div>
         </div>
-        <p className="text-xs text-gray-500 mt-1">JPG, PNG or WEBP, up to 5 MB.</p>
+        <p className="text-xs text-muted-foreground mt-1">JPG, PNG or WEBP, up to 5 MB.</p>
         <FieldError messages={errors[`${prefix}.photo`]} />
       </div>
 

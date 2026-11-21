@@ -164,7 +164,7 @@ export function PaymentDetailPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
           <div className="text-lg">Loading payment details...</div>
         </div>
       </div>
@@ -195,8 +195,8 @@ export function PaymentDetailPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Payment #{payment.id}</h1>
-          <p className="text-gray-600 mt-1">
-            <Link to="/payments" className="text-blue-600 hover:underline">
+          <p className="text-muted-foreground mt-1">
+            <Link to="/payments" className="text-primary hover:underline">
               ← Back to payments
             </Link>
           </p>
@@ -241,48 +241,48 @@ export function PaymentDetailPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <p className="text-sm font-medium text-gray-500">Payment Purpose</p>
+              <p className="text-sm font-medium text-muted-foreground">Payment Purpose</p>
               <p className="text-base">
                 {PAYMENT_PURPOSE_LABELS[payment.payment_purpose] ?? payment.payment_purpose}
               </p>
             </div>
             {payment.payment_purpose_details && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Purpose Details</p>
+                <p className="text-sm font-medium text-muted-foreground">Purpose Details</p>
                 <p className="text-base break-words">{payment.payment_purpose_details}</p>
               </div>
             )}
             <div>
-              <p className="text-sm font-medium text-gray-500">Payment Amount</p>
+              <p className="text-sm font-medium text-muted-foreground">Payment Amount</p>
               <p className="text-base font-semibold text-green-600">
                 {formatCurrency(payment.payment_amount)}
               </p>
             </div>
             {payment.remarks && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Remarks from payer</p>
+                <p className="text-sm font-medium text-muted-foreground">Remarks from payer</p>
                 <p className="text-base whitespace-pre-line break-words">{payment.remarks}</p>
               </div>
             )}
             <div>
-              <p className="text-sm font-medium text-gray-500">Status</p>
+              <p className="text-sm font-medium text-muted-foreground">Status</p>
               <Badge variant={getStatusBadgeVariant(payment.status)}>
                 {PAYMENT_STATUS_LABELS[payment.status]}
               </Badge>
             </div>
             {payment.payment_proof_file && (
               <div>
-                <p className="text-sm font-medium text-gray-500 mb-2">Payment Proof</p>
+                <p className="text-sm font-medium text-muted-foreground mb-2">Payment Proof</p>
                 <AuthenticatedImage
                   src={payment.payment_proof_file}
                   alt="Payment Proof"
-                  className="max-w-full h-auto rounded-lg border border-gray-200 max-h-[400px] object-contain"
+                  className="max-w-full h-auto rounded-lg border border-border max-h-[400px] object-contain"
                 />
               </div>
             )}
             {payment.receipt_file && payment.status === 'APPROVED' && (
               <div>
-                <p className="text-sm font-medium text-gray-500 mb-2">Money Receipt</p>
+                <p className="text-sm font-medium text-muted-foreground mb-2">Money Receipt</p>
                 <Button
                   variant="outline"
                   onClick={handleDownloadReceipt}
@@ -303,20 +303,20 @@ export function PaymentDetailPage() {
           <CardContent className="space-y-4">
             {payment.member_id && (
               <div>
-                <p className="text-sm font-medium text-gray-500">Member ID</p>
+                <p className="text-sm font-medium text-muted-foreground">Member ID</p>
                 <p className="text-base">{payment.member_id}</p>
               </div>
             )}
             <div>
-              <p className="text-sm font-medium text-gray-500">Name</p>
+              <p className="text-sm font-medium text-muted-foreground">Name</p>
               <p className="text-base">{payment.name}</p>
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-500">Address</p>
+              <p className="text-sm font-medium text-muted-foreground">Address</p>
               <p className="text-base whitespace-pre-wrap">{payment.address}</p>
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-500">Mobile Number</p>
+              <p className="text-sm font-medium text-muted-foreground">Mobile Number</p>
               <p className="text-base">{payment.mobile_number}</p>
             </div>
           </CardContent>
@@ -331,19 +331,19 @@ export function PaymentDetailPage() {
             <CardContent className="space-y-4">
               {payment.approved_at && (
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Approved At</p>
+                  <p className="text-sm font-medium text-muted-foreground">Approved At</p>
                   <p className="text-base">{formatDate(payment.approved_at)}</p>
                 </div>
               )}
               {payment.approved_by && (
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Approved By</p>
+                  <p className="text-sm font-medium text-muted-foreground">Approved By</p>
                   <p className="text-base">User ID: {payment.approved_by}</p>
                 </div>
               )}
               {payment.receipt_file && (
                 <div>
-                  <p className="text-sm font-medium text-gray-500 mb-2">Money Receipt</p>
+                  <p className="text-sm font-medium text-muted-foreground mb-2">Money Receipt</p>
                   <Button
                     variant="outline"
                     onClick={handleDownloadReceipt}
@@ -364,11 +364,11 @@ export function PaymentDetailPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <p className="text-sm font-medium text-gray-500">Created At</p>
+              <p className="text-sm font-medium text-muted-foreground">Created At</p>
               <p className="text-base">{formatDate(payment.created_at)}</p>
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-500">Updated At</p>
+              <p className="text-sm font-medium text-muted-foreground">Updated At</p>
               <p className="text-base">{formatDate(payment.updated_at)}</p>
             </div>
           </CardContent>

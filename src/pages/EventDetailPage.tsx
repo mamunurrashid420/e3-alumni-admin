@@ -85,7 +85,7 @@ export function EventDetailPage() {
     return (
       <Card>
         <CardContent className="pt-6">
-          <p className="text-gray-600">Invalid event ID.</p>
+          <p className="text-muted-foreground">Invalid event ID.</p>
           <Button variant="link" onClick={() => navigate('/events')}>
             Back to events
           </Button>
@@ -98,7 +98,7 @@ export function EventDetailPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
           <div className="text-lg">Loading...</div>
         </div>
       </div>
@@ -126,7 +126,7 @@ export function EventDetailPage() {
     return (
       <Card>
         <CardContent className="pt-6">
-          <p className="text-gray-600">Event not found.</p>
+          <p className="text-muted-foreground">Event not found.</p>
           <Button variant="link" onClick={() => navigate('/events')}>
             Back to events
           </Button>
@@ -182,7 +182,7 @@ export function EventDetailPage() {
             src={photoViewerSrc}
             alt={photoViewerAlt}
           />
-          <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+          <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
             <span className="flex items-center gap-2">
               <Calendar className="w-4 h-4" />
               {formatDateTime(event.event_at)} · Reg: {formatDateTime(event.registration_opens_at)} – {formatDateTime(event.registration_closes_at)}
@@ -194,15 +194,15 @@ export function EventDetailPage() {
               </span>
             )}
           </div>
-          <p className="text-sm text-gray-500">
-            Status: <span className="font-medium text-gray-700">{event.status}</span>
+          <p className="text-sm text-muted-foreground">
+            Status: <span className="font-medium text-foreground/80">{event.status}</span>
             {event.registration_count != null && (
               <> · {event.registration_count} registered</>
             )}
           </p>
           {event.description && (
             <div className="prose prose-sm max-w-none">
-              <p className="whitespace-pre-wrap text-gray-700">{event.description}</p>
+              <p className="whitespace-pre-wrap text-foreground/80">{event.description}</p>
             </div>
           )}
         </CardContent>
@@ -271,9 +271,9 @@ export function EventDetailPage() {
         </CardHeader>
         <CardContent className="space-y-4">
           {registrationsLoading && registrations.length === 0 ? (
-            <p className="text-gray-500 text-sm">Loading registrations...</p>
+            <p className="text-muted-foreground text-sm">Loading registrations...</p>
           ) : registrations.length === 0 ? (
-            <p className="text-gray-500 text-sm">No registrations yet.</p>
+            <p className="text-muted-foreground text-sm">No registrations yet.</p>
           ) : (
             <>
               <div className="rounded-md border overflow-x-auto max-w-full">
@@ -350,7 +350,7 @@ export function EventDetailPage() {
                                 href={reg.payment_document_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-blue-600 hover:underline truncate inline-block max-w-full"
+                                className="text-primary hover:underline truncate inline-block max-w-full"
                                 title="Open payment document"
                               >
                                 View
@@ -520,7 +520,7 @@ function RegistrationDetailContent({
               href={reg.payment_document_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 hover:underline"
+              className="text-primary hover:underline"
             >
               View document
             </a>

@@ -47,7 +47,7 @@ export function DashboardPage() {
     <div className="space-y-4 lg:space-y-6">
       <div>
         <h1 className="text-2xl xl:text-3xl font-bold">Dashboard</h1>
-        <p className="text-sm lg:text-base text-gray-600 mt-1">Welcome to the Alumni Admin Dashboard</p>
+        <p className="text-sm lg:text-base text-muted-foreground mt-1">Welcome to the Alumni Admin Dashboard</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
@@ -57,10 +57,10 @@ export function DashboardPage() {
               <CardTitle className="text-sm font-medium">{stat.title}</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">
+              <div className="text-2xl xl:text-xl 2xl:text-2xl font-bold tabular-nums whitespace-nowrap">
                 {stat.loading ? '...' : stat.value}
               </div>
-              <p className="text-xs text-gray-500 mt-1">{stat.description}</p>
+              <p className="text-xs text-muted-foreground mt-1">{stat.description}</p>
             </CardContent>
           </Card>
         ))}
@@ -73,7 +73,7 @@ export function DashboardPage() {
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted-foreground">
               Navigate to <strong>Membership Applications</strong> to review and manage applications.
             </p>
             <Button asChild>

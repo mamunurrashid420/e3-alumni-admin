@@ -48,7 +48,7 @@ export function NoticeTickerSection({ settings, onSave }: Props) {
           Speed: {speed} px/second
         </label>
         <div className="flex items-center gap-3 mt-2">
-          <span className="text-sm text-gray-500">Slow</span>
+          <span className="text-sm text-muted-foreground">Slow</span>
           <input
             id="ticker-speed"
             type="range"
@@ -59,13 +59,13 @@ export function NoticeTickerSection({ settings, onSave }: Props) {
             onChange={(e) => setSpeed(Number(e.target.value))}
             className="flex-1 accent-blue-600"
           />
-          <span className="text-sm text-gray-500">Fast</span>
+          <span className="text-sm text-muted-foreground">Fast</span>
         </div>
         <FieldError messages={errors['notice_ticker.speed']} />
       </div>
 
       <div>
-        <p className="text-sm text-gray-600 mb-1">Preview</p>
+        <p className="text-sm text-muted-foreground mb-1">Preview</p>
         <style>{`
           @keyframes settings-ticker-preview {
             0% { transform: translateX(0); }

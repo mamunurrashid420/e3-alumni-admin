@@ -132,7 +132,7 @@ export function DownloadsListPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
           <div className="text-lg">Loading...</div>
         </div>
       </div>
@@ -158,7 +158,7 @@ export function DownloadsListPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Downloads</h1>
-          <p className="text-sm lg:text-base text-gray-600 mt-1">Manage downloadable files for the frontend</p>
+          <p className="text-sm lg:text-base text-muted-foreground mt-1">Manage downloadable files for the frontend</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <ExportExcelButton
@@ -176,7 +176,7 @@ export function DownloadsListPage() {
         </CardHeader>
         <CardContent>
           {items.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">No downloads yet</div>
+            <div className="text-center py-8 text-muted-foreground">No downloads yet</div>
           ) : (
             <div className="rounded-md border">
               <Table>
@@ -203,13 +203,13 @@ export function DownloadsListPage() {
                             href={row.file_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-blue-600 hover:underline"
+                            className="inline-flex items-center gap-1 text-primary hover:underline"
                           >
                             <ExternalLink className="w-4 h-4" />
                             Open
                           </a>
                         ) : (
-                          <span className="text-gray-400">—</span>
+                          <span className="text-muted-foreground/70">—</span>
                         )}
                       </TableCell>
                       <TableCell className="text-right">

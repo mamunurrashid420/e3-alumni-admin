@@ -30,7 +30,7 @@ import {
 } from '@/components/ui/alert-dialog';
 
 const textareaClass =
-  'flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
+  'flex w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 
 const emptyForm = {
   name: '',
@@ -193,7 +193,7 @@ function SubCommitteeListPage({ committee }: { committee: SubCommitteeInfo }) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
           <div className="text-lg">Loading...</div>
         </div>
       </div>
@@ -219,7 +219,7 @@ function SubCommitteeListPage({ committee }: { committee: SubCommitteeInfo }) {
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">{committee.label}</h1>
-          <p className="text-sm lg:text-base text-gray-600 mt-1">
+          <p className="text-sm lg:text-base text-muted-foreground mt-1">
             {selectedTerm
               ? `Members for the ${selectedTerm.label} term (${termStatus(selectedTerm)})`
               : 'Members of this committee for the selected term'}
@@ -256,7 +256,7 @@ function SubCommitteeListPage({ committee }: { committee: SubCommitteeInfo }) {
         </CardHeader>
         <CardContent>
           {items.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-muted-foreground">
               {termId == null ? 'Create a committee term first' : searching ? 'No matching members' : 'No members yet'}
             </div>
           ) : (
@@ -305,7 +305,7 @@ function SubCommitteeListPage({ committee }: { committee: SubCommitteeInfo }) {
                         {row.photo ? (
                           <img src={row.photo} alt="" className="h-10 w-10 rounded-full object-cover" />
                         ) : (
-                          <span className="text-gray-400">—</span>
+                          <span className="text-muted-foreground/70">—</span>
                         )}
                       </TableCell>
                       <TableCell className="font-medium">{row.name}</TableCell>
@@ -398,7 +398,7 @@ function SubCommitteeListPage({ committee }: { committee: SubCommitteeInfo }) {
                 onChange={setField('remarks')}
                 maxLength={5000}
               />
-              <p className="text-xs text-gray-500 mt-1">Admin only — not shown on the website.</p>
+              <p className="text-xs text-muted-foreground mt-1">Admin only — not shown on the website.</p>
             </div>
             <div>
               <Label htmlFor="photo">Photo</Label>

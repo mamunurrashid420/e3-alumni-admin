@@ -175,7 +175,7 @@ function ConstitutionPageForm({ page, items, presetParentId }: FormProps) {
                 ))}
               </SelectContent>
             </Select>
-            {hasChildren && <p className="text-sm text-gray-500">Move or delete its subpages first</p>}
+            {hasChildren && <p className="text-sm text-muted-foreground">Move or delete its subpages first</p>}
             {errors.parent && <p className="text-sm text-red-600">{errors.parent.message}</p>}
           </div>
 
@@ -234,11 +234,11 @@ export function ConstitutionPageEditPage() {
 
   let body;
   if (loading) {
-    body = <div className="py-8 text-center text-gray-500">Loading...</div>;
+    body = <div className="py-8 text-center text-muted-foreground">Loading...</div>;
   } else if (error) {
     body = <div className="py-8 text-center text-red-600">{error}</div>;
   } else if (pageId != null && !page) {
-    body = <div className="py-8 text-center text-gray-700">Page not found</div>;
+    body = <div className="py-8 text-center text-foreground/80">Page not found</div>;
   } else {
     body = <ConstitutionPageForm key={page?.id ?? 'new'} page={page ?? null} items={items} presetParentId={presetParentId} />;
   }

@@ -98,7 +98,7 @@ export function ManageDataListsPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Manage Lists</h1>
-          <p className="text-sm lg:text-base text-gray-600 mt-1">
+          <p className="text-sm lg:text-base text-muted-foreground mt-1">
             Lists for hospitals, ambulances, school records and anything else. Each appears in the sidebar under its
             group; a new group name makes a new sidebar section.
           </p>
@@ -113,9 +113,9 @@ export function ManageDataListsPage() {
         </CardHeader>
         <CardContent>
           {!loaded ? (
-            <div className="text-center py-8 text-gray-500">Loading…</div>
+            <div className="text-center py-8 text-muted-foreground">Loading…</div>
           ) : lists.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">No lists yet</div>
+            <div className="text-center py-8 text-muted-foreground">No lists yet</div>
           ) : (
             <div className="rounded-md border overflow-x-auto">
               <Table>
@@ -188,7 +188,7 @@ export function ManageDataListsPage() {
                 ))}
               </datalist>
             </div>
-            {editing && <p className="text-xs text-gray-500">The list’s web address stays the same after a rename.</p>}
+            {editing && <p className="text-xs text-muted-foreground">The list’s web address stays the same after a rename.</p>}
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
                 Cancel
