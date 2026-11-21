@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { apiClient } from '@/api/client';
 import type { Member, MemberProfile } from '@/types/api';
 import { DownloadFormButton } from '@/components/membershipForm/DownloadFormButton';
+import { AuthenticatedImage } from '@/components/AuthenticatedImage';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -952,30 +953,38 @@ export function MemberDetailPage() {
                     <p className="text-base whitespace-pre-line">{member.profile.comments || 'N/A'}</p>
                   </div>
                   {(member.profile.photo || member.profile.signature) && (
-                    <div className="sm:col-span-2 flex flex-wrap gap-4">
+                    <div className="sm:col-span-2 flex flex-wrap items-start gap-6">
                       {member.profile.photo && (
                         <div>
-                          <p className="text-sm font-medium text-muted-foreground mb-1">Photo</p>
+                          <p className="text-sm font-medium text-muted-foreground mb-2">Photo</p>
                           <a
                             href={member.profile.photo}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-primary hover:underline text-sm"
+                            title="Open full size"
                           >
-                            View photo
+                            <AuthenticatedImage
+                              src={member.profile.photo}
+                              alt={`Photo of ${member.name}`}
+                              className="w-40 h-auto rounded-lg border border-border"
+                            />
                           </a>
                         </div>
                       )}
                       {member.profile.signature && (
                         <div>
-                          <p className="text-sm font-medium text-muted-foreground mb-1">Signature</p>
+                          <p className="text-sm font-medium text-muted-foreground mb-2">Signature</p>
                           <a
                             href={member.profile.signature}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-primary hover:underline text-sm"
+                            title="Open full size"
                           >
-                            View signature
+                            <AuthenticatedImage
+                              src={member.profile.signature}
+                              alt={`Signature of ${member.name}`}
+                              className="w-48 h-auto rounded-lg border border-border bg-white p-2"
+                            />
                           </a>
                         </div>
                       )}
