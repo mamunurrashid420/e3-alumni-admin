@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiClient } from '@/api/client';
@@ -121,9 +121,6 @@ function DataListPage({ slug }: { slug: string }) {
         </CardHeader>
         <CardContent className="flex gap-2">
           <Button onClick={loadList}>Retry</Button>
-          <Button variant="outline" asChild>
-            <Link to="/lists/manage">Manage lists</Link>
-          </Button>
         </CardContent>
       </Card>
     );
@@ -316,10 +313,7 @@ function DataListPage({ slug }: { slug: string }) {
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">{list.name}</h1>
           <p className="text-sm lg:text-base text-muted-foreground mt-1">
-            {list.group} · {list.columns.length} column(s) ·{' '}
-            <Link to={`/lists/manage/${list.slug}/columns`} className="text-primary hover:underline">
-              Edit columns
-            </Link>
+            {list.group} · {list.columns.length} column(s)
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -353,10 +347,7 @@ function DataListPage({ slug }: { slug: string }) {
         <CardContent>
           {list.columns.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground">
-              This list has no columns yet.{' '}
-              <Link to={`/lists/manage/${list.slug}/columns`} className="text-primary hover:underline">
-                Add columns
-              </Link>
+              This list has no columns yet.
             </div>
           ) : rowsError ? (
             <div className="text-center py-8 space-y-3">

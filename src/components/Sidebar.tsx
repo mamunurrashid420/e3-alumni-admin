@@ -29,7 +29,6 @@ import {
   HeartPulse,
   FolderOpen,
   Table2,
-  Wrench,
 } from 'lucide-react';
 import logo from '@/assets/logo.jpg';
 import { cn } from '@/lib/utils';
@@ -286,16 +285,10 @@ function SidebarNav({ onLinkClick }: { onLinkClick?: () => void }) {
             {groupLists(group).map(listLink)}
           </NavGroup>
         ))}
-        <NavGroup label="Lists" icon={ListChecks} paths={['/lists/']}>
-          <NavLink to="/lists/batch-students" className={linkClass} onClick={onLinkClick}>
-            <Users className="h-[18px] w-[18px] shrink-0" />
-            <span>Batch-wise Student List</span>
-          </NavLink>
-          <NavLink to="/lists/manage" className={linkClass} onClick={onLinkClick}>
-            <Wrench className="h-[18px] w-[18px] shrink-0" />
-            <span>Manage lists</span>
-          </NavLink>
-        </NavGroup>
+        <NavLink to="/lists/batch-students" className={linkClass} onClick={onLinkClick}>
+          <ListChecks className="h-[18px] w-[18px] shrink-0" />
+          <span>Batch-wise Student List</span>
+        </NavLink>
         <NavLink
           to="/about/honor-board"
           className={linkClass}
