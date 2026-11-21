@@ -241,6 +241,18 @@ export function ApplicationDetailPage() {
               <p className="text-base">{formatPhoneNumber(application.mobile_number)}</p>
             </div>
             <div>
+              <p className="text-sm font-medium text-gray-500">Lives Abroad</p>
+              <p className="text-base">
+                {application.lives_abroad ? 'Yes (email only, no SMS)' : 'No'}
+              </p>
+            </div>
+            {application.lives_abroad && (
+              <div>
+                <p className="text-sm font-medium text-gray-500">Foreign Number</p>
+                <p className="text-base">{application.foreign_phone || 'N/A'}</p>
+              </div>
+            )}
+            <div>
               <p className="text-sm font-medium text-gray-500">Blood Group</p>
               <p className="text-base">{application.blood_group || 'N/A'}</p>
             </div>

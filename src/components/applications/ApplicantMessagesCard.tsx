@@ -73,7 +73,9 @@ export function ApplicantMessagesCard({ application, refreshKey = 0 }: Applicant
     }
   };
 
-  const noContact = !application.email && !application.mobile_number;
+  const noContact = application.lives_abroad
+    ? !application.email
+    : !application.email && !application.mobile_number;
 
   return (
     <Card className="md:col-span-2">
@@ -81,8 +83,14 @@ export function ApplicantMessagesCard({ application, refreshKey = 0 }: Applicant
         <div>
           <CardTitle>Messages to applicant</CardTitle>
           <CardDescription>
-            Sent by SMS to {application.mobile_number || 'no mobile number'} and by email to{' '}
-            {application.email || 'no email address'}.
+            {application.lives_abroad ? (
+              <>Lives abroad: sent by email only, to {application.email || 'no email address'}.</>
+            ) : (
+              <>
+                Sent by SMS to {application.mobile_number || 'no mobile number'} and by email to{' '}
+                {application.email || 'no email address'}.
+              </>
+            )}
           </CardDescription>
         </div>
         <Button size="sm" onClick={() => setDialogOpen(true)} disabled={noContact}>

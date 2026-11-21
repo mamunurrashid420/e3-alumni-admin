@@ -296,7 +296,13 @@ class ApiClient {
 
   async updateMember(
     id: number,
-    data: { name: string; email?: string | null; phone: string }
+    data: {
+      name: string;
+      email?: string | null;
+      phone: string;
+      lives_abroad?: boolean;
+      foreign_phone?: string | null;
+    }
   ): Promise<Member & { phone_changed?: boolean }> {
     const response = await this.client.put<
       Member & { phone_changed?: boolean }

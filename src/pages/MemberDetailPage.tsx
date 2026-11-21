@@ -93,7 +93,13 @@ export function MemberDetailPage() {
   const [error, setError] = useState<string | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [showPhoneChangedPrompt, setShowPhoneChangedPrompt] = useState(false);
-  const [editForm, setEditForm] = useState({ name: '', email: '', phone: '' });
+  const [editForm, setEditForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    livesAbroad: false,
+    foreignPhone: '',
+  });
   const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileForm, setProfileForm] = useState(emptyProfileForm);
@@ -130,6 +136,8 @@ export function MemberDetailPage() {
       name: member.name,
       email: member.email ?? '',
       phone: member.phone ?? '',
+      livesAbroad: member.lives_abroad ?? false,
+      foreignPhone: member.foreign_phone ?? '',
     });
     setIsEditing(true);
   };
@@ -145,18 +153,25 @@ export function MemberDetailPage() {
       toast.error('Phone number is required');
       return;
     }
+    if (editForm.livesAbroad && !editForm.email.trim()) {
+      toast.error('Email is required for members living abroad (they get email only, no SMS)');
+      return;
+    }
     try {
       setSaving(true);
       const response = await apiClient.updateMember(member.id, {
         name: editForm.name.trim(),
         email: editForm.email.trim() || null,
         phone,
+        lives_abroad: editForm.livesAbroad,
+        foreign_phone: editForm.livesAbroad ? editForm.foreignPhone.trim() || null : null,
       });
       const { phone_changed: _pc, ...updatedMember } = response;
       setMember({ ...member, ...updatedMember });
       setIsEditing(false);
       toast.success('Member updated successfully');
-      if (response.phone_changed) {
+      // A new phone number only matters for members who get SMS.
+      if (response.phone_changed && !response.lives_abroad) {
         setShowPhoneChangedPrompt(true);
       }
     } catch (err) {
@@ -170,7 +185,8 @@ export function MemberDetailPage() {
   const handleResendSms = async () => {
     if (!member || !member.id) return;
 
-    if (!confirm(`Are you sure you want to resend credentials via SMS to ${member.name}?`)) {
+    const channel = member.lives_abroad ? `email (${member.email})` : 'SMS';
+    if (!confirm(`This sets a new password. Resend credentials via ${channel} to ${member.name}?`)) {
       return;
     }
 
@@ -345,13 +361,17 @@ export function MemberDetailPage() {
             </Button>
           ) : null}
           {!isEditing && <DownloadFormButton source="member" id={member.id} size="default" />}
-          {member.phone && !isEditing && (
+          {(member.lives_abroad ? member.email : member.phone) && !isEditing && (
             <Button
               variant="outline"
               onClick={handleResendSms}
               disabled={resending}
             >
-              {resending ? 'Sending...' : 'Resend SMS Credentials'}
+              {resending
+                ? 'Sending...'
+                : member.lives_abroad
+                  ? 'Resend Credentials by Email'
+                  : 'Resend SMS Credentials'}
             </Button>
           )}
           {!isEditing &&
@@ -526,6 +546,35 @@ export function MemberDetailPage() {
                     className="mt-1"
                   />
                 </div>
+                <div className="flex items-start gap-2">
+                  <input
+                    id="edit-lives-abroad"
+                    type="checkbox"
+                    checked={editForm.livesAbroad}
+                    onChange={(e) =>
+                      setEditForm((prev) => ({ ...prev, livesAbroad: e.target.checked }))
+                    }
+                    className="mt-1 h-4 w-4"
+                  />
+                  <Label htmlFor="edit-lives-abroad" className="font-normal">
+                    Lives abroad (email only, no SMS; email required)
+                  </Label>
+                </div>
+                {editForm.livesAbroad && (
+                  <div>
+                    <Label htmlFor="edit-foreign-phone">Foreign number (optional)</Label>
+                    <Input
+                      id="edit-foreign-phone"
+                      type="tel"
+                      placeholder="e.g. +44 7911 123456"
+                      value={editForm.foreignPhone}
+                      onChange={(e) =>
+                        setEditForm((prev) => ({ ...prev, foreignPhone: e.target.value }))
+                      }
+                      className="mt-1"
+                    />
+                  </div>
+                )}
                 <div className="flex gap-2 pt-2">
                   <Button
                     onClick={handleSaveMember}
@@ -556,6 +605,18 @@ export function MemberDetailPage() {
                   <p className="text-sm font-medium text-gray-500">Phone</p>
                   <p className="text-base">{member.phone || 'N/A'}</p>
                 </div>
+                <div>
+                  <p className="text-sm font-medium text-gray-500">Lives abroad</p>
+                  <p className="text-base">
+                    {member.lives_abroad ? 'Yes (email only, no SMS)' : 'No'}
+                  </p>
+                </div>
+                {member.lives_abroad && (
+                  <div>
+                    <p className="text-sm font-medium text-gray-500">Foreign number</p>
+                    <p className="text-base">{member.foreign_phone || 'N/A'}</p>
+                  </div>
+                )}
                 <div>
                   <p className="text-sm font-medium text-gray-500">Role</p>
                   <p className="text-base">{member.role}</p>
