@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { AuthenticatedImage } from '@/components/AuthenticatedImage';
+import { FilePreview } from '@/components/FilePreview';
+import { EditApplicationForm } from '@/components/applications/EditApplicationForm';
 import { ApplicantMessagesCard } from '@/components/applications/ApplicantMessagesCard';
 import { deliveryFailed, deliverySummary } from '@/components/applications/applicantMessages';
 import { RejectApplicationDialog, type RejectOptions } from '@/components/applications/RejectApplicationDialog';
@@ -30,6 +31,7 @@ import {
   STATUS_LABELS,
   MEMBERSHIP_TYPE_LABELS,
   GENDER_LABELS,
+  STUDENTSHIP_PROOF_TYPE_LABELS,
 } from '@/lib/constants';
 import { formatDate, formatCurrency, formatPhoneNumber } from '@/lib/format';
 import { handleApiError } from '@/lib/errorHandler';
@@ -44,6 +46,7 @@ export function ApplicationDetailPage() {
   const [actionLoading, setActionLoading] = useState(false);
   const [rejectOpen, setRejectOpen] = useState(false);
   const [messagesKey, setMessagesKey] = useState(0);
+  const [isEditing, setIsEditing] = useState(false);
   const [confirmDialog, setConfirmDialog] = useState<{
     open: boolean;
     action: 'approve' | null;
@@ -53,6 +56,7 @@ export function ApplicationDetailPage() {
   });
 
   useEffect(() => {
+    setIsEditing(false);
     loadApplication();
   }, [id]);
 
@@ -188,8 +192,25 @@ export function ApplicationDetailPage() {
           <Badge variant={getStatusBadgeVariant(application.status)}>
             {STATUS_LABELS[application.status]}
           </Badge>
-          <DownloadFormButton source="application" id={application.id} size="default" />
-          {application.status === 'PENDING' && (
+          {!isEditing && (
+            <DownloadFormButton source="application" id={application.id} size="default" />
+          )}
+          {application.status === 'APPROVED' &&
+            (application.member_user_id ? (
+              <Button variant="outline" asChild>
+                <Link to={`/members/${application.member_user_id}`}>View / edit member</Link>
+              </Button>
+            ) : (
+              <span className="text-sm text-muted-foreground">
+                Approved: edit this person on the Members page
+              </span>
+            ))}
+          {application.status !== 'APPROVED' && !isEditing && (
+            <Button variant="outline" onClick={() => setIsEditing(true)} disabled={actionLoading}>
+              Edit
+            </Button>
+          )}
+          {application.status === 'PENDING' && !isEditing && (
             <div className="flex gap-2">
               <Button
                 onClick={handleApproveClick}
@@ -209,6 +230,16 @@ export function ApplicationDetailPage() {
         </div>
       </div>
 
+      {isEditing ? (
+        <EditApplicationForm
+          application={application}
+          onCancel={() => setIsEditing(false)}
+          onSaved={(updated) => {
+            setApplication(updated);
+            setIsEditing(false);
+          }}
+        />
+      ) : (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Personal Information */}
         <Card>
@@ -268,11 +299,7 @@ export function ApplicationDetailPage() {
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Photo</p>
                 <div className="mt-2">
-                  <AuthenticatedImage
-                    src={application.photo}
-                    alt="Photo"
-                    className="max-w-xs h-auto rounded-lg border border-border"
-                  />
+                  <FilePreview src={application.photo} alt="Photo" className="max-w-xs" />
                 </div>
               </div>
             )}
@@ -280,11 +307,7 @@ export function ApplicationDetailPage() {
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Signature</p>
                 <div className="mt-2">
-                  <AuthenticatedImage
-                    src={application.signature}
-                    alt="Signature"
-                    className="max-w-xs h-auto rounded-lg border border-border"
-                  />
+                  <FilePreview src={application.signature} alt="Signature" className="max-w-xs" />
                 </div>
               </div>
             )}
@@ -343,7 +366,10 @@ export function ApplicationDetailPage() {
                 <p className="text-sm font-medium text-muted-foreground">
                   Studentship Proof Type
                 </p>
-                <p className="text-base">{application.studentship_proof_type}</p>
+                <p className="text-base">
+                  {STUDENTSHIP_PROOF_TYPE_LABELS[application.studentship_proof_type] ??
+                    application.studentship_proof_type}
+                </p>
               </div>
             )}
             {application.studentship_proof_file && (
@@ -352,11 +378,7 @@ export function ApplicationDetailPage() {
                   Studentship Proof File
                 </p>
                 <div className="mt-2">
-                  <AuthenticatedImage
-                    src={application.studentship_proof_file}
-                    alt="Studentship Proof"
-                    className="max-w-md h-auto rounded-lg border border-border"
-                  />
+                  <FilePreview src={application.studentship_proof_file} alt="Studentship Proof" className="max-w-xs" />
                 </div>
               </div>
             )}
@@ -471,11 +493,7 @@ export function ApplicationDetailPage() {
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Receipt File</p>
                 <div className="mt-2">
-                  <AuthenticatedImage
-                    src={application.receipt_file}
-                    alt="Receipt"
-                    className="max-w-md h-auto rounded-lg border border-border"
-                  />
+                  <FilePreview src={application.receipt_file} alt="Receipt" className="max-w-xs" />
                 </div>
               </div>
             )}
@@ -515,6 +533,7 @@ export function ApplicationDetailPage() {
 
         <ApplicantMessagesCard application={application} refreshKey={messagesKey} />
       </div>
+      )}
 
       <RejectApplicationDialog
         open={rejectOpen}

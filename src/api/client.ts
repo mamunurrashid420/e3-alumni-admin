@@ -5,6 +5,7 @@ import type {
   User,
   PaginatedResponse,
   MembershipApplication,
+  UpdateApplicationPayload,
   ApplicationDetailResponse,
   ApproveApplicationResponse,
   RejectApplicationResponse,
@@ -287,6 +288,33 @@ class ApiClient {
     return response.data.data;
   }
 
+  /**
+   * Edit a pending or rejected application. Sent as multipart (POST + _method=PUT) so files can be
+   * replaced; null is sent as an empty string, which Laravel turns back into null.
+   */
+  async updateApplication(
+    id: number,
+    data: UpdateApplicationPayload
+  ): Promise<{ data: MembershipApplication }> {
+    const form = new FormData();
+    form.append('_method', 'PUT');
+    for (const [key, value] of Object.entries(data)) {
+      if (value === undefined) continue;
+      if (value instanceof File) {
+        form.append(key, value);
+      } else if (typeof value === 'boolean') {
+        form.append(key, value ? '1' : '0');
+      } else {
+        form.append(key, value ?? '');
+      }
+    }
+    const response = await this.client.post<{ data: MembershipApplication }>(
+      endpoints.application(id),
+      form
+    );
+    return response.data;
+  }
+
   async getMember(id: number): Promise<{ data: Member }> {
     const response = await this.client.get<{ data: Member }>(
       endpoints.member(id)
@@ -369,11 +397,29 @@ class ApiClient {
       t_shirt_size?: string | null;
       blood_group?: string | null;
       comments?: string | null;
-    }
+    },
+    files: { photo?: File; signature?: File } = {}
   ): Promise<{ data: Member }> {
-    const response = await this.client.put<{ data: Member }>(
+    if (!files.photo && !files.signature) {
+      const response = await this.client.put<{ data: Member }>(
+        endpoints.memberProfile(id),
+        data
+      );
+      return response.data;
+    }
+
+    // Replacing a photo or signature needs multipart (POST + _method=PUT); '' becomes null in Laravel.
+    const form = new FormData();
+    form.append('_method', 'PUT');
+    for (const [key, value] of Object.entries(data)) {
+      if (value === undefined) continue;
+      form.append(key, value === null ? '' : String(value));
+    }
+    if (files.photo) form.append('photo', files.photo);
+    if (files.signature) form.append('signature', files.signature);
+    const response = await this.client.post<{ data: Member }>(
       endpoints.memberProfile(id),
-      data
+      form
     );
     return response.data;
   }

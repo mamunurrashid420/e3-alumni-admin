@@ -1,6 +1,7 @@
 import {
   Dialog,
   DialogContent,
+  DialogTitle,
 } from '@/components/ui/dialog';
 
 interface PhotoViewerProps {
@@ -14,6 +15,7 @@ export function PhotoViewer({ open, onOpenChange, src, alt = '' }: PhotoViewerPr
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-[90vw] w-auto max-h-[90vh] p-4 flex items-center justify-center">
+        <DialogTitle className="sr-only">{alt || 'Photo'}</DialogTitle>
         {src && (
           <img
             src={src}

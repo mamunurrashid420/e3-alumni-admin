@@ -47,6 +47,18 @@ export const STUDENTSHIP_PROOF_TYPES: StudentshipProofType[] = [
   'OTHERS',
 ];
 
+export const STUDENTSHIP_PROOF_TYPE_LABELS: Record<StudentshipProofType, string> = {
+  JSC: 'JSC',
+  EIGHT: 'Eight',
+  SSC: 'SSC',
+  METRIC_CERTIFICATE: 'Metric Certificate',
+  MARK_SHEET: 'Marksheet',
+  OTHERS: 'Others',
+};
+
+/** Year choices on the public membership form (LIFETIME applications store "lifetime"). */
+export const PAYMENT_YEAR_OPTIONS = ['1', '2', '3', '4', '5', '10', '15', '20'];
+
 // Display labels
 export const STATUS_LABELS: Record<ApplicationStatus, string> = {
   PENDING: 'Pending',

@@ -3,7 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { apiClient } from '@/api/client';
 import type { Member, MemberProfile } from '@/types/api';
 import { DownloadFormButton } from '@/components/membershipForm/DownloadFormButton';
-import { AuthenticatedImage } from '@/components/AuthenticatedImage';
+import { FilePreview } from '@/components/FilePreview';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -40,7 +40,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { MEMBERSHIP_TYPE_LABELS, T_SHIRT_SIZES } from '@/lib/constants';
+import { BLOOD_GROUPS, MEMBERSHIP_TYPE_LABELS, T_SHIRT_SIZES } from '@/lib/constants';
 import { formatDate } from '@/lib/format';
 import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
@@ -104,6 +104,7 @@ export function MemberDetailPage() {
   const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileForm, setProfileForm] = useState(emptyProfileForm);
+  const [profileFiles, setProfileFiles] = useState<{ photo?: File; signature?: File }>({});
   const [renewDialogOpen, setRenewDialogOpen] = useState(false);
   const [renewYears, setRenewYears] = useState<1 | 2 | 3>(1);
   const [renewing, setRenewing] = useState(false);
@@ -269,6 +270,7 @@ export function MemberDetailPage() {
   const handleEditProfile = () => {
     if (!member?.profile) return;
     setProfileForm(profileToForm(member.profile));
+    setProfileFiles({});
     setIsEditingProfile(true);
   };
 
@@ -297,7 +299,7 @@ export function MemberDetailPage() {
         t_shirt_size: profileForm.t_shirt_size.trim() || null,
         blood_group: profileForm.blood_group.trim() || null,
       };
-      const response = await apiClient.updateMemberProfile(member.id, payload);
+      const response = await apiClient.updateMemberProfile(member.id, payload, profileFiles);
       setMember(response.data);
       setIsEditingProfile(false);
       toast.success('Member profile updated successfully');
@@ -863,14 +865,23 @@ export function MemberDetailPage() {
                   </div>
                   <div>
                     <Label htmlFor="profile-blood_group">Blood Group</Label>
-                    <Input
-                      id="profile-blood_group"
-                      value={profileForm.blood_group}
-                      onChange={(e) =>
-                        setProfileForm((p) => ({ ...p, blood_group: e.target.value }))
+                    <Select
+                      value={profileForm.blood_group || undefined}
+                      onValueChange={(v) =>
+                        setProfileForm((p) => ({ ...p, blood_group: v }))
                       }
-                      className="mt-1"
-                    />
+                    >
+                      <SelectTrigger id="profile-blood_group" className="mt-1">
+                        <SelectValue placeholder="Select" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {BLOOD_GROUPS.map((group) => (
+                          <SelectItem key={group} value={group}>
+                            {group}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
                   <div className="sm:col-span-2">
                     <Label htmlFor="profile-comments">Comments / Extra Information</Label>
@@ -885,6 +896,37 @@ export function MemberDetailPage() {
                       className="mt-1 flex w-full rounded-md border border-input bg-card px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     />
                   </div>
+                  {(['photo', 'signature'] as const).map((field) => (
+                    <div key={field}>
+                      <Label htmlFor={`profile-${field}`}>
+                        {field === 'photo' ? 'Photo' : 'Signature'}
+                      </Label>
+                      {member.profile?.[field] && !profileFiles[field] && (
+                        <div className="mt-2">
+                          <FilePreview
+                            src={member.profile[field]!}
+                            alt={field === 'photo' ? 'Current photo' : 'Current signature'}
+                            className="w-32 bg-white"
+                          />
+                        </div>
+                      )}
+                      <Input
+                        id={`profile-${field}`}
+                        type="file"
+                        accept="image/jpeg,image/png"
+                        onChange={(e) => {
+                          const picked = e.target.files?.[0];
+                          setProfileFiles((f) => ({ ...f, [field]: picked }));
+                        }}
+                        className="mt-2"
+                      />
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {profileFiles[field]
+                          ? `Will replace with ${profileFiles[field]!.name}`
+                          : 'JPG or PNG, up to 5 MB. Leave empty to keep the current one.'}
+                      </p>
+                    </div>
+                  ))}
                   <div className="sm:col-span-2 flex gap-2 pt-2">
                     <Button onClick={handleSaveProfile} disabled={savingProfile}>
                       {savingProfile ? 'Saving...' : 'Save Profile'}
@@ -911,6 +953,10 @@ export function MemberDetailPage() {
                   <div>
                     <p className="text-sm font-medium text-muted-foreground">Gender</p>
                     <p className="text-base">{member.profile.gender || 'N/A'}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">JSC Year</p>
+                    <p className="text-base">{member.profile.jsc_year ?? 'N/A'}</p>
                   </div>
                   <div>
                     <p className="text-sm font-medium text-muted-foreground">SSC Year</p>
@@ -957,35 +1003,21 @@ export function MemberDetailPage() {
                       {member.profile.photo && (
                         <div>
                           <p className="text-sm font-medium text-muted-foreground mb-2">Photo</p>
-                          <a
-                            href={member.profile.photo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title="Open full size"
-                          >
-                            <AuthenticatedImage
-                              src={member.profile.photo}
-                              alt={`Photo of ${member.name}`}
-                              className="w-40 h-auto rounded-lg border border-border"
-                            />
-                          </a>
+                          <FilePreview
+                            src={member.profile.photo}
+                            alt={`Photo of ${member.name}`}
+                            className="w-40"
+                          />
                         </div>
                       )}
                       {member.profile.signature && (
                         <div>
                           <p className="text-sm font-medium text-muted-foreground mb-2">Signature</p>
-                          <a
-                            href={member.profile.signature}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title="Open full size"
-                          >
-                            <AuthenticatedImage
-                              src={member.profile.signature}
-                              alt={`Signature of ${member.name}`}
-                              className="w-48 h-auto rounded-lg border border-border bg-white p-2"
-                            />
-                          </a>
+                          <FilePreview
+                            src={member.profile.signature}
+                            alt={`Signature of ${member.name}`}
+                            className="w-48 bg-white p-2"
+                          />
                         </div>
                       )}
                     </div>

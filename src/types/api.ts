@@ -105,9 +105,47 @@ export interface MembershipApplication {
   status: ApplicationStatus;
   approved_by: number | null;
   approved_at: string | null;
+  /** Member account created from this application (single-application view, approved only). */
+  member_user_id?: number | null;
   created_at: string;
   updated_at: string;
 }
+
+/** Fields sent when an admin edits a pending or rejected application. Files are only sent when replaced. */
+export type UpdateApplicationPayload = Partial<
+  Record<
+    | 'membership_type'
+    | 'full_name'
+    | 'name_bangla'
+    | 'father_name'
+    | 'mother_name'
+    | 'gender'
+    | 'jsc_year'
+    | 'ssc_year'
+    | 'studentship_proof_type'
+    | 'highest_educational_degree'
+    | 'present_address'
+    | 'permanent_address'
+    | 'email'
+    | 'mobile_number'
+    | 'foreign_phone'
+    | 'profession'
+    | 'designation'
+    | 'institute_name'
+    | 't_shirt_size'
+    | 'blood_group'
+    | 'comments'
+    | 'entry_fee'
+    | 'payment_years',
+    string | null
+  >
+> & {
+  lives_abroad?: boolean;
+  photo?: File;
+  signature?: File;
+  studentship_proof_file?: File;
+  receipt_file?: File;
+};
 
 export interface PaginationLinks {
   first: string | null;
