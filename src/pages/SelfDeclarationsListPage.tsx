@@ -8,6 +8,7 @@ import { TermSelect } from '@/components/TermSelect';
 import { approveConfirmText } from '@/lib/selfDeclarations';
 import { Button } from '@/components/ui/button';
 import { ExportExcelButton } from '@/components/ExportExcelButton';
+import { DownloadDeclarationButton } from '@/components/selfDeclaration/DownloadDeclarationButton';
 import { endpoints } from '@/api/endpoints';
 import {
   Table,
@@ -312,6 +313,7 @@ export function SelfDeclarationsListPage() {
                               View
                             </Link>
                           </Button>
+                          <DownloadDeclarationButton id={declaration.id} compact />
                         </div>
                       </TableCell>
                     </TableRow>

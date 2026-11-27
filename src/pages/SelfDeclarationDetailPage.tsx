@@ -6,6 +6,7 @@ import type { SelfDeclaration } from '@/types/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { AuthenticatedImage } from '@/components/AuthenticatedImage';
+import { DownloadDeclarationButton } from '@/components/selfDeclaration/DownloadDeclarationButton';
 import {
   Card,
   CardContent,
@@ -165,6 +166,7 @@ export function SelfDeclarationDetailPage() {
           <Badge variant={getStatusBadgeVariant(selfDeclaration.status)}>
             {SELF_DECLARATION_STATUS_LABELS[selfDeclaration.status]}
           </Badge>
+          <DownloadDeclarationButton id={selfDeclaration.id} size="default" />
           {selfDeclaration.status === 'PENDING' && (
             <div className="flex gap-2">
               <Button

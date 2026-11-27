@@ -205,6 +205,21 @@ export interface ApplicantMessage {
   created_at: string;
 }
 
+/** Data printed on the self-declaration PDF (same page as the member downloads). */
+export interface SelfDeclarationFormData {
+  id: number;
+  name: string;
+  /** The declared post. */
+  designation: string | null;
+  member_no: string | null;
+  committee_term: string | null;
+  date: string | null;
+  status: SelfDeclarationStatus | null;
+  approved_at: string | null;
+  /** Data URL. */
+  signature: string | null;
+}
+
 /** Data printed on the membership form PDF (constitution Appendix 04). */
 export interface RegistrationFormData {
   membership_no: string | null;

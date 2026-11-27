@@ -11,6 +11,7 @@ import type {
   RejectApplicationResponse,
   ApplicantMessage,
   RegistrationFormData,
+  SelfDeclarationFormData,
   ApiError,
   LogoutResponse,
   ApplicationStatus,
@@ -253,6 +254,13 @@ class ApiClient {
   async getMemberRegistrationForm(id: number): Promise<RegistrationFormData> {
     const response = await this.client.get<{ data: RegistrationFormData }>(
       endpoints.memberRegistrationForm(id)
+    );
+    return response.data.data;
+  }
+
+  async getSelfDeclarationForm(id: number): Promise<SelfDeclarationFormData> {
+    const response = await this.client.get<{ data: SelfDeclarationFormData }>(
+      endpoints.selfDeclarationForm(id)
     );
     return response.data.data;
   }

@@ -44,6 +44,7 @@ export const endpoints = {
   // Self Declarations
   selfDeclarations: `${API_BASE}/self-declarations`,
   selfDeclaration: (id: number) => `${API_BASE}/self-declarations/${id}`,
+  selfDeclarationForm: (id: number) => `${API_BASE}/self-declarations/${id}/form`,
   approveSelfDeclaration: (id: number) =>
     `${API_BASE}/self-declarations/${id}/approve`,
   rejectSelfDeclaration: (id: number) =>
