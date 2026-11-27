@@ -19,6 +19,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { RichTextEditor } from '@/components/RichTextEditor';
 import { FieldError } from '@/components/settings/SettingsSection';
 import { getValidationErrors, handleApiError } from '@/lib/errorHandler';
 import { PROGRAM_ICON_KEYS, PROGRAM_ICONS } from '@/lib/programIcons';
@@ -31,11 +32,12 @@ const DESCRIPTION_MAX = 200;
 interface FormState {
   title: string;
   description: string;
+  details: string;
   icon: ProgramIconKey;
   is_visible: boolean;
 }
 
-const emptyForm: FormState = { title: '', description: '', icon: 'graduation-cap', is_visible: true };
+const emptyForm: FormState = { title: '', description: '', details: '', icon: 'graduation-cap', is_visible: true };
 
 function ProgramIcon({ icon, className }: { icon: ProgramIconKey; className?: string }) {
   const entry = PROGRAM_ICONS[icon];
@@ -76,7 +78,13 @@ export function ProgramsListPage() {
 
   const openEdit = (row: Program) => {
     setEditing(row);
-    setForm({ title: row.title, description: row.description, icon: row.icon, is_visible: row.is_visible });
+    setForm({
+      title: row.title,
+      description: row.description,
+      details: row.details ?? '',
+      icon: row.icon,
+      is_visible: row.is_visible,
+    });
     chooseFile(null);
     setRemovePhoto(false);
     setErrors({});
@@ -90,6 +98,7 @@ export function ProgramsListPage() {
     const body = new FormData();
     body.append('title', form.title.trim());
     body.append('description', form.description.trim());
+    body.append('details', form.details);
     body.append('icon', form.icon);
     body.append('is_visible', form.is_visible ? '1' : '0');
     if (file) body.append('photo', file);
@@ -264,6 +273,7 @@ export function ProgramsListPage() {
                       <TableCell className="font-medium">{row.title}</TableCell>
                       <TableCell className="hidden md:table-cell max-w-xs">
                         <span className="line-clamp-2 text-sm text-muted-foreground">{row.description}</span>
+                        {row.details && <span className="mt-1 block text-xs font-medium text-primary">+ details page</span>}
                       </TableCell>
                       <TableCell>
                         <input
@@ -295,7 +305,7 @@ export function ProgramsListPage() {
       </Card>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
           <DialogHeader>
             <DialogTitle>{editing ? 'Edit Program' : 'Add Program'}</DialogTitle>
           </DialogHeader>
@@ -334,6 +344,22 @@ export function ProgramsListPage() {
                 className="mt-1 flex w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               />
               <FieldError messages={errors.description} />
+            </div>
+            <div>
+              <Label htmlFor="program-details">Details (shown on the program page)</Label>
+              <div className="mt-1">
+                <RichTextEditor
+                  key={editing?.id ?? 'new'}
+                  id="program-details"
+                  value={form.details}
+                  onChange={(html) => setForm((f) => ({ ...f, details: html }))}
+                  placeholder="Write the full program details…"
+                />
+              </div>
+              <p className="text-xs text-muted-foreground mt-1">
+                Leave empty to show the card without a Read more link.
+              </p>
+              <FieldError messages={errors.details} />
             </div>
             <div>
               <Label>Icon *</Label>
