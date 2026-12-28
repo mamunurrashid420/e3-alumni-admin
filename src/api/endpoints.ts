@@ -90,8 +90,10 @@ export const endpoints = {
     `${API_BASE}/scholarship-applications/${id}/approve`,
   rejectScholarshipApplication: (id: number) =>
     `${API_BASE}/scholarship-applications/${id}/reject`,
-  scholarshipApplicationPhoto: (id: number) =>
-    `${API_BASE}/scholarship-applications/${id}/photo`,
+  scholarshipAdmitCard: (id: number) =>
+    `${API_BASE}/scholarship-applications/${id}/admit-card`,
+  scholarshipAdmitCardSms: (id: number) =>
+    `${API_BASE}/scholarship-applications/${id}/admit-card-sms`,
   scholarshipApplicationWinner: (id: number) =>
     `${API_BASE}/scholarship-applications/${id}/winner`,
   scholarshipGrades: `${API_BASE}/scholarship-grades`,

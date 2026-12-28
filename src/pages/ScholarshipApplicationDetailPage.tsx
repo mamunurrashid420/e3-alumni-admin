@@ -49,10 +49,10 @@ export function ScholarshipApplicationDetailPage() {
   const [downloading, setDownloading] = useState<'admit' | 'certificate' | null>(null);
 
   const downloadAdmitCard = async () => {
-    if (!application?.scholarship) return;
+    if (!application) return;
     setDownloading('admit');
     try {
-      await generateAdmitCard(application, application.scholarship);
+      await generateAdmitCard(application.id);
     } catch (err) {
       toast.error(handleApiError(err));
     } finally {
@@ -60,6 +60,26 @@ export function ScholarshipApplicationDetailPage() {
     }
   };
 
+  const sendAdmitCardSms = async () => {
+    if (!application) return;
+    setActionLoading(true);
+    try {
+      const response = await apiClient.sendAdmitCardSms(application.id);
+      setApplication(response.data);
+      if (response.sms_status === 'SENT') {
+        toast.success(`Admit card SMS sent to ${application.applicant_phone}`);
+      } else {
+        toast.error(response.message);
+      }
+    } catch (err) {
+      toast.error(handleApiError(err));
+    } finally {
+      setActionLoading(false);
+      setSmsDialogOpen(false);
+    }
+  };
+
+  const [smsDialogOpen, setSmsDialogOpen] = useState(false);
   const [winnerDialogOpen, setWinnerDialogOpen] = useState(false);
   const [removeWinnerOpen, setRemoveWinnerOpen] = useState(false);
 
@@ -114,8 +134,16 @@ export function ScholarshipApplicationDetailPage() {
     if (!id) return;
     setActionLoading(true);
     try {
-      await apiClient.approveScholarshipApplication(Number(id));
-      toast.success('Application approved successfully');
+      const response = await apiClient.approveScholarshipApplication(Number(id));
+      if (response.sms_status === 'FAILED') {
+        toast.warning('Application approved, but the admit card SMS was not sent. Use “Send admit card SMS” to try again.');
+      } else {
+        toast.success(
+          response.sms_status === 'SENT'
+            ? 'Application approved and admit card SMS sent'
+            : 'Application approved successfully'
+        );
+      }
       loadApplication();
     } catch (err) {
       toast.error(handleApiError(err));
@@ -215,6 +243,11 @@ export function ScholarshipApplicationDetailPage() {
           {canPrintAdmitCard && (
             <Button variant="outline" onClick={downloadAdmitCard} disabled={downloading !== null}>
               {downloading === 'admit' ? 'Preparing…' : 'Download admit card'}
+            </Button>
+          )}
+          {canPrintAdmitCard && (
+            <Button variant="outline" onClick={() => setSmsDialogOpen(true)} disabled={actionLoading}>
+              Send admit card SMS
             </Button>
           )}
           {isWinner && (
@@ -359,6 +392,16 @@ export function ScholarshipApplicationDetailPage() {
                 </p>
               </div>
             )}
+            {canPrintAdmitCard && (
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">Admit card SMS</p>
+                <p className="text-base">
+                  {application.admit_card_sms_sent_at
+                    ? `Last sent ${formatDate(application.admit_card_sms_sent_at)}`
+                    : 'Not sent yet'}
+                </p>
+              </div>
+            )}
             {(canPrintAdmitCard || isWinner) && (
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Scholarship result</p>
@@ -454,6 +497,24 @@ export function ScholarshipApplicationDetailPage() {
         />
       )}
 
+      <AlertDialog open={smsDialogOpen} onOpenChange={setSmsDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Send admit card SMS</AlertDialogTitle>
+            <AlertDialogDescription>
+              This texts the roll number and a private admit card link to {application.applicant_phone}. Anyone with the
+              link can download the card.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={sendAdmitCardSms} disabled={actionLoading}>
+              {actionLoading ? 'Sending...' : 'Send SMS'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
       <AlertDialog open={removeWinnerOpen} onOpenChange={setRemoveWinnerOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -481,6 +542,8 @@ export function ScholarshipApplicationDetailPage() {
             <AlertDialogTitle>Approve application</AlertDialogTitle>
             <AlertDialogDescription>
               Are you sure you want to approve this scholarship application?
+              {application.scholarship?.has_admit_card &&
+                ` An SMS with the roll number and admit card link will go to ${application.applicant_phone}.`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

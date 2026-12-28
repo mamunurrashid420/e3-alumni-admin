@@ -563,16 +563,19 @@ export function ExecutiveCommitteeListPage() {
 
             {isSignatoryPost && (
               <div>
-                <Label htmlFor="signature">Signature (printed on certificates)</Label>
+                <Label htmlFor="signature">Signature (printed on certificates and admit cards)</Label>
                 <Input
                   id="signature"
                   type="file"
-                  accept="image/jpeg,image/png,image/jpg"
+                  accept=".jpg,.jpeg,.png,image/jpeg,image/png"
                   onChange={(e) => {
                     setSignatureFile(e.target.files?.[0] ?? null);
                     setRemoveSignature(false);
                   }}
                 />
+                <p className="mt-1 text-xs text-muted-foreground">
+                  JPG or PNG, up to 2 MB. A transparent or white background prints best.
+                </p>
                 {(signatureFile || (editing?.signature && !removeSignature)) && (
                   <div className="mt-2 flex items-center gap-3">
                     <img

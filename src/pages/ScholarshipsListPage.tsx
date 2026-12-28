@@ -51,6 +51,10 @@ const emptyExam = (): ExamSettings => ({
   exam_subjects: [],
   exam_instructions: '',
   results_published_on: '',
+  convener_name: '',
+  convener_signature_url: null,
+  convener_signature_file: null,
+  remove_convener_signature: false,
 });
 
 const emptyForm = {
@@ -96,6 +100,10 @@ export function ScholarshipsListPage() {
       exam_subjects: row.exam_subjects ?? [],
       exam_instructions: row.exam_instructions ?? '',
       results_published_on: row.results_published_on ?? '',
+      convener_name: row.convener_name ?? '',
+      convener_signature_url: row.convener_signature ?? null,
+      convener_signature_file: null,
+      remove_convener_signature: false,
     });
     setDialogOpen(true);
   };
@@ -115,11 +123,14 @@ export function ScholarshipsListPage() {
         exam_title: exam.exam_title.trim() || null,
         exam_centre: exam.exam_centre.trim() || null,
         exam_year: exam.exam_year || null,
-        exam_subjects: subjects.length > 0 || exam.has_admit_card ? subjects : null,
+        exam_subjects: subjects.length > 0 ? subjects : null,
         exam_instructions: exam.exam_instructions.trim() || null,
         results_published_on: exam.results_published_on || null,
+        convener_name: exam.convener_name.trim() || null,
+        convener_signature: exam.convener_signature_file ?? undefined,
       };
       if (editing) {
+        if (exam.remove_convener_signature) payload.remove_convener_signature = true;
         await apiClient.updateScholarship(editing.id, payload);
         toast.success('Scholarship updated');
       } else {

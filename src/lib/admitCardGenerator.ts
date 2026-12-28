@@ -3,19 +3,13 @@ import { apiClient } from '@/api/client';
 import { ADMIT_CARD_ROOT_ID, AdmitCard } from '@/components/admitCard/AdmitCard';
 import { formatRollNumber } from '@/lib/admitCardDefaults';
 import { renderToPdf } from '@/lib/pdfFromElement';
-import type { Scholarship, ScholarshipApplication } from '@/types/api';
 
 /** Downloads the admit card PDF for an approved exam application. */
-export async function generateAdmitCard(application: ScholarshipApplication, scholarship: Scholarship): Promise<void> {
-  if (application.roll_number == null) {
-    throw new Error('This application has no roll number yet.');
-  }
-
-  const photoDataUrl = application.photo ? await apiClient.getScholarshipApplicationPhotoDataUrl(application.id) : null;
-
+export async function generateAdmitCard(applicationId: number): Promise<void> {
+  const card = await apiClient.getScholarshipAdmitCard(applicationId);
   await renderToPdf(
-    createElement(AdmitCard, { application, scholarship, photoDataUrl }),
+    createElement(AdmitCard, { card }),
     ADMIT_CARD_ROOT_ID,
-    `JSSAA_Admit_Card_${formatRollNumber(application.roll_number)}.pdf`,
+    `JSSAA_Admit_Card_${formatRollNumber(card.roll_number)}.pdf`,
   );
 }

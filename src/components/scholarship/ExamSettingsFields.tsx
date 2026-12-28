@@ -1,3 +1,4 @@
+import { useEffect, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -11,6 +12,12 @@ export interface ExamSettings {
   exam_subjects: string[];
   exam_instructions: string;
   results_published_on: string;
+  convener_name: string;
+  /** Signature already saved, if any. */
+  convener_signature_url: string | null;
+  /** Newly chosen signature, not saved yet. */
+  convener_signature_file: File | null;
+  remove_convener_signature: boolean;
 }
 
 interface ExamSettingsFieldsProps {
@@ -21,6 +28,14 @@ interface ExamSettingsFieldsProps {
 /** Exam / admit card section of the scholarship dialog. */
 export function ExamSettingsFields({ value, onChange }: ExamSettingsFieldsProps) {
   const set = <K extends keyof ExamSettings>(key: K, v: ExamSettings[K]) => onChange({ ...value, [key]: v });
+
+  const signatureFile = value.convener_signature_file;
+  const newSignatureUrl = useMemo(() => (signatureFile ? URL.createObjectURL(signatureFile) : null), [signatureFile]);
+  useEffect(() => () => {
+    if (newSignatureUrl) URL.revokeObjectURL(newSignatureUrl);
+  }, [newSignatureUrl]);
+  const signaturePreview =
+    newSignatureUrl ?? (value.remove_convener_signature ? null : value.convener_signature_url);
 
   const toggle = (on: boolean) => {
     onChange({
@@ -139,6 +154,52 @@ export function ExamSettingsFields({ value, onChange }: ExamSettingsFieldsProps)
               onChange={(e) => set('exam_instructions', e.target.value)}
               required
             />
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <Label htmlFor="convener_name">Convener name</Label>
+              <Input
+                id="convener_name"
+                value={value.convener_name}
+                onChange={(e) => set('convener_name', e.target.value)}
+                maxLength={255}
+              />
+            </div>
+            <div>
+              <Label htmlFor="convener_signature">Convener signature</Label>
+              <Input
+                id="convener_signature"
+                type="file"
+                accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                onChange={(e) =>
+                  onChange({
+                    ...value,
+                    convener_signature_file: e.target.files?.[0] ?? null,
+                    remove_convener_signature: false,
+                  })
+                }
+              />
+              <p className="mt-1 text-xs text-muted-foreground">
+                JPG or PNG, up to 2 MB. A transparent or white background prints best.
+              </p>
+              {signaturePreview && (
+                <div className="mt-2 flex items-center gap-3">
+                  <img
+                    src={signaturePreview}
+                    alt="Convener signature preview"
+                    className="h-14 max-w-[200px] rounded border bg-white object-contain p-1"
+                  />
+                  {!signatureFile && (
+                    <Button type="button" size="sm" variant="outline" onClick={() => set('remove_convener_signature', true)}>
+                      Remove
+                    </Button>
+                  )}
+                </div>
+              )}
+            </div>
+            <p className="text-xs text-muted-foreground sm:col-span-2">
+              Printed on the admit card. The President and Secretary General come from the Executive Committee page.
+            </p>
           </div>
           <div className="sm:w-60">
             <Label htmlFor="results_published_on">Results published on</Label>
