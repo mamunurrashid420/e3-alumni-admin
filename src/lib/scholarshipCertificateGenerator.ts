@@ -1,4 +1,5 @@
 import { createElement } from 'react';
+import { apiClient } from '@/api/client';
 import {
   SCHOLARSHIP_CERTIFICATE_ROOT_ID,
   ScholarshipCertificate,
@@ -16,9 +17,11 @@ export async function generateScholarshipCertificate(
     throw new Error('Mark this application as a winner first.');
   }
 
+  const signatories = await apiClient.getScholarshipCertificateSignatories(application.id);
   await renderToPdf(
-    createElement(ScholarshipCertificate, { application, scholarship }),
+    createElement(ScholarshipCertificate, { application, scholarship, signatories }),
     SCHOLARSHIP_CERTIFICATE_ROOT_ID,
-    `JSSAA_Scholarship_Certificate_${formatRollNumber(application.certificate_serial)}.pdf`
+    `JSSAA_Scholarship_Certificate_${formatRollNumber(application.certificate_serial)}.pdf`,
+    'landscape'
   );
 }

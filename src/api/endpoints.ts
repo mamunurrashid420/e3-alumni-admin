@@ -96,6 +96,8 @@ export const endpoints = {
     `${API_BASE}/scholarship-applications/${id}/admit-card-sms`,
   scholarshipApplicationWinner: (id: number) =>
     `${API_BASE}/scholarship-applications/${id}/winner`,
+  scholarshipCertificateSignatories: (id: number) =>
+    `${API_BASE}/scholarship-applications/${id}/certificate-signatories`,
   scholarshipGrades: `${API_BASE}/scholarship-grades`,
 
   // Homepage content

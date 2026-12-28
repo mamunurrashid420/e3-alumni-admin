@@ -10,6 +10,10 @@ import { clearSignatureBackgrounds } from '@/lib/signatureImage';
 export const A4_WIDTH_PX = 793;
 export const A4_HEIGHT_PX = 1120;
 
+/** A4 landscape at 96 dpi (297 x 210 mm), rounded down for the same reason. */
+export const A4_LANDSCAPE_WIDTH_PX = 1122;
+export const A4_LANDSCAPE_HEIGHT_PX = 792;
+
 const waitForImages = (el: HTMLElement): Promise<unknown> =>
   Promise.all(
     Array.from(el.querySelectorAll('img')).map((img) =>
@@ -26,17 +30,22 @@ const waitForImages = (el: HTMLElement): Promise<unknown> =>
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
 
 /**
- * Renders a React page off-screen and saves it as a one-page A4 portrait PDF.
+ * Renders a React page off-screen and saves it as a one-page A4 PDF (portrait unless told otherwise).
  *
  * The browser lays out the text, so Bangla and other complex scripts come out shaped correctly.
  * Images must be same-origin or data URLs, or html2canvas cannot draw them.
  */
-export async function renderToPdf(element: ReactElement, rootId: string, filename: string): Promise<void> {
+export async function renderToPdf(
+  element: ReactElement,
+  rootId: string,
+  filename: string,
+  orientation: 'portrait' | 'landscape' = 'portrait',
+): Promise<void> {
   const container = document.createElement('div');
   container.style.position = 'fixed';
   container.style.left = '-10000px';
   container.style.top = '0';
-  container.style.width = `${A4_WIDTH_PX}px`;
+  container.style.width = `${orientation === 'landscape' ? A4_LANDSCAPE_WIDTH_PX : A4_WIDTH_PX}px`;
   document.body.appendChild(container);
 
   let root: Root | null = null;
@@ -63,7 +72,7 @@ export async function renderToPdf(element: ReactElement, rootId: string, filenam
         filename,
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true, logging: false, backgroundColor: '#ffffff' },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        jsPDF: { unit: 'mm', format: 'a4', orientation },
       })
       .from(page)
       .save();

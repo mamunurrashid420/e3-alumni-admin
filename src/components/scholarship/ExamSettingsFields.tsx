@@ -9,6 +9,7 @@ export interface ExamSettings {
   exam_title: string;
   exam_centre: string;
   exam_year: number;
+  exam_date: string;
   exam_subjects: string[];
   exam_instructions: string;
   results_published_on: string;
@@ -198,18 +199,32 @@ export function ExamSettingsFields({ value, onChange }: ExamSettingsFieldsProps)
               )}
             </div>
             <p className="text-xs text-muted-foreground sm:col-span-2">
-              Printed on the admit card. The President and Secretary General come from the Executive Committee page.
+              Printed on the admit card and the scholarship certificate. The President and Secretary General come from the Executive Committee page.
             </p>
           </div>
-          <div className="sm:w-60">
-            <Label htmlFor="results_published_on">Results published on</Label>
-            <Input
-              id="results_published_on"
-              type="date"
-              value={value.results_published_on}
-              onChange={(e) => set('results_published_on', e.target.value)}
-            />
-            <p className="mt-1 text-xs text-muted-foreground">Winners appear on the public site from this date.</p>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <Label htmlFor="exam_date">Exam date</Label>
+              <Input
+                id="exam_date"
+                type="date"
+                value={value.exam_date}
+                onChange={(e) => set('exam_date', e.target.value)}
+              />
+              <p className="mt-1 text-xs text-muted-foreground">Printed on the scholarship certificate.</p>
+            </div>
+            <div>
+              <Label htmlFor="results_published_on">Results published on</Label>
+              <Input
+                id="results_published_on"
+                type="date"
+                value={value.results_published_on}
+                onChange={(e) => set('results_published_on', e.target.value)}
+              />
+              <p className="mt-1 text-xs text-muted-foreground">
+                Winners appear on the public site from this date. Also printed on the certificate.
+              </p>
+            </div>
           </div>
         </>
       )}

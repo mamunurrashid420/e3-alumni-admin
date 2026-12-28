@@ -1,0 +1,31 @@
+/*
+ * DejaVu Serif, the typeface of the client's certificate design, bundled because Windows and phones do not
+ * have it. Latin only: Bangla text falls back to the device's Bangla font.
+ */
+@font-face {
+  font-family: 'Certificate Serif';
+  src: url('../../assets/fonts/DejaVuSerif.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Certificate Serif';
+  src: url('../../assets/fonts/DejaVuSerif-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Certificate Serif';
+  src: url('../../assets/fonts/DejaVuSerif-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Certificate Serif';
+  src: url('../../assets/fonts/DejaVuSerifCondensed-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+}

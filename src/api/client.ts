@@ -61,6 +61,7 @@ import type {
   EventFeeInput,
   ScholarshipApplication,
   AdmitCardData,
+  ScholarshipSignatories,
   ScholarshipApplicationStatus,
   ScholarshipListResponse,
   ScholarshipInput,
@@ -659,6 +660,14 @@ class ApiClient {
   /** Everything printed on the applicant's admit card. */
   async getScholarshipAdmitCard(id: number): Promise<AdmitCardData> {
     const response = await this.client.get<{ data: AdmitCardData }>(endpoints.scholarshipAdmitCard(id));
+    return response.data.data;
+  }
+
+  /** Signatures printed on a winner's certificate. */
+  async getScholarshipCertificateSignatories(id: number): Promise<ScholarshipSignatories> {
+    const response = await this.client.get<{ data: ScholarshipSignatories }>(
+      endpoints.scholarshipCertificateSignatories(id)
+    );
     return response.data.data;
   }
 

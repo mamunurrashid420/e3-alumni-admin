@@ -419,6 +419,7 @@ export interface Scholarship {
   exam_title: string | null;
   exam_centre: string | null;
   exam_year: number | null;
+  exam_date: string | null;
   exam_subjects: string[] | null;
   exam_instructions: string | null;
   results_published_on: string | null;
@@ -440,6 +441,7 @@ export interface ScholarshipInput {
   exam_title: string | null;
   exam_centre: string | null;
   exam_year: number | null;
+  exam_date: string | null;
   exam_subjects: string[] | null;
   exam_instructions: string | null;
   results_published_on: string | null;
@@ -453,6 +455,13 @@ export interface AdmitCardSignatory {
   name: string | null;
   /** Signature image as a data URL, or null for a blank line. */
   signature: string | null;
+}
+
+/** Who signs an admit card or scholarship certificate. */
+export interface ScholarshipSignatories {
+  convener: AdmitCardSignatory;
+  secretary_general: AdmitCardSignatory;
+  president: AdmitCardSignatory;
 }
 
 /** Everything printed on an admit card; images are data URLs. */
@@ -475,11 +484,7 @@ export interface AdmitCardData {
   exam_year: number | null;
   exam_subjects: string[];
   exam_instructions: string | null;
-  signatories: {
-    convener: AdmitCardSignatory;
-    secretary_general: AdmitCardSignatory;
-    president: AdmitCardSignatory;
-  };
+  signatories: ScholarshipSignatories;
 }
 
 export type ScholarshipGender = 'MALE' | 'FEMALE' | 'OTHER';
