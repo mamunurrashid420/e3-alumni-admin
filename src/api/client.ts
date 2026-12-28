@@ -450,16 +450,18 @@ class ApiClient {
     return response.data;
   }
 
-  async getApplicationsSummary(): Promise<ApplicationsSummaryResponse> {
+  async getApplicationsSummary(year?: number): Promise<ApplicationsSummaryResponse> {
     const response = await this.client.get<ApplicationsSummaryResponse>(
-      endpoints.applicationsSummary
+      endpoints.applicationsSummary,
+      { params: { year } }
     );
     return response.data;
   }
 
-  async getPaymentsSummary(): Promise<PaymentsSummaryResponse> {
+  async getPaymentsSummary(year?: number): Promise<PaymentsSummaryResponse> {
     const response = await this.client.get<PaymentsSummaryResponse>(
-      endpoints.paymentsSummary
+      endpoints.paymentsSummary,
+      { params: { year } }
     );
     return response.data;
   }

@@ -350,6 +350,7 @@ export interface RejectPaymentResponse {
 
 export interface PaymentsSummaryResponse {
   total_approved_amount: string;
+  years: number[];
 }
 
 export interface ApplicationsSummaryResponse {
@@ -357,6 +358,7 @@ export interface ApplicationsSummaryResponse {
   pending: number;
   approved: number;
   rejected: number;
+  years: number[];
 }
 
 export interface MemberType {
