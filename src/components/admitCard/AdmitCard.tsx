@@ -3,14 +3,13 @@ import logo from '@/assets/logo.jpg';
 import { Bullet, Fill, LogoWatermark, SignatureBlock } from '@/components/print/PrintBits';
 import { formatDmy, formatRollNumber } from '@/lib/admitCardDefaults';
 import { A4_HEIGHT_PX, A4_WIDTH_PX } from '@/lib/pdfFromElement';
+import { shrinkToFit } from '@/lib/shrinkToFit';
 import type { AdmitCardData } from '@/types/api';
 
 export const ADMIT_CARD_ROOT_ID = 'admit-card';
 
 const GOLD = '#E8A317';
 const BLUE = '#1F5FAD';
-/** Smallest size the content may shrink to so that it stays on one page. */
-const MIN_SCALE = 0.7;
 const GENDER_LABELS = { MALE: 'Male', FEMALE: 'Female', OTHER: 'Other' } as const;
 
 function Detail({ label, value, minWidth }: { label: string; value: string | number | null | undefined; minWidth?: number }) {
@@ -41,17 +40,8 @@ function Instruction({ line }: { line: string }) {
  * alumni-admin and alumni-frontend each keep a copy of this file: change both together.
  */
 export function AdmitCard({ card }: { card: AdmitCardData }) {
-  // Phones without Times New Roman use a wider font, and names can be long: shrink until everything fits the page.
   const contentRef = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const content = contentRef.current;
-    if (!content) return;
-    for (let scale = 1; scale >= MIN_SCALE; scale -= 0.02) {
-      content.style.width = content.style.height = `${100 / scale}%`;
-      content.style.transform = scale < 1 ? `scale(${scale})` : '';
-      if (content.scrollHeight <= content.clientHeight) return;
-    }
-  }, [card]);
+  useLayoutEffect(() => shrinkToFit(contentRef.current), [card]);
 
   const { convener, secretary_general: secretaryGeneral, president } = card.signatories;
   const instructions = (card.exam_instructions ?? '')
@@ -194,6 +184,7 @@ export function AdmitCard({ card }: { card: AdmitCardData }) {
           <div style={{ height: 44, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
             {card.applicant_signature ? (
               <img
+                data-signature
                 src={card.applicant_signature}
                 alt=""
                 style={{ maxHeight: 42, maxWidth: '80%', objectFit: 'contain' }}

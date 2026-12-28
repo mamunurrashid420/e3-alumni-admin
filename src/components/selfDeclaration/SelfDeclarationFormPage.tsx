@@ -136,7 +136,7 @@ export function SelfDeclarationFormPage({ form }: { form: SelfDeclarationFormDat
           <div style={{ width: 230, textAlign: 'center' }}>
             <div style={{ height: 56, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
               {form.signature && (
-                <img src={form.signature} alt="" style={{ display: 'block', maxHeight: 56, maxWidth: 210, objectFit: 'contain' }} />
+                <img data-signature src={form.signature} alt="" style={{ display: 'block', maxHeight: 56, maxWidth: 210, objectFit: 'contain' }} />
               )}
             </div>
             <div style={{ borderTop: BORDER, paddingTop: 4 }}>স্বাক্ষর</div>

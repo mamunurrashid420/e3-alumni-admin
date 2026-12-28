@@ -1,6 +1,7 @@
 import html2pdf from 'html2pdf.js';
 import type { ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import { clearSignatureBackgrounds } from '@/lib/signatureImage';
 
 /**
  * A4 portrait at 96 dpi (210 x 297 mm = 793.7 x 1122.5 px), rounded down so the page never spills
@@ -54,6 +55,7 @@ export async function renderToPdf(element: ReactElement, rootId: string, filenam
 
     await document.fonts.ready;
     await waitForImages(page);
+    await clearSignatureBackgrounds(page);
 
     await html2pdf()
       .set({

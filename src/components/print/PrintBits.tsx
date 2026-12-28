@@ -43,7 +43,7 @@ export function LogoWatermark({ src }: { src: string }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        // A little above the middle, so the white box around a signature near the foot does not cut into it.
+        // A little above the middle, behind the main text rather than the signatures.
         paddingBottom: 100,
         pointerEvents: 'none',
         zIndex: 0,
@@ -73,7 +73,7 @@ export function SignatureBlock({
   return (
     <div style={{ flex: 1, textAlign: 'center', padding: '0 8px' }}>
       <div style={{ height: 44, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-        {signature ? <img src={signature} alt="" style={{ maxHeight: 42, maxWidth: '80%', objectFit: 'contain' }} /> : null}
+        {signature ? <img data-signature src={signature} alt="" style={{ maxHeight: 42, maxWidth: '80%', objectFit: 'contain' }} /> : null}
       </div>
       <div style={{ borderTop: '1px solid #000', margin: '0 18px 4px' }} />
       <div style={{ fontWeight: 700 }}>{title}</div>
