@@ -28,6 +28,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { useRememberedState } from '@/lib/backNavigation';
 
 const textareaClass =
   'flex w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
@@ -77,8 +78,8 @@ function SubCommitteeListPage({ committee }: { committee: SubCommitteeInfo }) {
   const pickedTermExists = pickedTermId != null && terms.some((term) => term.id === pickedTermId);
   const termId = (pickedTermExists ? pickedTermId : null) ?? currentTerm?.id ?? null;
   const selectedTerm = terms.find((term) => term.id === termId) ?? null;
-  const [searchInput, setSearchInput] = useState('');
-  const [search, setSearch] = useState('');
+  const [searchInput, setSearchInput] = useRememberedState('searchInput', '');
+  const [search, setSearch] = useRememberedState('search', '');
   const { items, setItems, loading, error, refetch } = useSubCommittee(committee.slug, termId, search);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<SubCommitteeMember | null>(null);
@@ -92,7 +93,7 @@ function SubCommitteeListPage({ committee }: { committee: SubCommitteeInfo }) {
   useEffect(() => {
     const timer = window.setTimeout(() => setSearch(searchInput.trim()), 300);
     return () => window.clearTimeout(timer);
-  }, [searchInput]);
+  }, [searchInput, setSearch]);
 
   const searching = search !== '';
 

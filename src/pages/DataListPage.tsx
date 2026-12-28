@@ -24,6 +24,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { usePageInRange, useRememberedState } from '@/lib/backNavigation';
 
 const PER_PAGE = 50;
 /** How many columns the table shows; the full row opens in the form and every column is in the export. */
@@ -60,13 +61,14 @@ function CellValue({ column, value }: { column: DataListColumn; value: string | 
 function DataListPage({ slug }: { slug: string }) {
   const [list, setList] = useState<DataList | null>(null);
   const [listError, setListError] = useState<string | null>(null);
-  const [page, setPage] = useState(1);
-  const [searchInput, setSearchInput] = useState('');
-  const [search, setSearch] = useState('');
+  const [page, setPage] = useRememberedState('page', 1);
+  const [searchInput, setSearchInput] = useRememberedState('searchInput', '');
+  const [search, setSearch] = useRememberedState('search', '');
   const [rowsPage, setRowsPage] = useState<DataListRowPage | null>(null);
   const [rowsLoading, setRowsLoading] = useState(true);
   const [rowsError, setRowsError] = useState<string | null>(null);
   const latestRequest = useRef(0);
+  usePageInRange(page, rowsPage?.meta?.last_page, setPage);
 
   const [editing, setEditing] = useState<DataListRow | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -105,12 +107,14 @@ function DataListPage({ slug }: { slug: string }) {
   }, [loadRows]);
 
   useEffect(() => {
+    // Nothing typed since the last search, e.g. on coming Back: keep the page number.
+    if (searchInput.trim() === search) return;
     const timer = window.setTimeout(() => {
       setSearch(searchInput.trim());
       setPage(1);
     }, 300);
     return () => window.clearTimeout(timer);
-  }, [searchInput]);
+  }, [searchInput, search, setSearch, setPage]);
 
   if (listError) {
     return (

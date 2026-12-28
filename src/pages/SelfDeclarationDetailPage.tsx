@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { approveConfirmText } from '@/lib/selfDeclarations';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { apiClient } from '@/api/client';
 import type { SelfDeclaration } from '@/types/api';
 import { Button } from '@/components/ui/button';
@@ -29,10 +29,11 @@ import { SELF_DECLARATION_STATUS_LABELS } from '@/lib/constants';
 import { formatDate } from '@/lib/format';
 import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
+import { useBackTo } from '@/lib/backNavigation';
 
 export function SelfDeclarationDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
+  const backToList = useBackTo('/self-declarations');
   const [selfDeclaration, setSelfDeclaration] = useState<SelfDeclaration | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -130,7 +131,7 @@ export function SelfDeclarationDetailPage() {
         </CardHeader>
         <CardContent>
           <div className="flex gap-2">
-            <Button onClick={() => navigate('/self-declarations')}>
+            <Button onClick={backToList}>
               Back to List
             </Button>
             <Button variant="outline" onClick={loadSelfDeclaration}>
@@ -156,6 +157,7 @@ export function SelfDeclarationDetailPage() {
           <p className="text-gray-600 mt-1">
             <Link
               to="/self-declarations"
+              onClick={backToList}
               className="text-blue-600 hover:underline"
             >
               ← Back to self-declarations

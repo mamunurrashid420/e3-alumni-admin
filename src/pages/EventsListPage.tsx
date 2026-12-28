@@ -42,6 +42,7 @@ import { handleApiError } from '@/lib/errorHandler';
 import { formatDateTime } from '@/lib/format';
 import { toast } from 'sonner';
 import { Eye, Pencil, Trash2 } from 'lucide-react';
+import { useRememberedState } from '@/lib/backNavigation';
 
 const STATUS_OPTIONS: { value: EventStatus | 'all'; label: string }[] = [
   { value: 'all', label: 'All' },
@@ -52,7 +53,7 @@ const STATUS_OPTIONS: { value: EventStatus | 'all'; label: string }[] = [
 
 export function EventsListPage() {
   const navigate = useNavigate();
-  const [statusFilter, setStatusFilter] = useState<EventStatus | 'all'>('all');
+  const [statusFilter, setStatusFilter] = useRememberedState<EventStatus | 'all'>('statusFilter', 'all');
   const { items, loading, error, refetch } = useEvents(
     statusFilter === 'all' ? undefined : statusFilter
   );

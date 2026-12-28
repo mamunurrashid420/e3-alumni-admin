@@ -26,6 +26,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { useRememberedState } from '@/lib/backNavigation';
 
 const textareaClass =
   'flex w-full rounded-md border border-input bg-card px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
@@ -86,10 +87,10 @@ function TextInput({
 }
 
 export function TeachersListPage() {
-  const [status, setStatus] = useState<TeacherFilters['status']>();
-  const [alive, setAlive] = useState<TeacherFilters['alive']>();
-  const [searchInput, setSearchInput] = useState('');
-  const [search, setSearch] = useState('');
+  const [status, setStatus] = useRememberedState<TeacherFilters['status'] | undefined>('status', undefined);
+  const [alive, setAlive] = useRememberedState<TeacherFilters['alive'] | undefined>('alive', undefined);
+  const [searchInput, setSearchInput] = useRememberedState('searchInput', '');
+  const [search, setSearch] = useRememberedState('search', '');
   const { items, loading, error, refetch } = useTeachers({ status, alive, search });
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<Teacher | null>(null);
@@ -105,7 +106,7 @@ export function TeachersListPage() {
   useEffect(() => {
     const timer = window.setTimeout(() => setSearch(searchInput.trim()), 300);
     return () => window.clearTimeout(timer);
-  }, [searchInput]);
+  }, [searchInput, setSearch]);
 
   const filtered = search !== '' || status != null || alive != null;
 

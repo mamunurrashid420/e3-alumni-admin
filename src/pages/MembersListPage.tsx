@@ -37,17 +37,18 @@ import { formatDate } from '@/lib/format';
 import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
 import { Search, X, Pencil, UserMinus, UserCheck } from 'lucide-react';
+import { usePageInRange, useRememberedState } from '@/lib/backNavigation';
 
 export function MembersListPage() {
   const navigate = useNavigate();
-  const [searchQuery, setSearchQuery] = useState('');
-  const [primaryMemberType, setPrimaryMemberType] = useState<
+  const [searchQuery, setSearchQuery] = useRememberedState('searchQuery', '');
+  const [primaryMemberType, setPrimaryMemberType] = useRememberedState<
     MembershipType | undefined
-  >(undefined);
-  const [batchYear, setBatchYear] = useState<number | undefined>(undefined);
+  >('primaryMemberType', undefined);
+  const [batchYear, setBatchYear] = useRememberedState<number | undefined>('batchYear', undefined);
   const [batchYears, setBatchYears] = useState<number[]>([]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [currentPage, setCurrentPage] = useRememberedState('currentPage', 1);
+  const [debouncedSearch, setDebouncedSearch] = useRememberedState('debouncedSearch', '');
 
   useEffect(() => {
     apiClient
@@ -63,6 +64,9 @@ export function MembersListPage() {
       clearTimeout(timeoutRef.current);
     }
 
+    // Nothing typed since the last search, e.g. on coming Back: keep the page number.
+    if (searchQuery === debouncedSearch) return;
+
     timeoutRef.current = setTimeout(() => {
       setDebouncedSearch(searchQuery);
       setCurrentPage(1);
@@ -73,7 +77,7 @@ export function MembersListPage() {
         clearTimeout(timeoutRef.current);
       }
     };
-  }, [searchQuery]);
+  }, [searchQuery, debouncedSearch, setDebouncedSearch, setCurrentPage]);
 
   const { members, loading, error, pagination, refetch } = useMembers({
     search: debouncedSearch || undefined,
@@ -81,23 +85,24 @@ export function MembersListPage() {
     batchYear,
     page: currentPage,
   });
+  usePageInRange(currentPage, pagination?.last_page, setCurrentPage);
 
   const handleClearSearch = useCallback(() => {
     setSearchQuery('');
     setPrimaryMemberType(undefined);
     setBatchYear(undefined);
     setCurrentPage(1);
-  }, []);
+  }, [setSearchQuery, setPrimaryMemberType, setBatchYear, setCurrentPage]);
 
   const handleBatchYearChange = useCallback((value: string) => {
     setBatchYear(value === 'all' ? undefined : Number(value));
     setCurrentPage(1);
-  }, []);
+  }, [setBatchYear, setCurrentPage]);
 
   const handleFilterChange = useCallback((value: string) => {
     setPrimaryMemberType(value === 'all' ? undefined : (value as MembershipType));
     setCurrentPage(1);
-  }, []);
+  }, [setPrimaryMemberType, setCurrentPage]);
 
   const [togglingDisabledId, setTogglingDisabledId] = useState<number | null>(null);
 

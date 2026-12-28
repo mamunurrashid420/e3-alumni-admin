@@ -27,6 +27,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { usePageInRange, useRememberedState } from '@/lib/backNavigation';
 
 const PER_PAGE = 50;
 const textareaClass =
@@ -142,12 +143,12 @@ function loadBatchYears(onLoaded: (years: number[]) => void, attempt = 1) {
 }
 
 export function BatchStudentsListPage() {
-  const [batch, setBatch] = useState<number>();
-  const [source, setSource] = useState<BatchRowSource>();
-  const [condition, setCondition] = useState<BatchStudentFilters['condition']>();
-  const [searchInput, setSearchInput] = useState('');
-  const [search, setSearch] = useState('');
-  const [page, setPage] = useState(1);
+  const [batch, setBatch] = useRememberedState<number | undefined>('batch', undefined);
+  const [source, setSource] = useRememberedState<BatchRowSource | undefined>('source', undefined);
+  const [condition, setCondition] = useRememberedState<BatchStudentFilters['condition'] | undefined>('condition', undefined);
+  const [searchInput, setSearchInput] = useRememberedState('searchInput', '');
+  const [search, setSearch] = useRememberedState('search', '');
+  const [page, setPage] = useRememberedState('page', 1);
   const [years, setYears] = useState<number[]>([]);
   const { rows, meta, loading, error, refetch } = useBatchStudents({
     batch,
@@ -157,6 +158,7 @@ export function BatchStudentsListPage() {
     page,
     per_page: PER_PAGE,
   });
+  usePageInRange(page, meta?.last_page, setPage);
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<ExStudent | null>(null);
@@ -174,12 +176,14 @@ export function BatchStudentsListPage() {
   useEffect(() => loadBatchYears(setYears), []);
 
   useEffect(() => {
+    // Nothing typed since the last search, e.g. on coming Back: keep the page number.
+    if (searchInput.trim() === search) return;
     const timer = window.setTimeout(() => {
       setSearch(searchInput.trim());
       setPage(1);
     }, 300);
     return () => window.clearTimeout(timer);
-  }, [searchInput]);
+  }, [searchInput, search, setSearch, setPage]);
 
   const refresh = () => {
     refetch();

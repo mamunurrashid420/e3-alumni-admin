@@ -44,6 +44,7 @@ import { BLOOD_GROUPS, MEMBERSHIP_TYPE_LABELS, T_SHIRT_SIZES } from '@/lib/const
 import { formatDate } from '@/lib/format';
 import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
+import { useBackTo } from '@/lib/backNavigation';
 
 const emptyProfileForm = {
   name_bangla: '',
@@ -87,6 +88,7 @@ function profileToForm(p: MemberProfile | null): typeof emptyProfileForm {
 export function MemberDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const backToList = useBackTo('/members');
   const [member, setMember] = useState<Member | null>(null);
   const [loading, setLoading] = useState(true);
   const [resending, setResending] = useState(false);
@@ -331,7 +333,7 @@ export function MemberDetailPage() {
         </CardHeader>
         <CardContent>
           <div className="flex gap-2">
-            <Button onClick={() => navigate('/members')}>Back to List</Button>
+            <Button onClick={backToList}>Back to List</Button>
             <Button variant="outline" onClick={loadMember}>
               Retry
             </Button>
@@ -352,7 +354,7 @@ export function MemberDetailPage() {
             )}
           </div>
           <p className="text-muted-foreground mt-1">
-            <Link to="/members" className="text-primary hover:underline">
+            <Link to="/members" onClick={backToList} className="text-primary hover:underline">
               ← Back to members
             </Link>
           </p>

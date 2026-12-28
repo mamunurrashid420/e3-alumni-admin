@@ -44,14 +44,16 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Pagination } from '@/components/ui/pagination';
+import { usePageInRange, useRememberedState } from '@/lib/backNavigation';
 
 export function PaymentsListPage() {
-  const [statusFilter, setStatusFilter] = useState<PaymentStatus | undefined>();
-  const [currentPage, setCurrentPage] = useState(1);
+  const [statusFilter, setStatusFilter] = useRememberedState<PaymentStatus | undefined>('statusFilter', undefined);
+  const [currentPage, setCurrentPage] = useRememberedState('currentPage', 1);
   const { payments, loading, error, pagination, refetch } = usePayments(
     statusFilter,
     currentPage
   );
+  usePageInRange(currentPage, pagination?.last_page, setCurrentPage);
   const [actionLoading, setActionLoading] = useState<number | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [confirmDialog, setConfirmDialog] = useState<{

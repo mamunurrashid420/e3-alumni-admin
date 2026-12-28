@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useBloodDonors } from '@/hooks/useBloodDonors';
 import type { Member } from '@/types/api';
@@ -32,17 +32,21 @@ import { Pagination } from '@/components/ui/pagination';
 import { BLOOD_GROUPS } from '@/lib/constants';
 import { handleApiError } from '@/lib/errorHandler';
 import { Search, X, Droplets } from 'lucide-react';
+import { usePageInRange, useRememberedState } from '@/lib/backNavigation';
 
 export function BloodDonorsListPage() {
   const navigate = useNavigate();
-  const [searchQuery, setSearchQuery] = useState('');
-  const [bloodGroup, setBloodGroup] = useState<string | undefined>(undefined);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [searchQuery, setSearchQuery] = useRememberedState('searchQuery', '');
+  const [bloodGroup, setBloodGroup] = useRememberedState<string | undefined>('bloodGroup', undefined);
+  const [currentPage, setCurrentPage] = useRememberedState('currentPage', 1);
+  const [debouncedSearch, setDebouncedSearch] = useRememberedState('debouncedSearch', '');
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    // Nothing typed since the last search, e.g. on coming Back: keep the page number.
+    if (searchQuery === debouncedSearch) return;
+
     timeoutRef.current = setTimeout(() => {
       setDebouncedSearch(searchQuery);
       setCurrentPage(1);
@@ -50,24 +54,25 @@ export function BloodDonorsListPage() {
     return () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
-  }, [searchQuery]);
+  }, [searchQuery, debouncedSearch, setDebouncedSearch, setCurrentPage]);
 
   const { members, loading, error, pagination, refetch } = useBloodDonors({
     search: debouncedSearch || undefined,
     bloodGroup,
     page: currentPage,
   });
+  usePageInRange(currentPage, pagination?.last_page, setCurrentPage);
 
   const handleClearFilters = useCallback(() => {
     setSearchQuery('');
     setBloodGroup(undefined);
     setCurrentPage(1);
-  }, []);
+  }, [setSearchQuery, setBloodGroup, setCurrentPage]);
 
   const handleFilterByBloodGroup = useCallback((value: string) => {
     setBloodGroup(value === 'all' ? undefined : value);
     setCurrentPage(1);
-  }, []);
+  }, [setBloodGroup, setCurrentPage]);
 
   if (loading && members.length === 0) {
     return (

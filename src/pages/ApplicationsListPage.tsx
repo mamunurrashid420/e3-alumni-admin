@@ -48,14 +48,16 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { usePageInRange, useRememberedState } from '@/lib/backNavigation';
 
 export function ApplicationsListPage() {
-  const [statusFilter, setStatusFilter] = useState<ApplicationStatus | undefined>('PENDING');
-  const [currentPage, setCurrentPage] = useState(1);
+  const [statusFilter, setStatusFilter] = useRememberedState<ApplicationStatus | undefined>('statusFilter', 'PENDING');
+  const [currentPage, setCurrentPage] = useRememberedState('currentPage', 1);
   const { applications, loading, error, pagination, refetch } = useApplications(
     statusFilter,
     currentPage
   );
+  usePageInRange(currentPage, pagination?.last_page, setCurrentPage);
   const [actionLoading, setActionLoading] = useState<number | null>(null);
   const [rejecting, setRejecting] = useState<{ id: number; name: string } | null>(null);
   const [confirmDialog, setConfirmDialog] = useState<{

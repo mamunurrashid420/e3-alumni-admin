@@ -35,6 +35,7 @@ import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
 import { ArrowLeft, Trash2 } from 'lucide-react';
 import { PhotoViewer } from '@/components/PhotoViewer';
+import { useBackTo } from '@/lib/backNavigation';
 
 const STATUS_OPTIONS: EventStatus[] = ['draft', 'open', 'closed'];
 
@@ -47,6 +48,7 @@ function toLocalDatetime(iso: string): string {
 export function EditEventPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const backToList = useBackTo('/events');
   const eventId = id ? parseInt(id, 10) : null;
   const { event, loading, error, refetchEvent } = useEvent(eventId);
 
@@ -195,7 +197,7 @@ export function EditEventPage() {
       <Card>
         <CardContent className="pt-6">
           <p className="text-muted-foreground">Invalid event ID.</p>
-          <Button variant="link" onClick={() => navigate('/events')}>
+          <Button variant="link" onClick={backToList}>
             Back to events
           </Button>
         </CardContent>
@@ -223,7 +225,7 @@ export function EditEventPage() {
         </CardHeader>
         <CardContent>
           <Button onClick={() => refetchEvent()}>Retry</Button>
-          <Button variant="outline" className="ml-2" onClick={() => navigate('/events')}>
+          <Button variant="outline" className="ml-2" onClick={backToList}>
             Back to events
           </Button>
         </CardContent>
@@ -236,7 +238,7 @@ export function EditEventPage() {
       <Card>
         <CardContent className="pt-6">
           <p className="text-muted-foreground">Event not found.</p>
-          <Button variant="link" onClick={() => navigate('/events')}>
+          <Button variant="link" onClick={backToList}>
             Back to events
           </Button>
         </CardContent>
@@ -250,7 +252,7 @@ export function EditEventPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" onClick={() => navigate('/events')}>
+          <Button variant="ghost" size="icon" onClick={backToList}>
             <ArrowLeft className="w-4 h-4" />
           </Button>
           <h1 className="text-2xl xl:text-3xl font-bold">Edit Event</h1>
@@ -417,7 +419,7 @@ export function EditEventPage() {
               <Button type="submit" disabled={submitting}>
                 {submitting ? 'Saving...' : 'Save changes'}
               </Button>
-              <Button type="button" variant="outline" onClick={() => navigate('/events')}>
+              <Button type="button" variant="outline" onClick={backToList}>
                 Cancel
               </Button>
               <Button

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { FilePreview } from '@/components/FilePreview';
 import { EditApplicationForm } from '@/components/applications/EditApplicationForm';
 import { ApplicantMessagesCard } from '@/components/applications/ApplicantMessagesCard';
@@ -36,10 +36,11 @@ import {
 import { formatDate, formatCurrency, formatPhoneNumber } from '@/lib/format';
 import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
+import { useBackTo } from '@/lib/backNavigation';
 
 export function ApplicationDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
+  const backToList = useBackTo('/applications');
   const [application, setApplication] = useState<MembershipApplication | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -167,7 +168,7 @@ export function ApplicationDetailPage() {
         </CardHeader>
         <CardContent>
           <div className="flex gap-2">
-            <Button onClick={() => navigate('/applications')}>Back to List</Button>
+            <Button onClick={backToList}>Back to List</Button>
             <Button variant="outline" onClick={loadApplication}>
               Retry
             </Button>
@@ -183,7 +184,7 @@ export function ApplicationDetailPage() {
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Application #{application.id}</h1>
           <p className="text-muted-foreground mt-1">
-            <Link to="/applications" className="text-primary hover:underline">
+            <Link to="/applications" onClick={backToList} className="text-primary hover:underline">
               ← Back to applications
             </Link>
           </p>

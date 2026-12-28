@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Header } from './Header';
 import { Sidebar } from './Sidebar';
+import { useScrollPosition } from '@/lib/backNavigation';
 
 export function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  useScrollPosition();
 
   return (
     <div className="min-h-screen bg-background">

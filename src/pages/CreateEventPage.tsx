@@ -25,6 +25,7 @@ import {
 import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
 import { ArrowLeft } from 'lucide-react';
+import { useBackTo } from '@/lib/backNavigation';
 
 const STATUS_OPTIONS: EventStatus[] = ['draft', 'open'];
 
@@ -36,6 +37,7 @@ function toLocalDatetime(iso: string): string {
 
 export function CreateEventPage() {
   const navigate = useNavigate();
+  const backToList = useBackTo('/events');
   const now = new Date();
   const defaultEventAt = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
   const defaultRegOpens = new Date(now.getTime() + 24 * 60 * 60 * 1000);
@@ -93,7 +95,7 @@ export function CreateEventPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon" onClick={() => navigate('/events')}>
+        <Button variant="ghost" size="icon" onClick={backToList}>
           <ArrowLeft className="w-4 h-4" />
         </Button>
         <h1 className="text-2xl xl:text-3xl font-bold">New Event</h1>
@@ -224,7 +226,7 @@ export function CreateEventPage() {
               <Button type="submit" disabled={submitting}>
                 {submitting ? 'Creating...' : 'Create event'}
               </Button>
-              <Button type="button" variant="outline" onClick={() => navigate('/events')}>
+              <Button type="button" variant="outline" onClick={backToList}>
                 Cancel
               </Button>
             </div>

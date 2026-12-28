@@ -51,16 +51,18 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Pagination } from '@/components/ui/pagination';
+import { usePageInRange, useRememberedState } from '@/lib/backNavigation';
 
 export function SelfDeclarationsListPage() {
-  const [statusFilter, setStatusFilter] = useState<SelfDeclarationStatus | undefined>();
-  const [currentPage, setCurrentPage] = useState(1);
+  const [statusFilter, setStatusFilter] = useRememberedState<SelfDeclarationStatus | undefined>('statusFilter', undefined);
+  const [currentPage, setCurrentPage] = useRememberedState('currentPage', 1);
   const { terms, currentTerm, loading: termsLoading } = useCommitteeTerms();
   // undefined = not picked yet (defaults to the current term); null = all terms
-  const [pickedTermId, setPickedTermId] = useState<number | null | undefined>(undefined);
+  const [pickedTermId, setPickedTermId] = useRememberedState<number | null | undefined>('pickedTermId', undefined);
   const termId = pickedTermId === undefined ? currentTerm?.id ?? null : pickedTermId;
   const { selfDeclarations, loading, error, pagination, refetch } =
     useSelfDeclarations(statusFilter, currentPage, termId, !termsLoading);
+  usePageInRange(currentPage, pagination?.last_page, setCurrentPage);
   const [actionLoading, setActionLoading] = useState<number | null>(null);
   const [confirmDialog, setConfirmDialog] = useState<{
     open: boolean;

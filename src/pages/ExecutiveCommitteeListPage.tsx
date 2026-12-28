@@ -53,6 +53,7 @@ import { formatDate } from '@/lib/format';
 import { SIGNATORY_POSTS, hasEnded } from '@/lib/committeeTerms';
 import { getValidationErrors, handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
+import { useRememberedState } from '@/lib/backNavigation';
 
 interface LinkedAccount {
   id: number;
@@ -88,7 +89,7 @@ function emptyForm(term: CommitteeTerm | null): FormState {
 
 export function ExecutiveCommitteeListPage() {
   const { terms, currentTerm, loading: termsLoading } = useCommitteeTerms();
-  const [pickedTermId, setPickedTermId] = useState<number | null>(null);
+  const [pickedTermId, setPickedTermId] = useRememberedState<number | null>('pickedTermId', null);
   const termId = pickedTermId ?? currentTerm?.id ?? null;
   const term = terms.find((t) => t.id === termId) ?? null;
   const { items, loading, error, refetch } = useExecutiveCommittee(termId);

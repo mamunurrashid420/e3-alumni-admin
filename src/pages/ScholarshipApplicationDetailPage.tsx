@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { apiClient } from '@/api/client';
 import type { ScholarshipApplication } from '@/types/api';
 import { Button } from '@/components/ui/button';
@@ -29,12 +29,13 @@ import { formatDmy, formatRollNumber } from '@/lib/admitCardDefaults';
 import { generateAdmitCard } from '@/lib/admitCardGenerator';
 import { generateScholarshipCertificate } from '@/lib/scholarshipCertificateGenerator';
 import { MarkWinnerDialog } from '@/components/scholarship/MarkWinnerDialog';
+import { useBackTo } from '@/lib/backNavigation';
 
 const GENDER_LABELS = { MALE: 'Male', FEMALE: 'Female', OTHER: 'Other' } as const;
 
 export function ScholarshipApplicationDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
+  const backToList = useBackTo('/scholarship-applications');
   const [application, setApplication] = useState<ScholarshipApplication | null>(
     null
   );
@@ -202,7 +203,7 @@ export function ScholarshipApplicationDetailPage() {
         </CardHeader>
         <CardContent>
           <div className="flex gap-2">
-            <Button onClick={() => navigate('/scholarship-applications')}>
+            <Button onClick={backToList}>
               Back to List
             </Button>
             <Button variant="outline" onClick={loadApplication}>
@@ -230,6 +231,7 @@ export function ScholarshipApplicationDetailPage() {
           <p className="text-muted-foreground mt-1">
             <Link
               to="/scholarship-applications"
+              onClick={backToList}
               className="text-primary hover:underline"
             >
               ← Back to applications

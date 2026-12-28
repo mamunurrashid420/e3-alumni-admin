@@ -43,6 +43,7 @@ import {
 } from '@/components/ui/card';
 import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
+import { useRememberedState } from '@/lib/backNavigation';
 
 const emptyForm = {
   name: '',
@@ -55,7 +56,7 @@ type FormState = typeof emptyForm;
 
 export function AdvisoryBodyListPage() {
   const { terms, currentTerm, loading: termsLoading } = useCommitteeTerms();
-  const [pickedTermId, setPickedTermId] = useState<number | null>(null);
+  const [pickedTermId, setPickedTermId] = useRememberedState<number | null>('pickedTermId', null);
   const termId = pickedTermId ?? currentTerm?.id ?? null;
   const { items, loading, error, refetch } = useAdvisoryBody(termId);
   const [dialogOpen, setDialogOpen] = useState(false);

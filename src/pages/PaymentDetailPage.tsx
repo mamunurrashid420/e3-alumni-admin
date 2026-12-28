@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { apiClient } from '@/api/client';
 import type { Payment } from '@/types/api';
 import { Button } from '@/components/ui/button';
@@ -29,10 +29,11 @@ import { formatDate, formatCurrency } from '@/lib/format';
 import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
 import { AuthenticatedImage } from '@/components/AuthenticatedImage';
+import { useBackTo } from '@/lib/backNavigation';
 
 export function PaymentDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
+  const backToList = useBackTo('/payments');
   const [payment, setPayment] = useState<Payment | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -180,7 +181,7 @@ export function PaymentDetailPage() {
         </CardHeader>
         <CardContent>
           <div className="flex gap-2">
-            <Button onClick={() => navigate('/payments')}>Back to List</Button>
+            <Button onClick={backToList}>Back to List</Button>
             <Button variant="outline" onClick={loadPayment}>
               Retry
             </Button>
@@ -196,7 +197,7 @@ export function PaymentDetailPage() {
         <div>
           <h1 className="text-2xl xl:text-3xl font-bold">Payment #{payment.id}</h1>
           <p className="text-muted-foreground mt-1">
-            <Link to="/payments" className="text-primary hover:underline">
+            <Link to="/payments" onClick={backToList} className="text-primary hover:underline">
               ← Back to payments
             </Link>
           </p>

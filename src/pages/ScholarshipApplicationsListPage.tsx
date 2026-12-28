@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useScholarshipApplications } from '@/hooks/useScholarshipApplications';
 import type { ScholarshipApplicationStatus } from '@/types/api';
@@ -32,6 +31,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Pagination } from '@/components/ui/pagination';
+import { usePageInRange, useRememberedState } from '@/lib/backNavigation';
 
 const SCHOLARSHIP_STATUSES: ScholarshipApplicationStatus[] = [
   'PENDING',
@@ -40,10 +40,10 @@ const SCHOLARSHIP_STATUSES: ScholarshipApplicationStatus[] = [
 ];
 
 export function ScholarshipApplicationsListPage() {
-  const [statusFilter, setStatusFilter] = useState<
+  const [statusFilter, setStatusFilter] = useRememberedState<
     ScholarshipApplicationStatus | undefined
-  >('PENDING');
-  const [currentPage, setCurrentPage] = useState(1);
+  >('statusFilter', 'PENDING');
+  const [currentPage, setCurrentPage] = useRememberedState('currentPage', 1);
   const {
     applications,
     loading,
@@ -51,6 +51,7 @@ export function ScholarshipApplicationsListPage() {
     pagination,
     refetch,
   } = useScholarshipApplications(statusFilter, undefined, currentPage);
+  usePageInRange(currentPage, pagination?.last_page, setCurrentPage);
 
   const getStatusBadgeVariant = (status: ScholarshipApplicationStatus) => {
     switch (status) {
