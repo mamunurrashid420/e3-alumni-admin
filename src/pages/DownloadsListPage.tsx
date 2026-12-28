@@ -89,7 +89,7 @@ export function DownloadsListPage() {
           sort_order: form.sort_order,
           file: file ?? undefined,
         });
-        toast.success('Download updated');
+        toast.success('Notification updated');
       } else {
         if (!file) {
           toast.error('Please select a file');
@@ -102,7 +102,7 @@ export function DownloadsListPage() {
           sort_order: form.sort_order,
           file,
         });
-        toast.success('Download added');
+        toast.success('Notification added');
       }
       setDialogOpen(false);
       refetch();
@@ -118,7 +118,7 @@ export function DownloadsListPage() {
     setDeleteLoading(true);
     try {
       await apiClient.deleteDownload(deleteId);
-      toast.success('Download removed');
+      toast.success('Notification removed');
       setDeleteId(null);
       refetch();
     } catch (err) {
@@ -157,26 +157,26 @@ export function DownloadsListPage() {
     <div className="space-y-4 lg:space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl xl:text-3xl font-bold">Downloads</h1>
-          <p className="text-sm lg:text-base text-muted-foreground mt-1">Manage downloadable files for the frontend</p>
+          <h1 className="text-2xl xl:text-3xl font-bold">Notification</h1>
+          <p className="text-sm lg:text-base text-muted-foreground mt-1">Manage the files on the website's Notification page</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <ExportExcelButton
             endpoint={endpoints.exports.downloads}
-            filePrefix="downloads"
+            filePrefix="notifications"
           />
-          <Button onClick={openAdd}>Add Download</Button>
+          <Button onClick={openAdd}>Add Notification</Button>
         </div>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Downloads</CardTitle>
+          <CardTitle>Notification</CardTitle>
           <CardDescription>{items.length} file(s)</CardDescription>
         </CardHeader>
         <CardContent>
           {items.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground">No downloads yet</div>
+            <div className="text-center py-8 text-muted-foreground">No notifications yet</div>
           ) : (
             <div className="rounded-md border">
               <Table>
@@ -238,7 +238,7 @@ export function DownloadsListPage() {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{editing ? 'Edit Download' : 'Add Download'}</DialogTitle>
+            <DialogTitle>{editing ? 'Edit Notification' : 'Add Notification'}</DialogTitle>
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
@@ -298,9 +298,9 @@ export function DownloadsListPage() {
       <AlertDialog open={deleteId != null} onOpenChange={(open) => !open && setDeleteId(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete download</AlertDialogTitle>
+            <AlertDialogTitle>Delete notification</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to remove this download? This cannot be undone.
+              Are you sure you want to remove this notification? This cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

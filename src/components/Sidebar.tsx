@@ -196,7 +196,7 @@ function SidebarNav({ onLinkClick }: { onLinkClick?: () => void }) {
         onClick={onLinkClick}
       >
         <Download className="h-[18px] w-[18px] shrink-0" />
-        <span>Downloads</span>
+        <span>Notification</span>
       </NavLink>
       <NavLink
         to="/gallery"
