@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import logo from '@/assets/logo.jpg';
-import { Bullet, Fill, SignatureBlock, Watermark } from '@/components/print/PrintBits';
+import { Bullet, Fill, LogoWatermark, SignatureBlock } from '@/components/print/PrintBits';
 import { formatDmy, formatRollNumber } from '@/lib/admitCardDefaults';
 import { A4_HEIGHT_PX, A4_WIDTH_PX } from '@/lib/pdfFromElement';
 import type { AdmitCardData } from '@/types/api';
@@ -76,7 +76,7 @@ export function AdmitCard({ card }: { card: AdmitCardData }) {
         lineHeight: 1.35,
       }}
     >
-      <Watermark />
+      <LogoWatermark src={logo} />
       <div
         ref={contentRef}
         style={{

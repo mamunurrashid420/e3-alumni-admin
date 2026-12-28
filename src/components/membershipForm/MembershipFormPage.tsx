@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import logo from '@/assets/logo.jpg';
-import { Watermark } from '@/components/print/PrintBits';
+import { LogoWatermark } from '@/components/print/PrintBits';
 import { A4_HEIGHT_PX, A4_WIDTH_PX } from '@/lib/pdfFromElement';
 import type { RegistrationFormData } from '@/types/api';
 
@@ -159,7 +159,7 @@ export function MembershipFormPage({ form }: { form: RegistrationFormData }) {
         lineHeight: 1.3,
       }}
     >
-      <Watermark />
+      <LogoWatermark src={logo} />
       <div
         style={{
           position: 'relative',

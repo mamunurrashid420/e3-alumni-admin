@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import logo from '@/assets/logo.jpg';
-import { Watermark } from '@/components/print/PrintBits';
+import { LogoWatermark } from '@/components/print/PrintBits';
 import { A4_HEIGHT_PX, A4_WIDTH_PX } from '@/lib/pdfFromElement';
 import type { SelfDeclarationFormData } from '@/types/api';
 
@@ -78,7 +78,7 @@ export function SelfDeclarationFormPage({ form }: { form: SelfDeclarationFormDat
         lineHeight: 1.75,
       }}
     >
-      <Watermark />
+      <LogoWatermark src={logo} />
       <div
         style={{
           position: 'relative',

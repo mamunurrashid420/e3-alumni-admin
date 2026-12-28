@@ -1,5 +1,5 @@
 import logo from '@/assets/logo.jpg';
-import { Bullet, Fill, SignatureBlock, Watermark } from '@/components/print/PrintBits';
+import { Bullet, Fill, LogoWatermark, SignatureBlock } from '@/components/print/PrintBits';
 import { formatEventCardDate, formatRegistrationNo } from '@/lib/eventCard';
 import { A4_HEIGHT_PX, A4_WIDTH_PX } from '@/lib/pdfFromElement';
 import type { EventCardData } from '@/types/api';
@@ -39,7 +39,7 @@ export function EventCard({ card }: { card: EventCardData }) {
         lineHeight: 1.4,
       }}
     >
-      <Watermark />
+      <LogoWatermark src={logo} />
       <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', height: '100%' }}>
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 16 }}>

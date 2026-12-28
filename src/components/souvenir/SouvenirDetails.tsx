@@ -1,5 +1,5 @@
 import logo from '@/assets/logo.jpg';
-import { Watermark } from '@/components/print/PrintBits';
+import { LogoWatermark } from '@/components/print/PrintBits';
 import { A4_HEIGHT_PX, A4_WIDTH_PX } from '@/lib/pdfFromElement';
 import { souvenirFields } from '@/lib/souvenir';
 import type { EventRegistration } from '@/types/api';
@@ -30,7 +30,7 @@ export function SouvenirDetails({ reg, eventTitle }: { reg: EventRegistration; e
         lineHeight: 1.4,
       }}
     >
-      <Watermark />
+      <LogoWatermark src={logo} />
       <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', height: '100%' }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 16 }}>
           <img src={logo} alt="" style={{ width: 96, height: 96, objectFit: 'contain', flexShrink: 0 }} />

@@ -32,8 +32,8 @@ export function Fill({ value, minWidth = 160, style }: { value: ReactNode; minWi
   );
 }
 
-/** Large light-grey diagonal "JSSAA" behind the page content. */
-export function Watermark() {
+/** The association's logo, large and faint, behind the page content. */
+export function LogoWatermark({ src }: { src: string }) {
   return (
     <div
       aria-hidden
@@ -43,22 +43,14 @@ export function Watermark() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
+        // A little above the middle, so the white box around a signature near the foot does not cut into it.
+        paddingBottom: 100,
         pointerEvents: 'none',
         zIndex: 0,
       }}
     >
-      <span
-        style={{
-          transform: 'rotate(-50deg)',
-          fontSize: 175,
-          fontWeight: 900,
-          letterSpacing: 12,
-          color: '#e6e6e6',
-          fontFamily: 'Arial, Helvetica, sans-serif',
-        }}
-      >
-        JSSAA
-      </span>
+      {/* Rounded to hide the grey corners of the square logo file. */}
+      <img src={src} alt="" style={{ display: 'block', width: 540, height: 549, borderRadius: '50%', opacity: 0.12 }} />
     </div>
   );
 }
