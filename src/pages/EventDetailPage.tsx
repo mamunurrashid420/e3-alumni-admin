@@ -126,6 +126,8 @@ export function EventDetailPage() {
     );
   }
 
+  const teamLabel = event?.team_label || 'Team';
+
   if (!event) {
     return (
       <Card>
@@ -281,16 +283,18 @@ export function EventDetailPage() {
           ) : (
             <>
               <div className="rounded-md border overflow-x-auto max-w-full">
-                <Table className="table-fixed min-w-[1000px]">
+                <Table className="table-fixed min-w-[1360px]">
                   <TableHeader>
                     <TableRow>
+                      <TableHead className="w-[64px] min-w-0">Photo</TableHead>
                       <TableHead className="w-[9%] min-w-0">Name</TableHead>
+                      <TableHead className="w-[8%] min-w-0">Type</TableHead>
                       <TableHead className="w-[7%] min-w-0">Member ID</TableHead>
                       <TableHead className="w-[11%] min-w-0">Email</TableHead>
                       <TableHead className="w-[8%] min-w-0">Phone</TableHead>
                       <TableHead className="w-[11%] min-w-0">Permanent address</TableHead>
                       <TableHead className="w-[6%] min-w-0">
-                        {event.is_competition ? 'Team / Institute' : 'SSC/JSC batch'}
+                        {event.is_competition ? teamLabel : 'SSC/JSC batch'}
                       </TableHead>
                       <TableHead className="w-[8%] min-w-0">Fees</TableHead>
                       <TableHead className="w-[9%] min-w-0">Guest details</TableHead>
@@ -315,8 +319,20 @@ export function EventDetailPage() {
                           className="cursor-pointer hover:bg-muted/50"
                           onClick={() => setSelectedRegistration(reg)}
                         >
+                          <TableCell className="min-w-0" onClick={(e) => e.stopPropagation()}>
+                            {reg.photo_url ? (
+                              <FileThumbnail src={reg.photo_url} alt={`Photo of ${name}`}>
+                                —
+                              </FileThumbnail>
+                            ) : (
+                              '—'
+                            )}
+                          </TableCell>
                           <TableCell className="min-w-0 truncate" title={name}>
                             {name}
+                          </TableCell>
+                          <TableCell className="min-w-0 truncate" title={reg.participant_type}>
+                            {reg.participant_type}
                           </TableCell>
                           <TableCell className="min-w-0 truncate" title={reg.user?.member_id ?? undefined}>
                             {reg.user?.member_id ?? '—'}
@@ -433,7 +449,11 @@ export function EventDetailPage() {
           </DialogHeader>
           {selectedRegistration && (
             <>
-              <RegistrationDetailContent reg={selectedRegistration} isCompetition={event.is_competition} />
+              <RegistrationDetailContent
+                reg={selectedRegistration}
+                isCompetition={event.is_competition}
+                teamLabel={teamLabel}
+              />
               <div className="flex justify-end pt-2">
                 <Button
                   variant="outline"
@@ -472,16 +492,20 @@ export function EventDetailPage() {
 function RegistrationDetailContent({
   reg,
   isCompetition,
+  teamLabel,
 }: {
   reg: EventRegistration;
   isCompetition: boolean;
+  teamLabel: string;
 }) {
   const name = reg.name ?? reg.user?.name ?? '—';
   const email = reg.email ?? reg.user?.email ?? '—';
   const phone = reg.phone ?? reg.user?.phone ?? '—';
   return (
     <dl className="grid gap-3 text-sm sm:grid-cols-[auto_1fr]">
-      <DetailRow label="Name" value={name} />
+      <DetailRow label="Photo" value={<Photo src={reg.photo_url} alt={`Photo of ${name}`} />} />
+      <DetailRow label="Registered as" value={reg.participant_type} />
+      <DetailRow label={isCompetition ? `Name (${teamLabel} leader)` : 'Name'} value={name} />
       <DetailRow label="Member ID" value={reg.user?.member_id ?? '—'} />
       <DetailRow label="Email" value={email} />
       <DetailRow label="Phone" value={phone} />
@@ -498,13 +522,43 @@ function RegistrationDetailContent({
         <DetailRow label="Institute / Workplace" value={reg.workplace ?? '—'} />
       )}
       {(isCompetition || reg.team_name) && (
-        <DetailRow label="Team / Institute name" value={reg.team_name ?? '—'} />
+        <DetailRow label={`${teamLabel} name`} value={reg.team_name ?? '—'} />
+      )}
+      {(isCompetition || reg.institute_name) && (
+        <DetailRow label="Institute" value={reg.institute_name ?? '—'} />
       )}
       {(isCompetition || reg.team_member_count != null) && (
         <DetailRow
-          label="Total team members"
+          label="People, with the leader"
           value={reg.team_member_count != null ? String(reg.team_member_count) : '—'}
         />
+      )}
+      {reg.team_members && reg.team_members.length > 0 && (
+        <DetailRow
+          label={`${teamLabel} members`}
+          value={
+            <ol className="list-decimal space-y-1 pl-5" start={2}>
+              {reg.team_members.map((member, i) => (
+                <li key={i}>
+                  {[
+                    member.name,
+                    member.phone,
+                    member.father_name && `Father: ${member.father_name}`,
+                    member.email,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </li>
+              ))}
+            </ol>
+          }
+        />
+      )}
+      {(isCompetition || reg.team_photo_url) && (
+        <DetailRow label={`${teamLabel} photo`} value={<Photo src={reg.team_photo_url} alt={`${teamLabel} photo`} />} />
+      )}
+      {(isCompetition || reg.institute_photo_url) && (
+        <DetailRow label="Institute photo" value={<Photo src={reg.institute_photo_url} alt="Institute photo" />} />
       )}
       <DetailRow
         label="Fees"
@@ -535,6 +589,10 @@ function RegistrationDetailContent({
       <DetailRow label="Registered at" value={formatDateTime(reg.registered_at)} />
     </dl>
   );
+}
+
+function Photo({ src, alt }: { src: string | null; alt: string }) {
+  return src ? <FilePreview src={src} alt={alt} className="max-h-48 max-w-[min(16rem,100%)]" /> : <>—</>;
 }
 
 function DetailRow({

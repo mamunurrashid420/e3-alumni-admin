@@ -874,6 +874,8 @@ export interface EventFee {
   type: EventFeeType;
   name: string;
   amount: number;
+  /** This participant type must give an SSC/JSC batch (gatherings only). */
+  needs_batch: boolean;
 }
 
 /** A fee row as edited in the admin form (amount kept as typed). */
@@ -882,6 +884,7 @@ export interface EventFeeInput {
   type: EventFeeType;
   name: string;
   amount: string;
+  needs_batch: boolean;
 }
 
 export interface Event {
@@ -900,6 +903,8 @@ export interface Event {
   kind: EventKind;
   kind_label: string;
   is_competition: boolean;
+  /** What this event calls a team (e.g. House); null means Team. */
+  team_label: string | null;
   fees: EventFee[];
   photos?: EventPhoto[];
   registration_count?: number;
@@ -932,7 +937,8 @@ export interface EventCardData {
   ssc_jsc: string | null;
   /** Null for guests (registrations not linked to a member account). */
   member_id: string | null;
-  /** Member profile photo as a data URL; null for guests or when missing. */
+  participant_type: string;
+  /** The photo sent with the registration, else the member's profile photo, as a data URL; null when missing. */
   photo: string | null;
   event: { id: number; heading: string; location: string | null; event_at: string };
   signatories: {
@@ -949,10 +955,21 @@ export interface EventRegistrationFeeLine {
   subtotal: number;
 }
 
+/** A person in a competition team besides the leader (the registrant). */
+export interface EventTeamMember {
+  name: string;
+  phone: string;
+  father_name: string | null;
+  email: string | null;
+}
+
 export interface EventRegistration {
   id: number;
   event_id: number;
   user_id: number | null;
+  /** What they registered as: Member, or one of the event's participant types. */
+  participant_type: string;
+  photo_url: string | null;
   name: string | null;
   phone: string | null;
   address: string | null;
@@ -963,7 +980,12 @@ export interface EventRegistration {
   gender: string | null;
   occupation: string | null;
   team_name: string | null;
+  institute_name: string | null;
+  /** Everyone in the team, leader included. */
   team_member_count: number | null;
+  team_members?: EventTeamMember[];
+  team_photo_url: string | null;
+  institute_photo_url: string | null;
   fees?: EventRegistrationFeeLine[];
   registered_at: string;
   notes: string | null;

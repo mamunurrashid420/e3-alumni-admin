@@ -71,7 +71,7 @@ export function EventCard({ card }: { card: EventCardData }) {
         <div style={{ textAlign: 'center', fontWeight: 700, fontSize: 19, marginTop: 30 }}>PARTICIPANT DETAILS</div>
         <div style={{ marginTop: 12, fontSize: 15.5 }}>
           <Detail label="Participant Name" value={card.name} minWidth={480} />
-          <Detail label="Membership No" value={card.member_id ?? 'Guest'} />
+          <Detail label="Membership No" value={card.member_id ?? card.participant_type} />
           <Detail label="SSC BATCH" value={card.ssc_jsc} minWidth={480} />
           <Detail label="Father's Name" value={card.father_name} minWidth={480} />
           <Detail label="Gender" value={gender} minWidth={200} />

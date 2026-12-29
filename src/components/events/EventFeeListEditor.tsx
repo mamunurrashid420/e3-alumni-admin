@@ -10,8 +10,9 @@ interface EventFeeListEditorProps {
 }
 
 /**
- * Member and Guest rows (amount only, never removed) followed by the admin's extra rows
- * (name + amount, removable and reorderable). Row order is the order the public form shows.
+ * Member and Guest rows (amount only, never removed) followed by the admin's participant types
+ * (name, amount and whether a batch is asked; removable and reorderable). The public form's
+ * dropdown shows them in this order.
  */
 export function EventFeeListEditor({ value, onChange }: EventFeeListEditorProps) {
   const update = (index: number, patch: Partial<EventFeeInput>) => {
@@ -29,11 +30,17 @@ export function EventFeeListEditor({ value, onChange }: EventFeeListEditorProps)
   return (
     <div className="space-y-3">
       <div>
-        <Label>Event fees *</Label>
+        <Label>Participant types and fees *</Label>
         <p className="text-xs text-muted-foreground">
-          Logged-in members pay the Member fee for themselves. Anyone else pays the Guest fee for
-          themselves. Every other person they bring is counted on one of these rows.
+          Logged-in members pay the Member fee. Everyone else chooses one of the types you add here
+          and pays its fee. The Guest fee is charged for each person someone brings along. Tick
+          Batch if that type must give an SSC/JSC batch (gatherings only).
         </p>
+        {firstExtra === -1 && (
+          <p className="mt-1 text-xs font-medium text-destructive">
+            With no participant types, only members can register.
+          </p>
+        )}
       </div>
       {value.map((fee, index) => {
         const isExtra = fee.type === 'extra';
@@ -41,10 +48,10 @@ export function EventFeeListEditor({ value, onChange }: EventFeeListEditorProps)
           <div key={fee.id ?? `${fee.type}-${index}`} className="flex items-center gap-2">
             {isExtra ? (
               <Input
-                aria-label="Fee row name"
+                aria-label="Participant type name"
                 value={fee.name}
                 maxLength={100}
-                placeholder="e.g. Ex-student, Child (under 3)"
+                placeholder="e.g. Ex-student, Teacher"
                 onChange={(e) => update(index, { name: e.target.value })}
                 className="flex-1"
               />
@@ -63,7 +70,16 @@ export function EventFeeListEditor({ value, onChange }: EventFeeListEditorProps)
               required
             />
             {isExtra ? (
-              <div className="flex gap-1">
+              <div className="flex w-[12rem] items-center gap-1">
+                <label className="mr-1 flex items-center gap-1.5 text-sm">
+                  <input
+                    type="checkbox"
+                    aria-label={`${fee.name || 'Participant type'} needs a batch`}
+                    checked={fee.needs_batch}
+                    onChange={(e) => update(index, { needs_batch: e.target.checked })}
+                  />
+                  Batch
+                </label>
                 <Button type="button" variant="ghost" size="icon" aria-label="Move up"
                   disabled={index === firstExtra} onClick={() => move(index, -1)}>
                   <ArrowUp className="w-4 h-4" />
@@ -72,13 +88,13 @@ export function EventFeeListEditor({ value, onChange }: EventFeeListEditorProps)
                   disabled={index === value.length - 1} onClick={() => move(index, 1)}>
                   <ArrowDown className="w-4 h-4" />
                 </Button>
-                <Button type="button" variant="ghost" size="icon" aria-label="Remove fee row"
+                <Button type="button" variant="ghost" size="icon" aria-label="Remove participant type"
                   onClick={() => remove(index)}>
                   <Trash2 className="w-4 h-4" />
                 </Button>
               </div>
             ) : (
-              <div className="w-[7.5rem]" />
+              <div className="w-[12rem]" />
             )}
           </div>
         );
@@ -87,10 +103,10 @@ export function EventFeeListEditor({ value, onChange }: EventFeeListEditorProps)
         type="button"
         variant="outline"
         size="sm"
-        onClick={() => onChange([...value, { type: 'extra', name: '', amount: '' }])}
+        onClick={() => onChange([...value, { type: 'extra', name: '', amount: '', needs_batch: false }])}
       >
         <Plus className="w-4 h-4 mr-1" />
-        Add fee row
+        Add participant type
       </Button>
     </div>
   );

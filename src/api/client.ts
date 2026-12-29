@@ -93,6 +93,7 @@ function appendFees(form: FormData, fees: EventFeeInput[]): void {
     form.append(`fees[${i}][type]`, fee.type);
     form.append(`fees[${i}][name]`, fee.name);
     form.append(`fees[${i}][amount]`, fee.amount.trim());
+    form.append(`fees[${i}][needs_batch]`, fee.needs_batch ? '1' : '0');
   });
 }
 
@@ -1190,6 +1191,7 @@ class ApiClient {
     status: EventStatus;
     cover_photo?: File | null;
     kind: EventKind;
+    team_label?: string;
     fees: EventFeeInput[];
   }): Promise<EventDetailResponse> {
     const form = new FormData();
@@ -1204,6 +1206,7 @@ class ApiClient {
     form.append('status', data.status);
     if (data.cover_photo) form.append('cover_photo', data.cover_photo);
     form.append('kind', data.kind);
+    if (data.team_label !== undefined) form.append('team_label', data.team_label);
     appendFees(form, data.fees);
     const response = await this.client.post<EventDetailResponse>(
       endpoints.events,
@@ -1227,6 +1230,8 @@ class ApiClient {
       status?: EventStatus;
       cover_photo?: File | null;
       kind?: EventKind;
+      /** An empty string clears it. */
+      team_label?: string;
       fees?: EventFeeInput[];
       photos?: File[];
     }
@@ -1244,6 +1249,7 @@ class ApiClient {
     if (data.status != null) form.append('status', data.status);
     if (data.cover_photo) form.append('cover_photo', data.cover_photo);
     if (data.kind != null) form.append('kind', data.kind);
+    if (data.team_label !== undefined) form.append('team_label', data.team_label);
     if (data.fees) appendFees(form, data.fees);
     if (data.photos?.length) {
       data.photos.forEach((file) => form.append('photos[]', file));

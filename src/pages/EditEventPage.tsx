@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useEvent } from '@/hooks/useEvent';
 import { apiClient } from '@/api/client';
 import type { EventFeeInput, EventKind, EventStatus } from '@/types/api';
+import { TeamLabelField } from '@/components/events/TeamLabelField';
 import { EventFeeListEditor } from '@/components/events/EventFeeListEditor';
 import { feeListError, toFeeInputs } from '@/lib/eventFees';
 import { EventKindSelect } from '@/components/events/EventKindSelect';
@@ -62,6 +63,7 @@ export function EditEventPage() {
   const [registrationClosesAt, setRegistrationClosesAt] = useState('');
   const [status, setStatus] = useState<EventStatus>('draft');
   const [kind, setKind] = useState<EventKind | ''>('');
+  const [teamLabel, setTeamLabel] = useState('');
   const [fees, setFees] = useState<EventFeeInput[]>([]);
   const [coverPhoto, setCoverPhoto] = useState<File | null>(null);
   const [coverPhotoPreview, setCoverPhotoPreview] = useState<string | null>(null);
@@ -89,6 +91,7 @@ export function EditEventPage() {
       setRegistrationClosesAt(toLocalDatetime(event.registration_closes_at));
       setStatus(event.status);
       setKind(event.kind);
+      setTeamLabel(event.team_label ?? '');
       setFees(toFeeInputs(event.fees));
     }
   }, [event]);
@@ -132,6 +135,7 @@ export function EditEventPage() {
         status,
         cover_photo: coverPhoto ?? undefined,
         kind,
+        team_label: teamLabel.trim(),
         fees,
       });
       toast.success('Event updated');
@@ -375,6 +379,7 @@ export function EditEventPage() {
               </Select>
             </div>
             <EventKindSelect value={kind} onChange={setKind} />
+            <TeamLabelField kind={kind} value={teamLabel} onChange={setTeamLabel} />
             <EventFeeListEditor value={fees} onChange={setFees} />
             <div className="space-y-2">
               <Label htmlFor="cover_photo">Cover photo</Label>

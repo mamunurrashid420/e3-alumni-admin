@@ -4,7 +4,19 @@ import { Check, ChevronDown, ChevronUp } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
-const Select = SelectPrimitive.Root
+/**
+ * Inside a form, Radix reports an empty choice when the value is filled in after the first render
+ * (an edit page loading its record), which would blank the field. No item can have an empty value,
+ * so that report is always dropped.
+ */
+const Select = ({ onValueChange, ...props }: React.ComponentProps<typeof SelectPrimitive.Root>) => (
+  <SelectPrimitive.Root
+    {...props}
+    onValueChange={(value) => {
+      if (value !== '') onValueChange?.(value)
+    }}
+  />
+)
 
 const SelectGroup = SelectPrimitive.Group
 

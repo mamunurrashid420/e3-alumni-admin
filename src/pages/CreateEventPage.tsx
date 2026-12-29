@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiClient } from '@/api/client';
 import type { EventFeeInput, EventKind, EventStatus } from '@/types/api';
+import { TeamLabelField } from '@/components/events/TeamLabelField';
 import { EventFeeListEditor } from '@/components/events/EventFeeListEditor';
 import { DEFAULT_EVENT_FEES, feeListError } from '@/lib/eventFees';
 import { EventKindSelect } from '@/components/events/EventKindSelect';
@@ -52,6 +53,7 @@ export function CreateEventPage() {
   const [registrationClosesAt, setRegistrationClosesAt] = useState(toLocalDatetime(defaultRegCloses.toISOString()));
   const [status, setStatus] = useState<EventStatus>('draft');
   const [kind, setKind] = useState<EventKind | ''>('');
+  const [teamLabel, setTeamLabel] = useState('');
   const [fees, setFees] = useState<EventFeeInput[]>(DEFAULT_EVENT_FEES);
   const [coverPhoto, setCoverPhoto] = useState<File | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -81,6 +83,7 @@ export function CreateEventPage() {
         status,
         cover_photo: coverPhoto,
         kind,
+        team_label: teamLabel.trim(),
         fees,
       });
       toast.success('Event created');
@@ -212,6 +215,7 @@ export function CreateEventPage() {
               </Select>
             </div>
             <EventKindSelect value={kind} onChange={setKind} />
+            <TeamLabelField kind={kind} value={teamLabel} onChange={setTeamLabel} />
             <EventFeeListEditor value={fees} onChange={setFees} />
             <div className="space-y-2">
               <Label htmlFor="cover_photo">Cover photo</Label>

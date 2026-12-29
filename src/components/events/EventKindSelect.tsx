@@ -39,8 +39,8 @@ export function EventKindSelect({ value, onChange }: EventKindSelectProps) {
         </SelectContent>
       </Select>
       <p className="text-xs text-muted-foreground">
-        Gatherings ask for SSC/JSC batch and occupation; competitions ask for team / institute
-        name and total team members.
+        Gatherings ask for SSC/JSC batch and occupation; competitions ask for the team, its photo
+        and every member.
       </p>
     </div>
   );
