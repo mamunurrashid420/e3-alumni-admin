@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ExternalLink, FileText } from 'lucide-react';
-import { PhotoViewer } from '@/components/PhotoViewer';
+import { isPdfUrl } from '@/lib/fileUrl';
 import { cn } from '@/lib/utils';
 
 interface FilePreviewProps {
@@ -11,18 +11,12 @@ interface FilePreviewProps {
   className?: string;
 }
 
-/** True when the URL points at a PDF (ignoring any query string). */
-function isPdfUrl(url: string): boolean {
-  return /\.pdf$/i.test(url.split(/[?#]/)[0]);
-}
-
 /**
- * Shows an uploaded file: images as a thumbnail that opens full size on click, PDFs as a link
- * (an <img> cannot draw a PDF). Every file also gets an "Open in new tab" link.
+ * Shows an uploaded file: images as a preview that opens in a new tab on click, PDFs as a link
+ * (an <img> cannot draw a PDF). Images also get an "Open in new tab" link.
  */
 export function FilePreview({ src, alt, className }: FilePreviewProps) {
-  const [open, setOpen] = useState(false);
-  const [broken, setBroken] = useState(false);
+  const [brokenSrc, setBrokenSrc] = useState<string | null>(null);
 
   if (isPdfUrl(src)) {
     return (
@@ -41,24 +35,25 @@ export function FilePreview({ src, alt, className }: FilePreviewProps) {
 
   return (
     <div className="space-y-1">
-      {broken ? (
+      {brokenSrc === src ? (
         <div className="flex h-24 w-48 items-center justify-center rounded-lg border border-dashed border-border bg-muted px-3 text-center text-xs text-muted-foreground">
           Image could not be loaded
         </div>
       ) : (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="block cursor-zoom-in"
-          title="Click to enlarge"
+        <a
+          href={src}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open in new tab"
+          className="block w-fit"
         >
           <img
             src={src}
             alt={alt}
             className={cn('h-auto rounded-lg border border-border', className)}
-            onError={() => setBroken(true)}
+            onError={() => setBrokenSrc(src)}
           />
-        </button>
+        </a>
       )}
       <a
         href={src}
@@ -69,7 +64,6 @@ export function FilePreview({ src, alt, className }: FilePreviewProps) {
         Open in new tab
         <ExternalLink className="h-3 w-3" />
       </a>
-      <PhotoViewer open={open} onOpenChange={setOpen} src={src} alt={alt} />
     </div>
   );
 }

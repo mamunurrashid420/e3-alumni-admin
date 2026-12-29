@@ -28,6 +28,7 @@ import { toast } from 'sonner';
 import { formatDmy, formatRollNumber } from '@/lib/admitCardDefaults';
 import { generateAdmitCard } from '@/lib/admitCardGenerator';
 import { generateScholarshipCertificate } from '@/lib/scholarshipCertificateGenerator';
+import { FilePreview } from '@/components/FilePreview';
 import { MarkWinnerDialog } from '@/components/scholarship/MarkWinnerDialog';
 import { useBackTo } from '@/lib/backNavigation';
 
@@ -442,41 +443,20 @@ export function ScholarshipApplicationDetailPage() {
             </div>
             {application.academic_proof_file && (
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Academic proof</p>
-                <a
-                  href={application.academic_proof_file}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary hover:underline"
-                >
-                  View file
-                </a>
+                <p className="mb-1 text-sm font-medium text-muted-foreground">Academic proof</p>
+                <FilePreview src={application.academic_proof_file} alt="Academic proof" className="max-h-80 max-w-[min(20rem,100%)]" />
               </div>
             )}
             {application.other_document_file && (
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Other document</p>
-                <a
-                  href={application.other_document_file}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary hover:underline"
-                >
-                  View file
-                </a>
+                <p className="mb-1 text-sm font-medium text-muted-foreground">Other document</p>
+                <FilePreview src={application.other_document_file} alt="Other document" className="max-h-80 max-w-[min(20rem,100%)]" />
               </div>
             )}
             {application.applicant_signature && (
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Applicant signature</p>
-                <a
-                  href={application.applicant_signature}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary hover:underline"
-                >
-                  View file
-                </a>
+                <p className="mb-1 text-sm font-medium text-muted-foreground">Applicant signature</p>
+                <FilePreview src={application.applicant_signature} alt="Applicant signature" className="max-h-80 max-w-[min(20rem,100%)]" />
               </div>
             )}
             {application.status === 'REJECTED' && application.rejected_reason && (

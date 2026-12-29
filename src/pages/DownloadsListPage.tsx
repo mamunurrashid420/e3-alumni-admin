@@ -42,6 +42,7 @@ import {
 import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
 import { ExternalLink } from 'lucide-react';
+import { FileThumbnail } from '@/components/FileThumbnail';
 
 const emptyForm = {
   title: '',
@@ -199,15 +200,17 @@ export function DownloadsListPage() {
                       </TableCell>
                       <TableCell>
                         {row.file_url ? (
-                          <a
-                            href={row.file_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-primary hover:underline"
-                          >
-                            <ExternalLink className="w-4 h-4" />
-                            Open
-                          </a>
+                          <FileThumbnail src={row.file_url} alt={row.title}>
+                            <a
+                              href={row.file_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-primary hover:underline"
+                            >
+                              <ExternalLink className="w-4 h-4" />
+                              Open
+                            </a>
+                          </FileThumbnail>
                         ) : (
                           <span className="text-muted-foreground/70">—</span>
                         )}

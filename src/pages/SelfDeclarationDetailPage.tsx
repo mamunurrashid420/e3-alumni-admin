@@ -5,7 +5,7 @@ import { apiClient } from '@/api/client';
 import type { SelfDeclaration } from '@/types/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { AuthenticatedImage } from '@/components/AuthenticatedImage';
+import { FilePreview } from '@/components/FilePreview';
 import { DownloadDeclarationButton } from '@/components/selfDeclaration/DownloadDeclarationButton';
 import {
   Card,
@@ -276,10 +276,10 @@ export function SelfDeclarationDetailPage() {
                   স্বাক্ষর <span className="text-red-500">*</span>
                 </label>
                 <div className="border rounded-lg p-4 bg-gray-50">
-                  <AuthenticatedImage
+                  <FilePreview
                     src={selfDeclaration.signature_file}
                     alt="Signature"
-                    className="max-w-full h-auto max-h-96 mx-auto"
+                    className="max-h-96 max-w-full"
                   />
                 </div>
               </div>

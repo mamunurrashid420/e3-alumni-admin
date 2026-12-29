@@ -28,7 +28,7 @@ import {
 import { formatDate, formatCurrency } from '@/lib/format';
 import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
-import { AuthenticatedImage } from '@/components/AuthenticatedImage';
+import { FilePreview } from '@/components/FilePreview';
 import { useBackTo } from '@/lib/backNavigation';
 
 export function PaymentDetailPage() {
@@ -274,10 +274,10 @@ export function PaymentDetailPage() {
             {payment.payment_proof_file && (
               <div>
                 <p className="text-sm font-medium text-muted-foreground mb-2">Payment Proof</p>
-                <AuthenticatedImage
+                <FilePreview
                   src={payment.payment_proof_file}
                   alt="Payment Proof"
-                  className="max-w-full h-auto rounded-lg border border-border max-h-[400px] object-contain"
+                  className="max-h-[400px] max-w-full object-contain"
                 />
               </div>
             )}

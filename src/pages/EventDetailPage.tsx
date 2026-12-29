@@ -35,6 +35,8 @@ import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
 import { Calendar, MapPin, Pencil, ArrowLeft, IdCard, Loader2, BookOpen } from 'lucide-react';
 import { PhotoViewer } from '@/components/PhotoViewer';
+import { FilePreview } from '@/components/FilePreview';
+import { FileThumbnail } from '@/components/FileThumbnail';
 import type { EventRegistration } from '@/types/api';
 import { useBackTo } from '@/lib/backNavigation';
 
@@ -290,10 +292,10 @@ export function EventDetailPage() {
                       <TableHead className="w-[6%] min-w-0">
                         {event.is_competition ? 'Team / Institute' : 'SSC/JSC batch'}
                       </TableHead>
-                      <TableHead className="w-[10%] min-w-0">Fees</TableHead>
+                      <TableHead className="w-[8%] min-w-0">Fees</TableHead>
                       <TableHead className="w-[9%] min-w-0">Guest details</TableHead>
                       <TableHead className="w-[5%] min-w-0 text-right">Total</TableHead>
-                      <TableHead className="w-[5%] min-w-0">Payment</TableHead>
+                      <TableHead className="w-[7%] min-w-0">Payment</TableHead>
                       <TableHead className="w-[9%] min-w-0">Notes</TableHead>
                       <TableHead className="w-[9%] min-w-0">Registered at</TableHead>
                       <TableHead className="w-[5%] min-w-0">Card</TableHead>
@@ -348,15 +350,20 @@ export function EventDetailPage() {
                             onClick={(e) => e.stopPropagation()}
                           >
                             {reg.payment_document_url ? (
-                              <a
-                                href={reg.payment_document_url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-primary hover:underline truncate inline-block max-w-full"
-                                title="Open payment document"
+                              <FileThumbnail
+                                src={reg.payment_document_url}
+                                alt={`Payment document of ${name}`}
                               >
-                                View
-                              </a>
+                                <a
+                                  href={reg.payment_document_url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-primary hover:underline truncate inline-block max-w-full"
+                                  title="Open payment document"
+                                >
+                                  View
+                                </a>
+                              </FileThumbnail>
                             ) : (
                               '—'
                             )}
@@ -518,14 +525,7 @@ function RegistrationDetailContent({
         label="Payment"
         value={
           reg.payment_document_url ? (
-            <a
-              href={reg.payment_document_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              View document
-            </a>
+            <FilePreview src={reg.payment_document_url} alt="Payment document" className="max-h-80 max-w-[min(20rem,100%)]" />
           ) : (
             '—'
           )
