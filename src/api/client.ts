@@ -1122,13 +1122,11 @@ class ApiClient {
     title: string;
     description?: string | null;
     file: File;
-    sort_order?: number;
   }): Promise<{ data: Download }> {
     const body = this.buildAboutFormData({
       title: data.title,
       description: data.description ?? null,
       file: data.file,
-      sort_order: data.sort_order ?? 0,
     });
     const response = await this.client.post<{ data: Download }>(
       endpoints.downloads,
@@ -1143,7 +1141,6 @@ class ApiClient {
       title?: string;
       description?: string | null;
       file?: File | null;
-      sort_order?: number;
     }
   ): Promise<{ data: Download }> {
     const body = this.buildAboutFormData(
@@ -1151,7 +1148,6 @@ class ApiClient {
         title: data.title,
         description: data.description,
         file: data.file ?? undefined,
-        sort_order: data.sort_order,
       },
       true
     );
@@ -1306,12 +1302,10 @@ class ApiClient {
   async createGalleryPhoto(data: {
     image: File;
     category: string;
-    sort_order?: number;
   }): Promise<{ data: GalleryPhoto }> {
     const body = this.buildAboutFormData({
       image: data.image,
       category: data.category,
-      sort_order: data.sort_order ?? 0,
     });
     const response = await this.client.post<{ data: GalleryPhoto }>(
       endpoints.galleryPhotos,
@@ -1322,12 +1316,11 @@ class ApiClient {
 
   async updateGalleryPhoto(
     id: number,
-    data: { image?: File | null; category?: string; sort_order?: number }
+    data: { image?: File | null; category?: string }
   ): Promise<{ data: GalleryPhoto }> {
     const body = this.buildAboutFormData({
       image: data.image ?? undefined,
       category: data.category,
-      sort_order: data.sort_order,
     });
     const response = await this.client.put<{ data: GalleryPhoto }>(
       endpoints.galleryPhoto(id),
@@ -1499,7 +1492,6 @@ class ApiClient {
     status?: 'active' | 'expired';
     application_url?: string | null;
     closes_at?: string | null;
-    sort_order?: number;
   }): Promise<{ data: JobListing }> {
     const body = this.buildAboutFormData({
       title: data.title,
@@ -1509,7 +1501,6 @@ class ApiClient {
       status: data.status ?? 'active',
       application_url: data.application_url ?? null,
       closes_at: data.closes_at ?? null,
-      sort_order: data.sort_order ?? 0,
     });
     const response = await this.client.post<{ data: JobListing }>(
       endpoints.jobs,
@@ -1528,7 +1519,6 @@ class ApiClient {
       status: 'active' | 'expired';
       application_url: string | null;
       closes_at: string | null;
-      sort_order: number;
     }>
   ): Promise<{ data: JobListing }> {
     const body = this.buildAboutFormData(
@@ -1540,7 +1530,6 @@ class ApiClient {
         status: data.status,
         application_url: data.application_url,
         closes_at: data.closes_at,
-        sort_order: data.sort_order,
       },
       true
     );

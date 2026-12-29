@@ -63,7 +63,6 @@ const emptyForm = {
   description: '',
   category: '',
   is_active: true,
-  sort_order: 0,
 };
 type FormState = typeof emptyForm;
 
@@ -91,7 +90,6 @@ export function ScholarshipsListPage() {
       description: row.description ?? '',
       category: row.category ?? '',
       is_active: row.is_active,
-      sort_order: row.sort_order,
     });
     setExam({
       has_admit_card: row.has_admit_card,
@@ -120,7 +118,6 @@ export function ScholarshipsListPage() {
         description: form.description || null,
         category: form.category || null,
         is_active: form.is_active,
-        sort_order: form.sort_order,
         has_admit_card: exam.has_admit_card,
         exam_title: exam.exam_title.trim() || null,
         exam_centre: exam.exam_centre.trim() || null,
@@ -135,10 +132,10 @@ export function ScholarshipsListPage() {
       if (editing) {
         if (exam.remove_convener_signature) payload.remove_convener_signature = true;
         await apiClient.updateScholarship(editing.id, payload);
-        toast.success('Scholarship updated');
+        toast.success('Scholarship / Competition updated');
       } else {
         await apiClient.createScholarship(payload);
-        toast.success('Scholarship added');
+        toast.success('Scholarship / Competition added');
       }
       setDialogOpen(false);
       refetch();
@@ -154,7 +151,7 @@ export function ScholarshipsListPage() {
     setDeleteLoading(true);
     try {
       await apiClient.deleteScholarship(deleteId);
-      toast.success('Scholarship removed');
+      toast.success('Scholarship / Competition removed');
       setDeleteId(null);
       refetch();
     } catch (err) {
@@ -193,26 +190,26 @@ export function ScholarshipsListPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl xl:text-3xl font-bold">Scholarships</h1>
-          <p className="text-sm lg:text-base text-muted-foreground mt-1">Manage scholarship types</p>
+          <h1 className="text-2xl xl:text-3xl font-bold">Scholarship & Competition</h1>
+          <p className="text-sm lg:text-base text-muted-foreground mt-1">Manage scholarships and competitions</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <ExportExcelButton
             endpoint={endpoints.exports.scholarships}
             filePrefix="scholarships"
           />
-          <Button onClick={openAdd}>Add Scholarship</Button>
+          <Button onClick={openAdd}>Add Scholarship / Competition</Button>
         </div>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Scholarships</CardTitle>
-          <CardDescription>{items.length} scholarship(s)</CardDescription>
+          <CardTitle>Scholarship & Competition</CardTitle>
+          <CardDescription>{items.length} item(s)</CardDescription>
         </CardHeader>
         <CardContent>
           {items.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground">No scholarships yet</div>
+            <div className="text-center py-8 text-muted-foreground">No scholarships or competitions yet</div>
           ) : (
             <div className="rounded-md border">
               <Table>
@@ -229,7 +226,7 @@ export function ScholarshipsListPage() {
                 <TableBody>
                   {items.map((row, index) => (
                     <TableRow key={row.id}>
-                      <TableCell>{row.sort_order ?? index + 1}</TableCell>
+                      <TableCell>{index + 1}</TableCell>
                       <TableCell className="font-medium">{row.title}</TableCell>
                       <TableCell>{row.category ?? '—'}</TableCell>
                       <TableCell>{row.is_active ? 'Yes' : 'No'}</TableCell>
@@ -260,7 +257,7 @@ export function ScholarshipsListPage() {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
           <DialogHeader>
-            <DialogTitle>{editing ? 'Edit Scholarship' : 'Add Scholarship'}</DialogTitle>
+            <DialogTitle>{editing ? 'Edit Scholarship / Competition' : 'Add Scholarship / Competition'}</DialogTitle>
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
@@ -298,21 +295,6 @@ export function ScholarshipsListPage() {
               />
               <Label htmlFor="is_active">Active</Label>
             </div>
-            <div>
-              <Label htmlFor="sort_order">Sort order</Label>
-              <Input
-                id="sort_order"
-                type="number"
-                min={0}
-                value={form.sort_order}
-                onChange={(e) =>
-                  setForm((f) => ({
-                    ...f,
-                    sort_order: parseInt(e.target.value, 10) || 0,
-                  }))
-                }
-              />
-            </div>
             <ExamSettingsFields value={exam} onChange={setExam} />
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
@@ -329,9 +311,9 @@ export function ScholarshipsListPage() {
       <AlertDialog open={deleteId != null} onOpenChange={(open) => !open && setDeleteId(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete scholarship</AlertDialogTitle>
+            <AlertDialogTitle>Delete scholarship / competition</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to remove this scholarship? Its pending and rejected applications are removed too. This cannot be undone. Scholarships with approved applications can&apos;t be deleted; make them inactive instead.
+              Are you sure you want to remove this scholarship / competition? Its pending and rejected applications are removed too. This cannot be undone. Scholarships with approved applications can&apos;t be deleted; make them inactive instead.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

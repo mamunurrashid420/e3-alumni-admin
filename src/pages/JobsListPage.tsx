@@ -56,7 +56,6 @@ const emptyForm = {
   status: 'active' as 'active' | 'expired',
   application_url: '',
   closes_at: '',
-  sort_order: 0,
 };
 type FormState = typeof emptyForm;
 
@@ -86,7 +85,6 @@ export function JobsListPage() {
       status: row.status,
       application_url: row.application_url ?? '',
       closes_at: row.closes_at ? row.closes_at.slice(0, 16) : '',
-      sort_order: row.sort_order ?? 0,
     });
     setFile(null);
     setDialogOpen(true);
@@ -103,7 +101,6 @@ export function JobsListPage() {
         status: form.status,
         application_url: form.application_url.trim() || null,
         closes_at: form.closes_at || null,
-        sort_order: form.sort_order,
         logo: file ?? undefined,
       };
       if (editing) {
@@ -203,7 +200,7 @@ export function JobsListPage() {
                 <TableBody>
                   {items.map((row, index) => (
                     <TableRow key={row.id}>
-                      <TableCell>{row.sort_order ?? index + 1}</TableCell>
+                      <TableCell>{index + 1}</TableCell>
                       <TableCell className="font-medium">{row.title}</TableCell>
                       <TableCell>{row.company_name ?? '—'}</TableCell>
                       <TableCell>
@@ -317,21 +314,6 @@ export function JobsListPage() {
                 value={form.closes_at}
                 onChange={(e) =>
                   setForm((f) => ({ ...f, closes_at: e.target.value }))
-                }
-              />
-            </div>
-            <div>
-              <Label htmlFor="sort_order">Sort order</Label>
-              <Input
-                id="sort_order"
-                type="number"
-                min={0}
-                value={form.sort_order}
-                onChange={(e) =>
-                  setForm((f) => ({
-                    ...f,
-                    sort_order: parseInt(e.target.value, 10) || 0,
-                  }))
                 }
               />
             </div>

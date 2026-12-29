@@ -228,7 +228,7 @@ export function ScholarshipApplicationDetailPage() {
     <div className="space-y-4 lg:space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl xl:text-3xl font-bold">Scholarship Application #{application.id}</h1>
+          <h1 className="text-2xl xl:text-3xl font-bold">Scholarship & Competition Application #{application.id}</h1>
           <p className="text-muted-foreground mt-1">
             <Link
               to="/scholarship-applications"
@@ -375,11 +375,11 @@ export function ScholarshipApplicationDetailPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Scholarship & Documents</CardTitle>
+            <CardTitle>Scholarship / Competition & Documents</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <p className="text-sm font-medium text-muted-foreground">Scholarship</p>
+              <p className="text-sm font-medium text-muted-foreground">Scholarship / Competition</p>
               <p className="text-base">
                 {application.scholarship?.title ?? `#${application.scholarship_id}`}
               </p>
@@ -523,7 +523,7 @@ export function ScholarshipApplicationDetailPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Approve application</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to approve this scholarship application?
+              Are you sure you want to approve this application?
               {application.scholarship?.has_admit_card &&
                 ` An SMS with the roll number and admit card link will go to ${application.applicant_phone}.`}
             </AlertDialogDescription>

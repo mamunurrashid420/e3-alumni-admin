@@ -47,7 +47,6 @@ import { FileThumbnail } from '@/components/FileThumbnail';
 const emptyForm = {
   title: '',
   description: '',
-  sort_order: 0,
 };
 type FormState = typeof emptyForm;
 
@@ -73,7 +72,6 @@ export function DownloadsListPage() {
     setForm({
       title: row.title,
       description: row.description ?? '',
-      sort_order: row.sort_order,
     });
     setFile(null);
     setDialogOpen(true);
@@ -87,7 +85,6 @@ export function DownloadsListPage() {
         await apiClient.updateDownload(editing.id, {
           title: form.title,
           description: form.description || null,
-          sort_order: form.sort_order,
           file: file ?? undefined,
         });
         toast.success('Notification updated');
@@ -100,7 +97,6 @@ export function DownloadsListPage() {
         await apiClient.createDownload({
           title: form.title,
           description: form.description || null,
-          sort_order: form.sort_order,
           file,
         });
         toast.success('Notification added');
@@ -193,7 +189,7 @@ export function DownloadsListPage() {
                 <TableBody>
                   {items.map((row, index) => (
                     <TableRow key={row.id}>
-                      <TableCell>{row.sort_order ?? index + 1}</TableCell>
+                      <TableCell>{index + 1}</TableCell>
                       <TableCell className="font-medium">{row.title}</TableCell>
                       <TableCell className="max-w-xs truncate">
                         {row.description ?? '—'}
@@ -260,21 +256,6 @@ export function DownloadsListPage() {
                 value={form.description}
                 onChange={(e) =>
                   setForm((f) => ({ ...f, description: e.target.value }))
-                }
-              />
-            </div>
-            <div>
-              <Label htmlFor="sort_order">Sort order</Label>
-              <Input
-                id="sort_order"
-                type="number"
-                min={0}
-                value={form.sort_order}
-                onChange={(e) =>
-                  setForm((f) => ({
-                    ...f,
-                    sort_order: parseInt(e.target.value, 10) || 0,
-                  }))
                 }
               />
             </div>

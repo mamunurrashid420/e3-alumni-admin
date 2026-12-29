@@ -438,7 +438,6 @@ export interface ScholarshipInput {
   description: string | null;
   category: string | null;
   is_active: boolean;
-  sort_order: number;
   has_admit_card: boolean;
   exam_title: string | null;
   exam_centre: string | null;
@@ -1060,6 +1059,7 @@ export interface SiteSettings {
   };
   payment: {
     bkash_number: string | null;
+    bkash_qr_url: string | null;
     bank_name: string | null;
     bank_branch: string | null;
     bank_account_name: string | null;

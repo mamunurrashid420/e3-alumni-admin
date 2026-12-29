@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { SiteSettings } from '@/types/api';
 import { buildSettingsForm, useSectionSave } from '@/lib/settingsForm';
+import { ImageSettingField } from './ImageSettingField';
 import { SettingsSection, TextSettingField } from './SettingsSection';
 import { SettingsChangeLog } from './SettingsChangeLog';
 
@@ -9,7 +10,7 @@ interface Props {
   onSave: (form: FormData) => Promise<void>;
 }
 
-type PaymentKey = keyof SiteSettings['payment'];
+type PaymentKey = Exclude<keyof SiteSettings['payment'], 'bkash_qr_url'>;
 
 const FIELDS: { key: PaymentKey; label: string; maxLength: number; hint?: string }[] = [
   { key: 'bkash_number', label: 'bKash number', maxLength: 20, hint: 'Leave empty to stop offering bKash on the payment forms.' },
@@ -36,10 +37,17 @@ function toForm(payment: SiteSettings['payment']): Record<PaymentKey, string> {
 
 export function PaymentSection({ settings, onSave }: Props) {
   const [values, setValues] = useState(() => toForm(settings.payment));
+  const [qr, setQr] = useState<{ file: File | null; removed: boolean }>({ file: null, removed: false });
   const { saving, errors, submit } = useSectionSave(onSave);
 
   const handleSubmit = () => {
-    submit(buildSettingsForm(Object.fromEntries(FIELDS.map(({ key }) => [`payment.${key}`, values[key].trim()]))));
+    submit(
+      buildSettingsForm({
+        ...Object.fromEntries(FIELDS.map(({ key }) => [`payment.${key}`, values[key].trim()])),
+        'payment.bkash_qr': qr.file ?? undefined,
+        'payment.remove_bkash_qr': qr.removed ? true : undefined,
+      })
+    );
   };
 
   return (
@@ -64,6 +72,16 @@ export function PaymentSection({ settings, onSave }: Props) {
           />
         ))}
       </div>
+      <ImageSettingField
+        id="payment-bkash_qr"
+        label="bKash QR code"
+        savedUrl={settings.payment.bkash_qr_url}
+        file={qr.file}
+        removed={qr.removed}
+        onChange={setQr}
+        hint="Shown beside the bKash number on both payment forms. JPG, PNG or WEBP, up to 5 MB."
+        errors={errors['payment.bkash_qr']}
+      />
     </SettingsSection>
   );
 }

@@ -42,7 +42,7 @@ import {
 import { handleApiError } from '@/lib/errorHandler';
 import { toast } from 'sonner';
 
-const emptyForm = { category: '', sort_order: 0 };
+const emptyForm = { category: '' };
 type FormState = typeof emptyForm;
 
 export function GalleryListPage() {
@@ -64,7 +64,7 @@ export function GalleryListPage() {
 
   const openEdit = (row: GalleryPhoto) => {
     setEditing(row);
-    setForm({ category: row.category, sort_order: row.sort_order });
+    setForm({ category: row.category });
     setFile(null);
     setDialogOpen(true);
   };
@@ -76,7 +76,6 @@ export function GalleryListPage() {
       if (editing) {
         await apiClient.updateGalleryPhoto(editing.id, {
           category: form.category,
-          sort_order: form.sort_order,
           image: file ?? undefined,
         });
         toast.success('Gallery photo updated');
@@ -89,7 +88,6 @@ export function GalleryListPage() {
         await apiClient.createGalleryPhoto({
           image: file,
           category: form.category,
-          sort_order: form.sort_order,
         });
         toast.success('Gallery photo added');
       }
@@ -176,14 +174,13 @@ export function GalleryListPage() {
                     <TableHead className="w-16">S/I</TableHead>
                     <TableHead>Preview</TableHead>
                     <TableHead>Category</TableHead>
-                    <TableHead>Sort</TableHead>
                     <TableHead className="text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {items.map((row, index) => (
                     <TableRow key={row.id}>
-                      <TableCell>{row.sort_order ?? index + 1}</TableCell>
+                      <TableCell>{index + 1}</TableCell>
                       <TableCell>
                         {row.url ? (
                           <img
@@ -196,7 +193,6 @@ export function GalleryListPage() {
                         )}
                       </TableCell>
                       <TableCell className="font-medium">{row.category}</TableCell>
-                      <TableCell>{row.sort_order}</TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-2">
                           <Button
@@ -242,21 +238,6 @@ export function GalleryListPage() {
                 }
                 required
                 placeholder="e.g. Event, Old Memories"
-              />
-            </div>
-            <div>
-              <Label htmlFor="sort_order">Sort order</Label>
-              <Input
-                id="sort_order"
-                type="number"
-                min={0}
-                value={form.sort_order}
-                onChange={(e) =>
-                  setForm((f) => ({
-                    ...f,
-                    sort_order: parseInt(e.target.value, 10) || 0,
-                  }))
-                }
               />
             </div>
             <div>

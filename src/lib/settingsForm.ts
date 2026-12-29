@@ -41,6 +41,7 @@ export const SETTING_LABELS: Record<string, string> = {
   'leadership.secretary_general.photo': 'Secretary General photo',
   'notice_ticker.speed': 'Notice ticker speed',
   'payment.bkash_number': 'bKash number',
+  'payment.bkash_qr': 'bKash QR code',
   'payment.bank_name': 'Bank name',
   'payment.bank_branch': 'Bank branch',
   'payment.bank_account_name': 'Account name',

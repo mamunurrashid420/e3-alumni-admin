@@ -71,7 +71,7 @@ export function ScholarshipApplicationsListPage() {
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
           <div className="w-8 h-8 border-4 border-border border-t-blue-600 rounded-full animate-spin" />
-          <div className="text-lg">Loading scholarship applications...</div>
+          <div className="text-lg">Loading applications...</div>
         </div>
       </div>
     );
@@ -95,9 +95,9 @@ export function ScholarshipApplicationsListPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl xl:text-3xl font-bold">Scholarship Applications</h1>
+          <h1 className="text-2xl xl:text-3xl font-bold">Scholarship & Competition Applications</h1>
           <p className="text-sm lg:text-base text-muted-foreground mt-1">
-            Review and manage scholarship applications
+            Review and manage scholarship and competition applications
           </p>
         </div>
         <ExportExcelButton
@@ -149,7 +149,7 @@ export function ScholarshipApplicationsListPage() {
         <CardContent>
           {applications.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground">
-              No scholarship applications found
+              No applications found
             </div>
           ) : (
             <div className="rounded-md border">
@@ -158,7 +158,7 @@ export function ScholarshipApplicationsListPage() {
                   <TableRow>
                     <TableHead>ID</TableHead>
                     <TableHead>Applicant</TableHead>
-                    <TableHead>Scholarship</TableHead>
+                    <TableHead>Scholarship / Competition</TableHead>
                     <TableHead>Phone</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Roll No.</TableHead>

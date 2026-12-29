@@ -180,7 +180,7 @@ function SidebarNav({ onLinkClick }: { onLinkClick?: () => void }) {
         onClick={onLinkClick}
       >
         <GraduationCap className="h-[18px] w-[18px] shrink-0" />
-        <span>Scholarships</span>
+        <span>Scholarship & Competition</span>
       </NavLink>
       <NavLink
         to="/scholarship-applications"
@@ -188,7 +188,7 @@ function SidebarNav({ onLinkClick }: { onLinkClick?: () => void }) {
         onClick={onLinkClick}
       >
         <BookOpen className="h-[18px] w-[18px] shrink-0" />
-        <span>Scholarship Applications</span>
+        <span>Scholarship & Competition Applications</span>
       </NavLink>
       <NavLink
         to="/downloads"
