@@ -1,7 +1,9 @@
+import { useLayoutEffect, useRef } from 'react';
 import logo from '@/assets/logo.jpg';
 import { Bullet, Fill, LogoWatermark, SignatureBlock } from '@/components/print/PrintBits';
 import { formatEventCardDate, formatRegistrationNo } from '@/lib/eventCard';
 import { A4_HEIGHT_PX, A4_WIDTH_PX } from '@/lib/pdfFromElement';
+import { shrinkToFit } from '@/lib/shrinkToFit';
 import type { EventCardData } from '@/types/api';
 
 export const EVENT_CARD_ROOT_ID = 'event-card';
@@ -17,8 +19,14 @@ function Detail({ label, value, minWidth }: { label: string; value: string | nul
   );
 }
 
-/** Event card for one registration, laid out after the client's design (A4 portrait). */
+/**
+ * Event card for one registration, laid out after the client's design (A4 portrait).
+ * alumni-admin and alumni-frontend each keep a copy of this file: change both together.
+ */
 export function EventCard({ card }: { card: EventCardData }) {
+  const contentRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => shrinkToFit(contentRef.current), [card]);
+
   const { signatories } = card;
   const gender = card.gender ? (GENDER_LABELS[card.gender] ?? card.gender) : null;
 
@@ -40,7 +48,18 @@ export function EventCard({ card }: { card: EventCardData }) {
       }}
     >
       <LogoWatermark src={logo} />
-      <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <div
+        ref={contentRef}
+        style={{
+          position: 'relative',
+          zIndex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          width: '100%',
+          height: '100%',
+          transformOrigin: '0 0',
+        }}
+      >
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 16 }}>
           <img src={logo} alt="" style={{ width: 96, height: 96, objectFit: 'contain', flexShrink: 0 }} />

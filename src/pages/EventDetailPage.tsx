@@ -37,8 +37,17 @@ import { Calendar, MapPin, Pencil, ArrowLeft, IdCard, Loader2, BookOpen } from '
 import { PhotoViewer } from '@/components/PhotoViewer';
 import { FilePreview } from '@/components/FilePreview';
 import { FileThumbnail } from '@/components/FileThumbnail';
-import type { EventRegistration } from '@/types/api';
+import { RegistrationReview } from '@/components/events/RegistrationReview';
+import { RegistrationStatusBadge } from '@/components/events/RegistrationStatusBadge';
+import type { EventRegistration, EventRegistrationStatus } from '@/types/api';
 import { useBackTo } from '@/lib/backNavigation';
+
+const STATUS_FILTERS: { value: EventRegistrationStatus | undefined; label: string }[] = [
+  { value: undefined, label: 'All' },
+  { value: 'PENDING', label: 'Waiting' },
+  { value: 'APPROVED', label: 'Approved' },
+  { value: 'REJECTED', label: 'Rejected' },
+];
 
 export function EventDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -46,12 +55,15 @@ export function EventDetailPage() {
   const backToList = useBackTo('/events');
   const eventId = id ? parseInt(id, 10) : null;
   const [registrationsPage, setRegistrationsPage] = useState(1);
+  const [statusFilter, setStatusFilter] = useState<EventRegistrationStatus | undefined>();
   const { event, loading, error, refetchEvent } = useEvent(eventId);
   const {
     registrations,
     loading: registrationsLoading,
     pagination,
-  } = useEventRegistrations(eventId, registrationsPage);
+    statusCounts,
+    refetch: refetchRegistrations,
+  } = useEventRegistrations(eventId, registrationsPage, statusFilter);
   const [photoViewerOpen, setPhotoViewerOpen] = useState(false);
   const [photoViewerSrc, setPhotoViewerSrc] = useState<string | null>(null);
   const [photoViewerAlt, setPhotoViewerAlt] = useState('');
@@ -276,17 +288,36 @@ export function EventDetailPage() {
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
+          {statusCounts && (
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by status">
+              {STATUS_FILTERS.map(({ value, label }) => (
+                <Button
+                  key={label}
+                  size="sm"
+                  variant={statusFilter === value ? 'default' : 'outline'}
+                  aria-pressed={statusFilter === value}
+                  onClick={() => {
+                    setStatusFilter(value);
+                    setRegistrationsPage(1);
+                  }}
+                >
+                  {label} ({value ? statusCounts[value] : statusCounts.PENDING + statusCounts.APPROVED + statusCounts.REJECTED})
+                </Button>
+              ))}
+            </div>
+          )}
           {registrationsLoading && registrations.length === 0 ? (
             <p className="text-muted-foreground text-sm">Loading registrations...</p>
           ) : registrations.length === 0 ? (
-            <p className="text-muted-foreground text-sm">No registrations yet.</p>
+            <p className="text-muted-foreground text-sm">{statusFilter ? 'No registrations with this status.' : 'No registrations yet.'}</p>
           ) : (
             <>
               <div className="rounded-md border overflow-x-auto max-w-full">
-                <Table className="table-fixed min-w-[1360px]">
+                <Table className="table-fixed min-w-[1460px]">
                   <TableHeader>
                     <TableRow>
                       <TableHead className="w-[64px] min-w-0">Photo</TableHead>
+                      <TableHead className="w-[104px] min-w-0">Status</TableHead>
                       <TableHead className="w-[9%] min-w-0">Name</TableHead>
                       <TableHead className="w-[8%] min-w-0">Type</TableHead>
                       <TableHead className="w-[7%] min-w-0">Member ID</TableHead>
@@ -327,6 +358,9 @@ export function EventDetailPage() {
                             ) : (
                               '—'
                             )}
+                          </TableCell>
+                          <TableCell className="min-w-0">
+                            <RegistrationStatusBadge status={reg.status} />
                           </TableCell>
                           <TableCell className="min-w-0 truncate" title={name}>
                             {name}
@@ -449,6 +483,14 @@ export function EventDetailPage() {
           </DialogHeader>
           {selectedRegistration && (
             <>
+              <RegistrationReview
+                key={selectedRegistration.id}
+                registration={selectedRegistration}
+                onReviewed={(updated) => {
+                  setSelectedRegistration(updated);
+                  refetchRegistrations();
+                }}
+              />
               <RegistrationDetailContent
                 reg={selectedRegistration}
                 isCompetition={event.is_competition}

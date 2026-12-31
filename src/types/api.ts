@@ -909,6 +909,8 @@ export interface Event {
   photos?: EventPhoto[];
   registration_count?: number;
   is_registered?: boolean;
+  /** A photo card design is uploaded (single event only). */
+  has_photo_card?: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -967,6 +969,11 @@ export interface EventRegistration {
   id: number;
   event_id: number;
   user_id: number | null;
+  status: EventRegistrationStatus;
+  rejected_reason: string | null;
+  reviewed_at: string | null;
+  approval_sms_sent_at: string | null;
+  approval_email_sent_at: string | null;
   /** What they registered as: Member, or one of the event's participant types. */
   participant_type: string;
   photo_url: string | null;
@@ -1001,6 +1008,20 @@ export interface EventRegistration {
     phone: string | null;
     member_id: string | null;
   } | null;
+}
+
+export type EventRegistrationStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
+
+export interface EventRegistrationsPage extends PaginatedResponse<EventRegistration> {
+  status_counts: Record<EventRegistrationStatus, number>;
+}
+
+/** Answer to approve, reject and send again; the message results are null when nothing was sent. */
+export interface ReviewEventRegistrationResponse {
+  message: string;
+  sms_status: 'SENT' | 'FAILED' | 'SKIPPED' | null;
+  email_status: 'SENT' | 'FAILED' | 'SKIPPED' | null;
+  data: EventRegistration;
 }
 
 export interface EventRegistrationsResponse {

@@ -4,6 +4,7 @@ import { useEvent } from '@/hooks/useEvent';
 import { apiClient } from '@/api/client';
 import type { EventFeeInput, EventKind, EventStatus } from '@/types/api';
 import { TeamLabelField } from '@/components/events/TeamLabelField';
+import { PhotoCardDesignCard } from '@/components/photoCard/PhotoCardDesignCard';
 import { EventFeeListEditor } from '@/components/events/EventFeeListEditor';
 import { feeListError, toFeeInputs } from '@/lib/eventFees';
 import { EventKindSelect } from '@/components/events/EventKindSelect';
@@ -438,6 +439,8 @@ export function EditEventPage() {
           </form>
         </CardContent>
       </Card>
+
+      <PhotoCardDesignCard eventId={event.id} initialHasDesign={event.has_photo_card === true} />
 
       {event.status === 'closed' && (
         <Card>

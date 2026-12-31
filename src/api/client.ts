@@ -54,7 +54,9 @@ import type {
   Download,
   EventListResponse,
   EventDetailResponse,
-  EventRegistration,
+  EventRegistrationStatus,
+  EventRegistrationsPage,
+  ReviewEventRegistrationResponse,
   EventCardData,
   EventStatus,
   EventKind,
@@ -1271,15 +1273,39 @@ class ApiClient {
 
   async getEventRegistrations(
     id: number,
-    params?: { page?: number; per_page?: number }
-  ): Promise<PaginatedResponse<EventRegistration>> {
-    const requestParams: Record<string, number> = {};
-    if (params?.page != null && params.page > 1) requestParams.page = params.page;
-    if (params?.per_page != null) requestParams.per_page = params.per_page;
-    const response = await this.client.get<
-      PaginatedResponse<EventRegistration>
-    >(endpoints.eventRegistrations(id), { params: requestParams });
+    params?: { page?: number; per_page?: number; status?: EventRegistrationStatus }
+  ): Promise<EventRegistrationsPage> {
+    const response = await this.client.get<EventRegistrationsPage>(endpoints.eventRegistrations(id), { params });
     return response.data;
+  }
+
+  /** Approve (sends the card links), reject, or send the approval message again. */
+  async reviewEventRegistration(
+    eventId: number,
+    registrationId: number,
+    action: 'approve' | 'reject' | 'message',
+    rejectedReason?: string
+  ): Promise<ReviewEventRegistrationResponse> {
+    const response = await this.client.post<ReviewEventRegistrationResponse>(
+      endpoints.reviewEventRegistration(eventId, registrationId, action),
+      rejectedReason ? { rejected_reason: rejectedReason } : {}
+    );
+    return response.data;
+  }
+
+  async getEventPhotoCardDesign(eventId: number): Promise<Blob> {
+    const response = await this.client.get<Blob>(endpoints.eventPhotoCardDesign(eventId), { responseType: 'blob' });
+    return response.data;
+  }
+
+  async uploadEventPhotoCardDesign(eventId: number, design: File): Promise<void> {
+    const form = new FormData();
+    form.append('design', design);
+    await this.client.post(endpoints.eventPhotoCardDesign(eventId), form);
+  }
+
+  async deleteEventPhotoCardDesign(eventId: number): Promise<void> {
+    await this.client.delete(endpoints.eventPhotoCardDesign(eventId));
   }
 
   async getEventRegistrationCard(eventId: number, registrationId: number): Promise<EventCardData> {
