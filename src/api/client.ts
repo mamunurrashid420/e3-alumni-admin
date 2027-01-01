@@ -40,6 +40,7 @@ import type {
   BatchStudentFilters,
   BatchStudentPage,
   ExStudent,
+  MemberIdCardData,
   StudentImportReport,
   DataList,
   DataListColumnInput,
@@ -357,6 +358,17 @@ class ApiClient {
       endpoints.resendSms(id)
     );
     return response.data;
+  }
+
+  async getMemberIdCard(id: number): Promise<MemberIdCardData> {
+    const response = await this.client.get<{ data: MemberIdCardData }>(endpoints.memberIdCard(id));
+    return response.data.data;
+  }
+
+  /** Give the member a new QR code; cards with the old one stop working. */
+  async replaceMemberIdCardCode(id: number): Promise<MemberIdCardData> {
+    const response = await this.client.post<{ data: MemberIdCardData }>(endpoints.memberIdCardNewCode(id));
+    return response.data.data;
   }
 
   async renewMembership(

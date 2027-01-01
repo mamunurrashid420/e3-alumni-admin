@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { coverFrame } from '@/lib/framedPhoto';
 
 /** A bulleted line; drawn by hand because html2canvas misplaces list markers. */
 export function Bullet({ children }: { children: ReactNode }) {
@@ -29,6 +30,26 @@ export function Fill({ value, minWidth = 160, style }: { value: ReactNode; minWi
     >
       {' '}
     </span>
+  );
+}
+
+/**
+ * A person's photo filling a frame. Placed by hand because html2canvas stretches `object-fit` pictures and draws
+ * background pictures blurred.
+ */
+export function FramedPhoto({ src, width, height, border }: { src: string | null; width: number; height: number; border: string }) {
+  return (
+    <div style={{ position: 'relative', width, height, boxSizing: 'border-box', flexShrink: 0, overflow: 'hidden', border, background: '#F3F4F6' }}>
+      {src ? (
+        <img
+          data-framed
+          onLoad={(e) => coverFrame(e.currentTarget)}
+          src={src}
+          alt=""
+          style={{ display: 'block', position: 'absolute', maxWidth: 'none' }}
+        />
+      ) : null}
+    </div>
   );
 }
 

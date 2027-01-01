@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { apiClient } from '@/api/client';
 import type { Member, MemberProfile } from '@/types/api';
 import { DownloadFormButton } from '@/components/membershipForm/DownloadFormButton';
+import { MemberIdCardDialog } from '@/components/idCard/MemberIdCardDialog';
 import { FilePreview } from '@/components/FilePreview';
 import { Button } from '@/components/ui/button';
 import {
@@ -112,6 +113,7 @@ export function MemberDetailPage() {
   const [renewing, setRenewing] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [disabling, setDisabling] = useState(false);
+  const [idCardOpen, setIdCardOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
@@ -366,6 +368,11 @@ export function MemberDetailPage() {
             </Button>
           ) : null}
           {!isEditing && <DownloadFormButton source="member" id={member.id} size="default" />}
+          {!isEditing && member.member_id && (
+            <Button variant="outline" onClick={() => setIdCardOpen(true)}>
+              ID card
+            </Button>
+          )}
           {(member.lives_abroad ? member.email : member.phone) && !isEditing && (
             <Button
               variant="outline"
@@ -444,6 +451,8 @@ export function MemberDetailPage() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      {idCardOpen && <MemberIdCardDialog memberId={member.id} onClose={() => setIdCardOpen(false)} />}
 
       <Dialog open={renewDialogOpen} onOpenChange={setRenewDialogOpen}>
         <DialogContent>

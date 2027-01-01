@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import logo from '@/assets/logo.jpg';
-import { Bullet, Fill, LogoWatermark, SignatureBlock } from '@/components/print/PrintBits';
+import { Bullet, Fill, FramedPhoto, LogoWatermark, SignatureBlock } from '@/components/print/PrintBits';
 import { formatEventCardDate, formatRegistrationNo } from '@/lib/eventCard';
 import { A4_HEIGHT_PX, A4_WIDTH_PX } from '@/lib/pdfFromElement';
 import { shrinkToFit } from '@/lib/shrinkToFit';
@@ -69,21 +69,7 @@ export function EventCard({ card }: { card: EventCardData }) {
             <div style={{ fontSize: 16, marginTop: 12 }}>{card.event.heading}</div>
           </div>
           {card.photo ? (
-            // A background, not an <img>: html2canvas ignores object-fit and would stretch the photo.
-            <div
-              style={{
-                width: 108,
-                height: 128,
-                boxSizing: 'border-box',
-                flexShrink: 0,
-                border: '1px solid #000',
-                backgroundColor: '#fff',
-                backgroundImage: `url("${card.photo}")`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat',
-              }}
-            />
+            <FramedPhoto src={card.photo} width={108} height={128} border="1px solid #000" />
           ) : (
             <div style={{ width: 108, flexShrink: 0 }} />
           )}
