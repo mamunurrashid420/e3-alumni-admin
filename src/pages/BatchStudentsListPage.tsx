@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Upload } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiClient } from '@/api/client';
 import { endpoints } from '@/api/endpoints';
 import { useBatchStudents } from '@/hooks/useBatchStudents';
 import { ExportExcelButton } from '@/components/ExportExcelButton';
+import { StudentImportDialog } from '@/components/batchStudents/StudentImportDialog';
 import { Pagination } from '@/components/ui/pagination';
 import { handleApiError } from '@/lib/errorHandler';
 import { cn } from '@/lib/utils';
@@ -160,6 +162,7 @@ export function BatchStudentsListPage() {
   });
   usePageInRange(page, meta?.last_page, setPage);
 
+  const [importOpen, setImportOpen] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<ExStudent | null>(null);
   const [form, setForm] = useState<FormState>(emptyForm);
@@ -369,6 +372,10 @@ export function BatchStudentsListPage() {
             filePrefix="batch-students"
             params={{ batch, source, condition, search: search || undefined }}
           />
+          <Button variant="outline" className="gap-2" onClick={() => setImportOpen(true)}>
+            <Upload className="h-4 w-4" />
+            Upload Excel
+          </Button>
           <Button onClick={openAdd}>Add Ex-student</Button>
         </div>
       </div>
@@ -479,6 +486,8 @@ export function BatchStudentsListPage() {
           )}
         </CardContent>
       </Card>
+
+      <StudentImportDialog open={importOpen} onOpenChange={setImportOpen} onAdded={refresh} />
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">

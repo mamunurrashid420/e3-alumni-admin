@@ -728,6 +728,16 @@ export interface ExStudent {
   updated_at: string;
 }
 
+/** What uploading an Excel file to the batch-wise list would do; row numbers are the sheet's own. */
+export interface StudentImportReport {
+  total: number;
+  ready: number;
+  /** People already on the list, already members, or twice in the file: added only when asked for. */
+  repeats: { row: number; name: string; reason: string }[];
+  problems: { row: number; name: string | null; errors: string[] }[];
+  ignored_columns: string[];
+}
+
 /** Value kind of a list-builder column; fixed once the column exists. */
 export type DataListColumnType = 'text' | 'long_text' | 'number' | 'phone' | 'email' | 'date' | 'photo' | 'dropdown';
 
