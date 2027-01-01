@@ -1,0 +1,140 @@
+/* Loaded as text by SouvenirBook, so the page rules apply only while the book is open. */
+@font-face { font-family: 'Book Display'; src: url('../../assets/fonts/LibreCaslonDisplay.woff2') format('woff2'); }
+@font-face { font-family: 'Book Serif'; src: url('../../assets/fonts/LibreCaslonText.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Book Serif'; src: url('../../assets/fonts/LibreCaslonText-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'Book Serif'; src: url('../../assets/fonts/LibreCaslonText-Bold.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Book Sans'; src: url('../../assets/fonts/AlegreyaSans.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Book Sans'; src: url('../../assets/fonts/AlegreyaSans-Bold.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Book Bangla'; src: url('../../assets/fonts/NotoSerifBengali.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Book Bangla'; src: url('../../assets/fonts/NotoSerifBengali-SemiBold.woff2') format('woff2'); font-weight: 600 700; }
+
+/* Covers use the unnamed page: the app's empty notification area comes first and would otherwise get a page of its own. */
+@page {
+  size: 210mm 297mm;
+  margin: 0;
+}
+
+@page book-inner {
+  margin: 16mm 18mm 19mm;
+
+  @bottom-center {
+    content: counter(page);
+    font: 10pt 'Book Sans', sans-serif;
+    color: #55607f;
+  }
+}
+
+.book {
+  color: #1c2447;
+  font-family: 'Book Sans', 'Book Bangla', sans-serif;
+  font-size: 11.5pt;
+  line-height: 1.35;
+  font-variant-numeric: lining-nums;
+}
+
+.book-page {
+  box-sizing: border-box;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto 8mm;
+  padding: 16mm 18mm 19mm;
+  background: #fff;
+  page: book-inner;
+  box-shadow: 0 1px 6px rgb(28 36 71 / 18%);
+}
+
+.book h1,
+.book h2 {
+  color: #0b1747;
+  font-family: 'Book Display', 'Book Bangla', serif;
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.book-page > h2 { margin-bottom: 8mm; font-size: 30pt; break-after: avoid; }
+
+/* Covers */
+.book-cover {
+  position: relative;
+  height: 297mm;
+  padding: 22mm 24mm 0;
+  overflow: hidden;
+  text-align: center;
+  page: auto;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.book-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.book-cover > div { position: relative; }
+.book-cover img { width: 34mm; height: 34.5mm; margin: 0 auto 4mm; clip-path: circle(46% at 50% 50.5%); }
+.book-cover b { display: block; color: #0b1747; font-size: 15pt; }
+.book-cover h1 { margin-top: 20mm; overflow-wrap: break-word; text-wrap: balance; }
+.book-cover .book-kind { margin-top: 5mm; font-family: 'Book Serif', serif; font-size: 17pt; font-style: italic; }
+.book-cover .book-when { margin-top: 7mm; font-size: 14pt; }
+
+/* Messages */
+.book-from { display: flex; gap: 7mm; align-items: flex-end; margin-bottom: 7mm; break-after: avoid; }
+.book-from img { width: 34mm; height: 42mm; object-fit: cover; }
+.book-from h2 { font-size: 26pt; }
+.book-from p { margin-top: 2mm; font-size: 13pt; }
+.book-letter { font-family: 'Book Serif', 'Book Bangla', serif; font-size: 10.5pt; line-height: 1.6; orphans: 3; widows: 3; }
+.book-letter p, .book-letter ul, .book-letter ol, .book-letter blockquote { margin-bottom: 3mm; }
+.book-letter ul { padding-left: 6mm; list-style: disc; }
+.book-letter ol { padding-left: 6mm; list-style: decimal; }
+.book-letter h2, .book-letter h3 { margin: 5mm 0 2mm; font-size: 14pt; break-after: avoid; }
+.book-signed { margin-top: 6mm; break-inside: avoid; }
+.book-signed img { height: 15mm; margin: 2mm 0; object-fit: contain; mix-blend-mode: multiply; }
+.book-signed b { display: block; margin-top: 2mm; }
+
+/* Committees */
+.book-committee { margin-bottom: 12mm; }
+.book-committee ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm 6mm; text-align: center; }
+.book-committee li { break-inside: avoid; line-height: 1.2; }
+.book-committee .book-photo { width: 25mm; height: 30mm; margin: 0 auto 2mm; }
+.book-committee b { display: block; color: #0b1747; }
+
+/* A framed photo, or the first letter of the name when there is none */
+.book-photo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #e3edf0;
+  color: #6f8796;
+  font: 24pt 'Book Display', 'Book Bangla', serif;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.book-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Participants: six to a page */
+.book-batch + .book-batch { margin-top: 5mm; }
+.book-batch h3 {
+  padding-bottom: 1mm;
+  border-bottom: 1.5pt solid #8e1f26;
+  color: #0b1747;
+  font-size: 15pt;
+  font-weight: 700;
+  break-after: avoid;
+}
+.book-person { display: flex; gap: 6mm; padding: 3mm 0; break-inside: avoid; }
+.book-person:not(:last-child) { border-bottom: 0.5pt solid #c9d3d6; }
+.book-person .book-photo { width: 26mm; height: 31mm; }
+.book-person > div:last-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.book-person h4 { margin-bottom: 1mm; color: #0b1747; font-family: 'Book Serif', 'Book Bangla', serif; font-size: 13.5pt; line-height: 1.25; }
+.book-details { display: grid; grid-template-columns: 1fr 58mm; gap: 0 6mm; }
+.book-details.is-single { grid-template-columns: 1fr; }
+
+/* Event photos */
+.book-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.book-photos img { width: 100%; height: 76mm; object-fit: cover; break-inside: avoid; }
+
+@media print {
+  html, body { background: #fff !important; }
+  .book-page { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; break-before: page; }
+  /* A hair shorter than the sheet, so rounding never adds an empty page. */
+  .book-cover { width: 210mm; height: 296.8mm; padding: 22mm 24mm 0; }
+  .book-cover:first-of-type { break-before: auto; }
+}

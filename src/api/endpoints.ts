@@ -77,6 +77,7 @@ export const endpoints = {
   events: `${API_BASE}/events`,
   event: (id: number) => `${API_BASE}/events/${id}`,
   eventRegistrations: (id: number) => `${API_BASE}/events/${id}/registrations`,
+  eventSouvenirBook: (eventId: number) => `${API_BASE}/events/${eventId}/souvenir-book`,
   eventRegistrationCard: (eventId: number, registrationId: number) =>
     `${API_BASE}/events/${eventId}/registrations/${registrationId}/card`,
   reviewEventRegistration: (eventId: number, registrationId: number, action: 'approve' | 'reject' | 'message') =>

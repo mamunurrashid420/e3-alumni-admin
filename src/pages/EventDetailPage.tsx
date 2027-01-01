@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import { useEvent } from '@/hooks/useEvent';
 import { useEventRegistrations } from '@/hooks/useEventRegistrations';
 import { Button } from '@/components/ui/button';
@@ -278,7 +278,7 @@ export function EventDetailPage() {
               </CardDescription>
             </div>
             {event.registration_count != null && event.registration_count > 0 && (
-              <div className="flex justify-end gap-2 shrink-0">
+              <div className="flex flex-wrap justify-end gap-2 shrink-0">
                 <ExportExcelButton
                   size="sm"
                   endpoint={endpoints.exports.eventRegistrations(event.id)}
@@ -290,6 +290,12 @@ export function EventDetailPage() {
                   endpoint={endpoints.exports.eventSouvenir(event.id)}
                   filePrefix={`event-${event.id}-souvenir`}
                 />
+                <Button asChild size="sm" variant="outline">
+                  <Link to={`/events/${event.id}/souvenir-book`}>
+                    <BookOpen className="mr-2 h-4 w-4" />
+                    Souvenir book
+                  </Link>
+                </Button>
               </div>
             )}
           </div>

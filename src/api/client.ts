@@ -60,6 +60,7 @@ import type {
   EventRegistrationsPage,
   ReviewEventRegistrationResponse,
   EventCardData,
+  SouvenirBookData,
   EventStatus,
   EventKind,
   EventFeeInput,
@@ -1336,6 +1337,12 @@ class ApiClient {
 
   async deleteEventPhotoCardDesign(eventId: number): Promise<void> {
     await this.client.delete(endpoints.eventPhotoCardDesign(eventId));
+  }
+
+  /** Everything printed in the event's souvenir book. */
+  async getSouvenirBook(eventId: number): Promise<SouvenirBookData> {
+    const response = await this.client.get<{ data: SouvenirBookData }>(endpoints.eventSouvenirBook(eventId));
+    return response.data.data;
   }
 
   async getEventRegistrationCard(eventId: number, registrationId: number): Promise<EventCardData> {

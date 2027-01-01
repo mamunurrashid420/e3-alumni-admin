@@ -981,6 +981,39 @@ export interface EventCardData {
   };
 }
 
+export interface SouvenirBookPerson {
+  id: number;
+  name: string | null;
+  father_name: string | null;
+  address: string | null;
+  email: string | null;
+  phone: string | null;
+  occupation: string | null;
+  workplace: string | null;
+  team_name: string | null;
+  institute_name: string | null;
+  team_members: string[];
+  photo: string | null;
+}
+
+/** Everything printed in an event's souvenir book (approved registrations only). */
+export interface SouvenirBookData {
+  event: { id: number; title: string; location: string | null; event_at: string };
+  messages: {
+    name: string | null;
+    title: string | null;
+    html: string;
+    closing: string | null;
+    photo: string | null;
+    signature: string | null;
+  }[];
+  committees: { title: string; people: { name: string | null; post: string | null; photo: string | null }[] }[];
+  /** `heading` is a batch ("SSC 2005") or what the people registered as ("Guest"). */
+  groups: { heading: string; people: SouvenirBookPerson[] }[];
+  photos: string[];
+  pending_count: number;
+}
+
 export interface EventRegistrationFeeLine {
   name: string;
   amount: number;

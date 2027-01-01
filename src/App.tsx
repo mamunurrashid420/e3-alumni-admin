@@ -34,6 +34,7 @@ import { NewsListPage } from '@/pages/NewsListPage';
 import { JobsListPage } from '@/pages/JobsListPage';
 import { EventsListPage } from '@/pages/EventsListPage';
 import { EventDetailPage } from '@/pages/EventDetailPage';
+import { SouvenirBookPage } from '@/pages/SouvenirBookPage';
 import { CreateEventPage } from '@/pages/CreateEventPage';
 import { EditEventPage } from '@/pages/EditEventPage';
 import { ScholarshipsListPage } from '@/pages/ScholarshipsListPage';
@@ -59,6 +60,14 @@ function App() {
         <Toaster position="top-right" />
         <Routes>
           <Route path="/login" element={<LoginPage />} />
+          <Route
+            path="/events/:id/souvenir-book"
+            element={
+              <ProtectedRoute>
+                <SouvenirBookPage />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/"
             element={
