@@ -231,7 +231,7 @@ export function ScholarshipCertificate({ application, scholarship, signatories }
         {ORG}
       </TextLine>
       <TextLine x={150} width={598} middle={83.5} size={9.5} style={{ fontWeight: 700 }}>
-        JAHAPUR, BABUGANJ, BARISAL
+        JAHAPUR, BABUGANJ, BARISHAL
       </TextLine>
       <TextLine x={150} width={598} middle={98} size={8.5} style={{ fontWeight: 700, color: GOLD }}>
         ESTD. 2025
@@ -300,7 +300,7 @@ export function ScholarshipCertificate({ application, scholarship, signatories }
         </div>
       </Box>
 
-      <Signatory middle={185} title="Convenor" signature={signatories.convener.signature} />
+      <Signatory middle={185} title="Convener" signature={signatories.convener.signature} />
       <Signatory middle={421} title="Secretary General" signature={signatories.secretary_general.signature} />
       <Signatory middle={657} title="President" signature={signatories.president.signature} />
 
