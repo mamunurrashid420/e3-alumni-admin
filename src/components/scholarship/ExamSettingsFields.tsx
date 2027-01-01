@@ -106,7 +106,7 @@ export function ExamSettingsFields({ value, onChange }: ExamSettingsFieldsProps)
               id="exam_centre"
               value={value.exam_centre}
               onChange={(e) => set('exam_centre', e.target.value)}
-              placeholder="Jahapur Secondary School, Jahapur, Jahangir Nagar, Babuganj, Barisal"
+              placeholder="Jahapur Secondary School, Jahapur, Jahangir Nagar, Babuganj, Barishal"
               required
             />
           </div>
