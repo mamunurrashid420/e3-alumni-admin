@@ -69,9 +69,21 @@ export function EventCard({ card }: { card: EventCardData }) {
             <div style={{ fontSize: 16, marginTop: 12 }}>{card.event.heading}</div>
           </div>
           {card.photo ? (
-            <div style={{ width: 108, height: 128, flexShrink: 0, border: '1px solid #000', background: '#fff' }}>
-              <img src={card.photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-            </div>
+            // A background, not an <img>: html2canvas ignores object-fit and would stretch the photo.
+            <div
+              style={{
+                width: 108,
+                height: 128,
+                boxSizing: 'border-box',
+                flexShrink: 0,
+                border: '1px solid #000',
+                backgroundColor: '#fff',
+                backgroundImage: `url("${card.photo}")`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                backgroundRepeat: 'no-repeat',
+              }}
+            />
           ) : (
             <div style={{ width: 108, flexShrink: 0 }} />
           )}

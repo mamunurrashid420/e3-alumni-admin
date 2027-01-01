@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useEvent } from '@/hooks/useEvent';
 import { useEventRegistrations } from '@/hooks/useEventRegistrations';
@@ -64,6 +64,13 @@ export function EventDetailPage() {
     statusCounts,
     refetch: refetchRegistrations,
   } = useEventRegistrations(eventId, registrationsPage, statusFilter);
+
+  // Deciding the last registration on the last page of a filter empties that page: step back to one that exists.
+  const lastPage = pagination?.last_page;
+  useEffect(() => {
+    if (lastPage != null) setRegistrationsPage((page) => Math.min(page, Math.max(1, lastPage)));
+  }, [lastPage]);
+
   const [photoViewerOpen, setPhotoViewerOpen] = useState(false);
   const [photoViewerSrc, setPhotoViewerSrc] = useState<string | null>(null);
   const [photoViewerAlt, setPhotoViewerAlt] = useState('');
@@ -487,7 +494,8 @@ export function EventDetailPage() {
                 key={selectedRegistration.id}
                 registration={selectedRegistration}
                 onReviewed={(updated) => {
-                  setSelectedRegistration(updated);
+                  // The answer can take seconds (SMS and email): leave the dialog alone if it was closed or shows someone else.
+                  setSelectedRegistration((current) => (current?.id === updated.id ? updated : current));
                   refetchRegistrations();
                 }}
               />

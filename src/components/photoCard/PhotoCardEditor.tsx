@@ -54,7 +54,14 @@ async function readCard(design: Blob): Promise<Card> {
   const scanHeight = Math.max(1, Math.round(image.height * scan));
   const found = findWindow(pixels(image, scanWidth, scanHeight), scanWidth, scanHeight);
   const [sx, sy] = [width / scanWidth, height / scanHeight];
-  const window = found && { x: found.x * sx, y: found.y * sy, width: found.width * sx, height: found.height * sy };
+  // One searched pixel wider on every side: the window's true edge can lie inside a pixel that looked solid, and
+  // the photo must reach under it or a white line shows.
+  const window = found && {
+    x: (found.x - 1) * sx,
+    y: (found.y - 1) * sy,
+    width: (found.width + 2) * sx,
+    height: (found.height + 2) * sy,
+  };
   return { image, width, height, window };
 }
 

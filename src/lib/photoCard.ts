@@ -120,8 +120,6 @@ export function drawPhotoCard(
     context.save();
     context.beginPath();
     if (!window && place.round) context.arc(box.x + box.width / 2, box.y + box.height / 2, box.width / 2, 0, Math.PI * 2);
-    // One pixel wider than the window, so no white line shows around the photo.
-    else if (window) context.rect(box.x - 1, box.y - 1, box.width + 2, box.height + 2);
     else context.rect(box.x, box.y, box.width, box.height);
     context.clip();
     context.drawImage(photo, drawn.x + dx, drawn.y + dy, drawn.width, drawn.height);
